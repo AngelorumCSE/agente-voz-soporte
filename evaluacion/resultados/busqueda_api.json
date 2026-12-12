@@ -1,0 +1,236 @@
+{
+  "modo": "api",
+  "descripcion": "Búsqueda con embeddings de Titan, en la API desplegada",
+  "fecha": "2026-12-12T17:32:22+00:00",
+  "aciertos": 17,
+  "total": 20,
+  "detalle": [
+    {
+      "pregunta": "¿Cuánto me cuesta al mes la fibra de seiscientos megas?",
+      "esperada": "tarifas-fibra",
+      "obtenidas": [
+        "tarifas-fibra",
+        "instalacion-fibra",
+        "tarifas-fibra"
+      ],
+      "puesto": 1
+    },
+    {
+      "pregunta": "Me voy una semana a Nueva York, ¿qué me sale más barato para tener internet allí?",
+      "esperada": "roaming",
+      "obtenidas": [
+        "tarifas-fibra",
+        "cambio-de-tarifa",
+        "router-y-wifi"
+      ],
+      "puesto": null
+    },
+    {
+      "pregunta": "¿Cómo cambio la clave del wifi de casa?",
+      "esperada": "router-y-wifi",
+      "obtenidas": [
+        "router-y-wifi",
+        "router-y-wifi",
+        "router-y-wifi"
+      ],
+      "puesto": 1
+    },
+    {
+      "pregunta": "Si quito la fibra antes de que pase un año, ¿me cobráis algo?",
+      "esperada": "permanencia-y-bajas",
+      "obtenidas": [
+        "mudanzas",
+        "instalacion-fibra",
+        "permanencia-y-bajas"
+      ],
+      "puesto": 3
+    },
+    {
+      "pregunta": "¿Cuánto tarda en pasarse mi número desde mi compañía de ahora?",
+      "esperada": "portabilidad",
+      "obtenidas": [
+        "portabilidad",
+        "portabilidad",
+        "portabilidad"
+      ],
+      "puesto": 1
+    },
+    {
+      "pregunta": "El banco me ha devuelto el recibo de este mes, ¿qué tengo que hacer?",
+      "esperada": "pagos-y-recibos-devueltos",
+      "obtenidas": [
+        "pagos-y-recibos-devueltos",
+        "pagos-y-recibos-devueltos",
+        "pagos-y-recibos-devueltos"
+      ],
+      "puesto": 1
+    },
+    {
+      "pregunta": "Tengo una lucecita roja en el router donde pone LOS",
+      "esperada": "averias-fibra",
+      "obtenidas": [
+        "averias-fibra",
+        "router-y-wifi",
+        "router-y-wifi"
+      ],
+      "puesto": 1
+    },
+    {
+      "pregunta": "¿Qué día del mes me pasáis el cargo al banco?",
+      "esperada": "factura",
+      "obtenidas": [
+        "pagos-y-recibos-devueltos",
+        "cambio-de-titular",
+        "factura"
+      ],
+      "puesto": 3
+    },
+    {
+      "pregunta": "Se me han acabado los gigas, ¿puedo comprar más?",
+      "esperada": "datos-y-bonos",
+      "obtenidas": [
+        "instalacion-fibra",
+        "sim-y-esim",
+        "instalacion-fibra"
+      ],
+      "puesto": null
+    },
+    {
+      "pregunta": "¿Hasta qué hora puedo escribiros por el chat?",
+      "esperada": "horarios-y-canales",
+      "obtenidas": [
+        "horarios-y-canales",
+        "horarios-y-canales",
+        "horarios-y-canales"
+      ],
+      "puesto": 1
+    },
+    {
+      "pregunta": "Quiero poner el contrato a nombre de mi hija",
+      "esperada": "cambio-de-titular",
+      "obtenidas": [
+        "cambio-de-titular",
+        "factura",
+        "instalacion-fibra"
+      ],
+      "puesto": 1
+    },
+    {
+      "pregunta": "¿Llega vuestra fibra a mi calle?",
+      "esperada": "cobertura",
+      "obtenidas": [
+        "instalacion-fibra",
+        "instalacion-fibra",
+        "mudanzas"
+      ],
+      "puesto": null
+    },
+    {
+      "pregunta": "Me han robado el móvil, ¿cómo bloqueo la línea?",
+      "esperada": "sim-y-esim",
+      "obtenidas": [
+        "sim-y-esim",
+        "cobertura",
+        "tarifas-movil"
+      ],
+      "puesto": 1
+    },
+    {
+      "pregunta": "Quiero subirme a una tarifa de móvil con más datos, ¿cuándo se nota el cambio?",
+      "esperada": "cambio-de-tarifa",
+      "obtenidas": [
+        "cambio-de-tarifa",
+        "cambio-de-tarifa",
+        "datos-y-bonos"
+      ],
+      "puesto": 1
+    },
+    {
+      "pregunta": "Me cambio de piso el mes que viene, ¿me podéis llevar internet?",
+      "esperada": "mudanzas",
+      "obtenidas": [
+        "mudanzas",
+        "mudanzas",
+        "mudanzas"
+      ],
+      "puesto": 1
+    },
+    {
+      "pregunta": "No me acuerdo de la contraseña para entrar en la aplicación",
+      "esperada": "area-de-cliente",
+      "obtenidas": [
+        "area-de-cliente",
+        "area-de-cliente",
+        "router-y-wifi"
+      ],
+      "puesto": 1
+    },
+    {
+      "pregunta": "¿Cuánto cuesta llamar a Marruecos desde aquí?",
+      "esperada": "llamadas-internacionales",
+      "obtenidas": [
+        "llamadas-internacionales",
+        "tarifas-movil",
+        "llamadas-internacionales"
+      ],
+      "puesto": 1
+    },
+    {
+      "pregunta": "¿Cuántos días tarda el técnico en venir a ponerme la fibra?",
+      "esperada": "instalacion-fibra",
+      "obtenidas": [
+        "instalacion-fibra",
+        "instalacion-fibra",
+        "instalacion-fibra"
+      ],
+      "puesto": 1
+    },
+    {
+      "pregunta": "¿Me hacéis algún descuento si tengo con vosotros la fibra y el móvil?",
+      "esperada": "tarifas-movil",
+      "obtenidas": [
+        "tarifas-fibra",
+        "tarifas-movil",
+        "datos-y-bonos"
+      ],
+      "puesto": 2
+    },
+    {
+      "pregunta": "El móvil me pide el PUK y no sé dónde está",
+      "esperada": "sim-y-esim",
+      "obtenidas": [
+        "sim-y-esim",
+        "cobertura",
+        "area-de-cliente"
+      ],
+      "puesto": 1
+    }
+  ],
+  "sin_respuesta": [
+    {
+      "pregunta": "¿Tenéis paquetes de televisión con el fútbol?",
+      "mejor_pagina": "averias-fibra",
+      "parecido": 0.216
+    },
+    {
+      "pregunta": "¿Me podéis asegurar el móvil por si se me rompe la pantalla?",
+      "mejor_pagina": "sim-y-esim",
+      "parecido": 0.336
+    },
+    {
+      "pregunta": "Quiero comprarme un móvil nuevo y pagarlo a plazos",
+      "mejor_pagina": "datos-y-bonos",
+      "parecido": 0.32
+    },
+    {
+      "pregunta": "¿Tenéis tarifas especiales para mi negocio?",
+      "mejor_pagina": "llamadas-internacionales",
+      "parecido": 0.344
+    },
+    {
+      "pregunta": "¿Vendéis tarjetas de prepago para mi abuela?",
+      "mejor_pagina": "cambio-de-titular",
+      "parecido": 0.192
+    }
+  ]
+}

@@ -3,11 +3,11 @@
     "name": "buscar_documentacion",
     "description": "Busca en la documentación oficial de Tervalia los fragmentos que responden a una duda del cliente. Úsala siempre antes de contestar cualquier pregunta sobre Tervalia: tarifas de fibra y de móvil, datos y bonos, facturas, pagos y recibos, averías, router y wifi, instalación, portabilidad, permanencia y bajas, roaming, llamadas internacionales, cambio de titular, cobertura, SIM y eSIM, cambio de tarifa, mudanzas, área de cliente, horarios y canales de atención. Devuelve hasta tres fragmentos, cada uno con su página y su apartado. Si ninguno responde a la pregunta, o la respuesta trae un mensaje de que no hay información, no inventes la respuesta: ofrece abrir una incidencia de consulta.",
     "api_schema": {
-        "url": "https://URL_DE_LA_API/buscar",
+        "url": "https://vin5ntdz3fnfkydsorwrkpibyi0cvlin.lambda-url.eu-north-1.on.aws/buscar",
         "method": "POST",
         "request_headers": {
             "X-Clave-Agente": {
-                "secret_id": "ID_DEL_SECRETO"
+                "secret_id": "UuyKOCWyeMZFyjOYr183"
             }
         },
         "request_body_schema": {

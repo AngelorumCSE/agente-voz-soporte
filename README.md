@@ -61,13 +61,13 @@ Pendiente: una llamada de 60 a 90 segundos en la que el agente resuelve una duda
 | Juez: escala cuando toca | pendiente | pendiente |
 
 - Búsqueda por palabras (BM25), en local: la página correcta sale entre los tres primeros fragmentos en 14 de 20 preguntas.
-- Búsqueda con embeddings de Titan, en la API desplegada: pendiente.
+- Búsqueda con embeddings de Titan, en la API desplegada: la página correcta sale entre los tres primeros fragmentos en 17 de 20 preguntas.
 - Acuerdo del juez con las etiquetas hechas a mano: pendiente.
 <!-- resultados:fin -->
 
 Esta sección la escribe `python -m evaluacion.informe --readme` a partir de lo que hay en [`evaluacion/resultados/`](evaluacion/resultados/). Lo que aún no se ha medido aparece como pendiente.
 
-Las seis preguntas que falla la búsqueda por palabras no usan las palabras de la documentación: dicen «seiscientos megas» donde la documentación pone «600 Mb», «Nueva York» donde pone «Estados Unidos» y «quitar la fibra antes de un año» donde pone «permanencia». Esa es la razón de usar embeddings. Además, BM25 devuelve fragmentos para cuatro de las cinco preguntas que no tienen respuesta, así que la búsqueda no sirve para decidir cuándo escalar: eso lo decide el agente al leer los fragmentos.
+Las seis preguntas que falla la búsqueda por palabras no usan las palabras de la documentación: dicen «seiscientos megas» donde la documentación pone «600 Mb», «Nueva York» donde pone «Estados Unidos» y «quitar la fibra antes de un año» donde pone «permanencia». Los embeddings aciertan cinco de esas seis, pero fallan dos que BM25 sí encontraba: «se me han acabado los gigas» (bonos de datos) y «¿llega vuestra fibra a mi calle?» (cobertura). La de Nueva York no la acierta ninguna de las dos. En las cinco preguntas sin respuesta, el fragmento más parecido se queda entre 0,19 y 0,34, pero la búsqueda devuelve fragmentos igualmente: decidir cuándo escalar le toca al agente, que lee los fragmentos y ve que no contestan.
 
 ## Cómo ejecutarlo
 

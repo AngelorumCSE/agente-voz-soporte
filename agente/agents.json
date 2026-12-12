@@ -1,7 +1,8 @@
 {
     "agents": [
         {
-            "config": "agent_configs/asistente_tervalia.json"
+            "config": "agent_configs/asistente_tervalia.json",
+            "id": "agent_4901m9nkxeezfrp9q8nbxsnmwcy8"
         }
     ]
 }

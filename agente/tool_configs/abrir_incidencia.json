@@ -3,11 +3,11 @@
     "name": "abrir_incidencia",
     "description": "Registra una incidencia para que el equipo de soporte de Tervalia la revise y conteste al cliente. Úsala solo en estos casos: la documentación no responde a la pregunta, una avería sigue después de los pasos de la documentación, el cliente quiere reclamar o quiere hacer una gestión como una baja, un cambio de tarifa, un traslado o un cambio de titular. Antes de llamarla necesitas un contacto del cliente y que el cliente haya confirmado el resumen. Devuelve el número de la incidencia, que tienes que leer al cliente cifra a cifra.",
     "api_schema": {
-        "url": "https://URL_DE_LA_API/incidencias",
+        "url": "https://vin5ntdz3fnfkydsorwrkpibyi0cvlin.lambda-url.eu-north-1.on.aws/incidencias",
         "method": "POST",
         "request_headers": {
             "X-Clave-Agente": {
-                "secret_id": "ID_DEL_SECRETO"
+                "secret_id": "UuyKOCWyeMZFyjOYr183"
             }
         },
         "request_body_schema": {

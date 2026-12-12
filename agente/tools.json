@@ -2,11 +2,13 @@
     "tools": [
         {
             "type": "webhook",
-            "config": "tool_configs/buscar_documentacion.json"
+            "config": "tool_configs/buscar_documentacion.json",
+            "id": "tool_6601m9nkxd98ek3tbsh5gt61w1hz"
         },
         {
             "type": "webhook",
-            "config": "tool_configs/abrir_incidencia.json"
+            "config": "tool_configs/abrir_incidencia.json",
+            "id": "tool_6201m9nkxdrkfsfr82z7zm6qqk97"
         }
     ]
 }

@@ -10,5 +10,5 @@
 | Juez: escala cuando toca | pendiente | pendiente |
 
 - Búsqueda por palabras (BM25), en local: la página correcta sale entre los tres primeros fragmentos en 14 de 20 preguntas.
-- Búsqueda con embeddings de Titan, en la API desplegada: pendiente.
+- Búsqueda con embeddings de Titan, en la API desplegada: la página correcta sale entre los tres primeros fragmentos en 17 de 20 preguntas.
 - Acuerdo del juez con las etiquetas hechas a mano: pendiente.
