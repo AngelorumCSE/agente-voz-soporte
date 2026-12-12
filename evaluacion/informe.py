@@ -21,6 +21,9 @@ from evaluacion.juez import CRITERIOS
 MARCA_INICIO = "<!-- resultados:inicio -->"
 MARCA_FIN = "<!-- resultados:fin -->"
 PENDIENTE = "pendiente"
+LINEA_PRUEBAS_PENDIENTES = (
+    f"- Pruebas del agente en ElevenLabs y notas del juez, con el prompt v1 y el v2: {PENDIENTE}."
+)
 
 FILAS_PRUEBAS = [
     ("simulacion", "Pruebas de simulación superadas"),
@@ -62,6 +65,15 @@ def celda_juez(carpeta: Path, criterio: str, buena: int) -> str:
         return PENDIENTE
     notas = [e[criterio]["nota"] for e in datos["evaluaciones"]]
     return f"{sum(nota == buena for nota in notas)} de {len(notas)}"
+
+
+def hay_resultados(carpeta: Path) -> bool:
+    """Si alguna versión del prompt tiene ya pruebas de ElevenLabs o notas del juez."""
+    return any(
+        (carpeta / version / archivo).exists()
+        for version in versiones(carpeta)
+        for archivo in ("pruebas.json", "juez.json")
+    )
 
 
 def tabla(carpeta: Path) -> str:
@@ -111,7 +123,12 @@ def linea_acuerdo(carpeta: Path) -> str:
 
 
 def construir(carpeta: Path = CARPETA_RESULTADOS) -> str:
-    return "\n".join([tabla(carpeta), "", *lineas_busqueda(carpeta), linea_acuerdo(carpeta)])
+    busqueda = lineas_busqueda(carpeta)
+    if not hay_resultados(carpeta):
+        # Una tabla en la que todo dice «pendiente» no aporta nada: basta una línea, y lo que
+        # ya está medido va primero.
+        return "\n".join([*busqueda, LINEA_PRUEBAS_PENDIENTES, linea_acuerdo(carpeta)])
+    return "\n".join([tabla(carpeta), "", *busqueda, linea_acuerdo(carpeta)])
 
 
 def actualizar_readme(contenido: str, ruta: Path = RAIZ / "README.md") -> None:

@@ -142,7 +142,7 @@ Desde ese momento, cada cambio en `main` que toque `backend/`, `docs_empresa/` o
 
 ## 5. Grabación
 
-Graba la pantalla con sonido mientras haces una llamada de 60 a 90 segundos desde el panel, en la que el agente resuelve una duda y abre una incidencia. Guárdala como `demo/llamada.mp4` y enlázala en el README, en «Grabación».
+Graba la pantalla con sonido mientras haces una llamada de 60 a 90 segundos desde el panel, en la que el agente resuelve una duda y abre una incidencia. Guárdala como `demo/llamada.mp4` y enlázala en el README, en «Una conversación».
 
 ## Si algo no sale
 

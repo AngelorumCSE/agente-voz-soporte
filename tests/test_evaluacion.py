@@ -470,10 +470,21 @@ def test_el_acuerdo_compara_juez_y_etiquetas(tmp_path, monkeypatch):
 def test_el_informe_sin_resultados_dice_pendiente(tmp_path):
     texto = informe.construir(tmp_path)
 
-    assert "| | Prompt v1 | Prompt v2 |" in texto
-    assert "| Pruebas de simulación superadas | pendiente | pendiente |" in texto
-    assert "| Juez: escala cuando toca | pendiente | pendiente |" in texto
+    # Sin pruebas ni notas no hay tabla, solo una línea que dice que faltan
+    assert "| Prompt v1" not in texto
+    assert "notas del juez, con el prompt v1 y el v2: pendiente" in texto
     assert "Acuerdo del juez con las etiquetas hechas a mano: pendiente" in texto
+
+
+def test_el_informe_pone_primero_lo_medido(tmp_path):
+    (tmp_path / "busqueda_api.json").write_text(
+        json.dumps({"descripcion": "Búsqueda con embeddings de Titan", "aciertos": 17, "total": 20})
+    )
+
+    lineas = informe.construir(tmp_path).splitlines()
+
+    assert "en 17 de 20 preguntas" in lineas[0]
+    assert lineas[1] == informe.LINEA_PRUEBAS_PENDIENTES
 
 
 def test_el_informe_cuenta_pruebas_y_notas(tmp_path):

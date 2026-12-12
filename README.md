@@ -44,24 +44,20 @@ La persona habla con el agente, y el agente decide cuándo llamar a la API: para
 | Evaluación | 18 escenarios, 29 pruebas de ElevenLabs, juez en Bedrock y etiquetas hechas a mano | `evaluacion/` |
 | Pruebas y CI | PyTest con un mínimo del 90 % de cobertura, ruff y cfn-lint en cada cambio | `tests/` y `.github/workflows/` |
 
-## Grabación
+## Una conversación
 
-Pendiente: una llamada de 60 a 90 segundos en la que el agente resuelve una duda y abre una incidencia. Irá en [`demo/`](demo/). Con 15 minutos de voz al mes en el plan gratuito, es más seguro enseñar una grabación que depender de una demo en directo.
+![Conversación de prueba en el historial de ElevenLabs: el cliente pregunta cuánto cuesta la fibra de seiscientos megas, el agente avisa de que va a consultarlo, llama a buscar_documentacion y contesta que cuesta veintinueve euros al mes](demo/conversacion.png)
+
+Una conversación de prueba, escrita y no hablada, tal como queda en el historial de ElevenLabs: el agente avisa de que va a consultarlo, llama a `buscar_documentacion` y contesta con el precio que trae la documentación.
+
+Falta la grabación de una llamada por voz de 60 a 90 segundos en la que el agente, además, abra una incidencia. Irá en [`demo/`](demo/). Con 15 minutos de voz al mes en el plan gratuito, es más seguro enseñar una grabación que depender de una demo en directo.
 
 ## Resultados
 
 <!-- resultados:inicio -->
-| | Prompt v1 | Prompt v2 |
-|---|---|---|
-| Pruebas de simulación superadas | pendiente | pendiente |
-| Pruebas de herramienta superadas | pendiente | pendiente |
-| Pruebas de la siguiente respuesta superadas | pendiente | pendiente |
-| Juez: se apoya en la documentación | pendiente | pendiente |
-| Juez: no inventa datos | pendiente | pendiente |
-| Juez: escala cuando toca | pendiente | pendiente |
-
 - Búsqueda por palabras (BM25), en local: la página correcta sale entre los tres primeros fragmentos en 14 de 20 preguntas.
 - Búsqueda con embeddings de Titan, en la API desplegada: la página correcta sale entre los tres primeros fragmentos en 17 de 20 preguntas.
+- Pruebas del agente en ElevenLabs y notas del juez, con el prompt v1 y el v2: pendiente.
 - Acuerdo del juez con las etiquetas hechas a mano: pendiente.
 <!-- resultados:fin -->
 
