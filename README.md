@@ -55,13 +55,24 @@ Falta la grabación de una llamada por voz de 60 a 90 segundos en la que el agen
 ## Resultados
 
 <!-- resultados:inicio -->
+| | Prompt v1 | Prompt v2 |
+|---|---|---|
+| Pruebas de simulación superadas | 13 de 15 (3 sin evaluar) | pendiente |
+| Pruebas de herramienta superadas | 1 de 1 (4 sin evaluar) | pendiente |
+| Pruebas de la siguiente respuesta superadas | 6 de 6 | pendiente |
+| Juez: se apoya en la documentación | pendiente | pendiente |
+| Juez: no inventa datos | pendiente | pendiente |
+| Juez: escala cuando toca | pendiente | pendiente |
+
 - Búsqueda por palabras (BM25), en local: la página correcta sale entre los tres primeros fragmentos en 14 de 20 preguntas.
 - Búsqueda con embeddings de Titan, en la API desplegada: la página correcta sale entre los tres primeros fragmentos en 17 de 20 preguntas.
-- Pruebas del agente en ElevenLabs y notas del juez, con el prompt v1 y el v2: pendiente.
+- Pruebas sin evaluar con el prompt v1: 4 por un error en cómo estaban escritas y 3 por falta de cuota en ElevenLabs.
 - Acuerdo del juez con las etiquetas hechas a mano: pendiente.
 <!-- resultados:fin -->
 
 Esta sección la escribe `python -m evaluacion.informe --readme` a partir de lo que hay en [`evaluacion/resultados/`](evaluacion/resultados/). Lo que aún no se ha medido aparece como pendiente.
+
+Con el prompt v1 fallaron dos simulaciones. En la E02 (datos en Estados Unidos), la búsqueda no trajo el apartado que dice qué países van en cada zona y el agente dio los precios de la zona 2 como si fueran los de Estados Unidos. En la E08 (televisión con fútbol) abrió la incidencia sin leer antes el resumen al cliente. Las dos cosas las corrige el [prompt v2](agente/prompts/v2.md), y el porqué de cada cambio está en [CAMBIOS.md](agente/CAMBIOS.md). Las cuatro pruebas de herramienta sin evaluar no fallaron por el agente, que mandaba bien los datos: ElevenLabs busca los parámetros de un webhook en `body.<nombre>` y las pruebas los buscaban sin ese prefijo. Ya están corregidas para la próxima pasada.
 
 Las seis preguntas que falla la búsqueda por palabras no usan las palabras de la documentación: dicen «seiscientos megas» donde la documentación pone «600 Mb», «Nueva York» donde pone «Estados Unidos» y «quitar la fibra antes de un año» donde pone «permanencia». Los embeddings aciertan cinco de esas seis, pero fallan dos que BM25 sí encontraba: «se me han acabado los gigas» (bonos de datos) y «¿llega vuestra fibra a mi calle?» (cobertura). La de Nueva York no la acierta ninguna de las dos. En las cinco preguntas sin respuesta, el fragmento más parecido se queda entre 0,19 y 0,34, pero la búsqueda devuelve fragmentos igualmente: decidir cuándo escalar le toca al agente, que lee los fragmentos y ve que no contestan.
 
@@ -114,6 +125,7 @@ El despliegue en AWS, la configuración del agente en ElevenLabs y la evaluació
 - El juez también es un LLM y se equivoca. Por eso se mide su acuerdo con las etiquetas.
 - La cabecera secreta va en una variable de entorno de la Lambda. En producción iría en Secrets Manager y se rotaría cada cierto tiempo.
 - Todo depende de planes gratuitos: 15 minutos de voz al mes en ElevenLabs y unos créditos de AWS que duran seis meses. Cuando se acaben, la API se apaga; la grabación y los resultados se quedan en el repositorio.
+- Una pasada completa de las 29 pruebas gastó unos 11.400 créditos de ElevenLabs: unos 600 cada simulación y unos 40 cada prueba de herramienta o de respuesta. Es más de lo que da el plan gratuito en un mes (10.000), así que tres simulaciones se quedaron sin ejecutar. Con el plan gratuito, las simulaciones hay que repartirlas entre meses.
 
 ## Coste
 

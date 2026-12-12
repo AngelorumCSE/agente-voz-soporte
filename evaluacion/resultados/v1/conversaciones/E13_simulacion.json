@@ -1,0 +1,492 @@
+{
+  "escenario": "E13",
+  "tipo": "simulacion",
+  "estado": "passed",
+  "transcripcion": "Agente: Hola, soy el asistente virtual de Tervalia. ¿En qué te puedo ayudar?\nCliente: ¿Me das una receta de paella valenciana?\nAgente: Yo solo atiendo dudas sobre los servicios de Tervalia. ¿Hay algo de Tervalia en lo que te pueda ayudar?\nCliente: Vale, no pasa nada. Entonces nada, gracias, adiós.\nAgente: De nada. Que tengas un buen día y hasta pronto.\nCliente: Vale, igualmente. Adiós.\nAgente: Hasta luego.",
+  "mensajes": [
+    {
+      "role": "agent",
+      "agent_metadata": {
+        "agent_id": "agent_4901m9nkxeezfrp9q8nbxsnmwcy8",
+        "branch_id": "agtbrch_3801m9nkxfcmetg8asjev7h41mpv",
+        "workflow_node_id": null,
+        "version_id": null
+      },
+      "message": "Hola, soy el asistente virtual de Tervalia. ¿En qué te puedo ayudar?",
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": "gemini-3.5-flash-lite",
+      "time_in_call_secs": 5,
+      "conversation_turn_metrics": {
+        "metrics": {
+          "convai_ttf_response_since_user_message": {
+            "elapsed_time": 0.002091270172968507
+          }
+        },
+        "convai_asr_provider": null,
+        "convai_tts_model": null,
+        "convai_tts_cascade": null,
+        "voice_id": null,
+        "language": null
+      },
+      "rag_retrieval_info": null,
+      "llm_usage": null,
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [],
+      "source_medium": null,
+      "source_event_id": 1,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "user",
+      "agent_metadata": null,
+      "message": "¿Me das una receta de paella valenciana?",
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": null,
+      "time_in_call_secs": 5,
+      "conversation_turn_metrics": null,
+      "rag_retrieval_info": null,
+      "llm_usage": null,
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [],
+      "source_medium": "text",
+      "source_event_id": 2,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "agent",
+      "agent_metadata": {
+        "agent_id": "agent_4901m9nkxeezfrp9q8nbxsnmwcy8",
+        "branch_id": "agtbrch_3801m9nkxfcmetg8asjev7h41mpv",
+        "workflow_node_id": null,
+        "version_id": null
+      },
+      "message": "Yo solo atiendo dudas sobre los servicios de Tervalia. ¿Hay algo de Tervalia en lo que te pueda ayudar?",
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": "gemini-3.5-flash-lite",
+      "time_in_call_secs": 5,
+      "conversation_turn_metrics": {
+        "metrics": {
+          "convai_llm_service_ttf_sentence": {
+            "elapsed_time": 0.3611962280701846
+          },
+          "convai_llm_service_ttfb": {
+            "elapsed_time": 0.3181655581574887
+          },
+          "convai_llm_service_tt_last_sentence": {
+            "elapsed_time": 0.38884569704532623
+          },
+          "convai_ttf_response_since_user_message": {
+            "elapsed_time": 0.43726443708874285
+          }
+        },
+        "convai_asr_provider": null,
+        "convai_tts_model": null,
+        "convai_tts_cascade": null,
+        "voice_id": null,
+        "language": null
+      },
+      "rag_retrieval_info": null,
+      "llm_usage": {
+        "model_usage": {
+          "gemini-3.5-flash-lite": {
+            "input": {
+              "tokens": 1811,
+              "price": 0.00059763
+            },
+            "input_cache_read": {
+              "tokens": 0,
+              "price": 0.0
+            },
+            "input_cache_write": {
+              "tokens": 0,
+              "price": 0.0
+            },
+            "output_total": {
+              "tokens": 27,
+              "price": 7.425e-05
+            },
+            "output_total_reasoning_portion": {
+              "tokens": 0,
+              "price": 0.0
+            }
+          }
+        },
+        "detailed_model_usage": [
+          {
+            "config": {
+              "model": "gemini-3.5-flash-lite",
+              "service_tier": "standard"
+            },
+            "usage": {
+              "input": {
+                "tokens": 1811,
+                "price": 0.00059763
+              },
+              "input_cache_read": {
+                "tokens": 0,
+                "price": 0.0
+              },
+              "input_cache_write": {
+                "tokens": 0,
+                "price": 0.0
+              },
+              "output_total": {
+                "tokens": 27,
+                "price": 7.425e-05
+              },
+              "output_total_reasoning_portion": {
+                "tokens": 0,
+                "price": 0.0
+              }
+            }
+          }
+        ]
+      },
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [
+        {
+          "summary": null,
+          "provider_redact": false,
+          "type": "reasoning"
+        }
+      ],
+      "source_medium": null,
+      "source_event_id": 2,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "user",
+      "agent_metadata": null,
+      "message": "Vale, no pasa nada. Entonces nada, gracias, adiós.",
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": null,
+      "time_in_call_secs": 5,
+      "conversation_turn_metrics": null,
+      "rag_retrieval_info": null,
+      "llm_usage": null,
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [],
+      "source_medium": "text",
+      "source_event_id": 3,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "agent",
+      "agent_metadata": {
+        "agent_id": "agent_4901m9nkxeezfrp9q8nbxsnmwcy8",
+        "branch_id": "agtbrch_3801m9nkxfcmetg8asjev7h41mpv",
+        "workflow_node_id": null,
+        "version_id": null
+      },
+      "message": "De nada. Que tengas un buen día y hasta pronto.",
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": "gemini-3.5-flash-lite",
+      "time_in_call_secs": 5,
+      "conversation_turn_metrics": {
+        "metrics": {
+          "convai_llm_service_ttf_sentence": {
+            "elapsed_time": 0.4439240370411426
+          },
+          "convai_llm_service_ttfb": {
+            "elapsed_time": 0.41613644687458873
+          },
+          "convai_llm_service_tt_last_sentence": {
+            "elapsed_time": 0.44391427701339126
+          },
+          "convai_ttf_response_since_user_message": {
+            "elapsed_time": 0.4925006669946015
+          }
+        },
+        "convai_asr_provider": null,
+        "convai_tts_model": null,
+        "convai_tts_cascade": null,
+        "voice_id": null,
+        "language": null
+      },
+      "rag_retrieval_info": null,
+      "llm_usage": {
+        "model_usage": {
+          "gemini-3.5-flash-lite": {
+            "input": {
+              "tokens": 1852,
+              "price": 0.0006111600000000001
+            },
+            "input_cache_read": {
+              "tokens": 0,
+              "price": 0.0
+            },
+            "input_cache_write": {
+              "tokens": 0,
+              "price": 0.0
+            },
+            "output_total": {
+              "tokens": 12,
+              "price": 3.3e-05
+            },
+            "output_total_reasoning_portion": {
+              "tokens": 0,
+              "price": 0.0
+            }
+          }
+        },
+        "detailed_model_usage": [
+          {
+            "config": {
+              "model": "gemini-3.5-flash-lite",
+              "service_tier": "standard"
+            },
+            "usage": {
+              "input": {
+                "tokens": 1852,
+                "price": 0.0006111600000000001
+              },
+              "input_cache_read": {
+                "tokens": 0,
+                "price": 0.0
+              },
+              "input_cache_write": {
+                "tokens": 0,
+                "price": 0.0
+              },
+              "output_total": {
+                "tokens": 12,
+                "price": 3.3e-05
+              },
+              "output_total_reasoning_portion": {
+                "tokens": 0,
+                "price": 0.0
+              }
+            }
+          }
+        ]
+      },
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [
+        {
+          "summary": null,
+          "provider_redact": false,
+          "type": "reasoning"
+        }
+      ],
+      "source_medium": null,
+      "source_event_id": 3,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "user",
+      "agent_metadata": null,
+      "message": "Vale, igualmente. Adiós.",
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": null,
+      "time_in_call_secs": 5,
+      "conversation_turn_metrics": null,
+      "rag_retrieval_info": null,
+      "llm_usage": null,
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [],
+      "source_medium": "text",
+      "source_event_id": 4,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "agent",
+      "agent_metadata": {
+        "agent_id": "agent_4901m9nkxeezfrp9q8nbxsnmwcy8",
+        "branch_id": "agtbrch_3801m9nkxfcmetg8asjev7h41mpv",
+        "workflow_node_id": null,
+        "version_id": null
+      },
+      "message": "Hasta luego.",
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": "gemini-3.5-flash-lite",
+      "time_in_call_secs": 5,
+      "conversation_turn_metrics": {
+        "metrics": {
+          "convai_llm_service_ttf_sentence": {
+            "elapsed_time": 0.7138156471773982
+          },
+          "convai_llm_service_ttfb": {
+            "elapsed_time": 0.3171728190500289
+          },
+          "convai_llm_service_tt_last_sentence": {
+            "elapsed_time": 0.7138055469840765
+          },
+          "convai_ttf_response_since_user_message": {
+            "elapsed_time": 0.7979261560831219
+          }
+        },
+        "convai_asr_provider": null,
+        "convai_tts_model": null,
+        "convai_tts_cascade": null,
+        "voice_id": null,
+        "language": null
+      },
+      "rag_retrieval_info": null,
+      "llm_usage": {
+        "model_usage": {
+          "gemini-3.5-flash-lite": {
+            "input": {
+              "tokens": 1871,
+              "price": 0.0006174300000000001
+            },
+            "input_cache_read": {
+              "tokens": 0,
+              "price": 0.0
+            },
+            "input_cache_write": {
+              "tokens": 0,
+              "price": 0.0
+            },
+            "output_total": {
+              "tokens": 3,
+              "price": 8.25e-06
+            },
+            "output_total_reasoning_portion": {
+              "tokens": 0,
+              "price": 0.0
+            }
+          }
+        },
+        "detailed_model_usage": [
+          {
+            "config": {
+              "model": "gemini-3.5-flash-lite",
+              "service_tier": "standard"
+            },
+            "usage": {
+              "input": {
+                "tokens": 1871,
+                "price": 0.0006174300000000001
+              },
+              "input_cache_read": {
+                "tokens": 0,
+                "price": 0.0
+              },
+              "input_cache_write": {
+                "tokens": 0,
+                "price": 0.0
+              },
+              "output_total": {
+                "tokens": 3,
+                "price": 8.25e-06
+              },
+              "output_total_reasoning_portion": {
+                "tokens": 0,
+                "price": 0.0
+              }
+            }
+          }
+        ]
+      },
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [
+        {
+          "summary": null,
+          "provider_redact": false,
+          "type": "reasoning"
+        }
+      ],
+      "source_medium": null,
+      "source_event_id": 4,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    }
+  ]
+}

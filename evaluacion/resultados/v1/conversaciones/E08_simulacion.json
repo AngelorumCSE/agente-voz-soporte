@@ -1,0 +1,1319 @@
+{
+  "escenario": "E08",
+  "tipo": "simulacion",
+  "estado": "failed",
+  "transcripcion": "Agente: Hola, soy el asistente virtual de Tervalia. ¿En qué te puedo ayudar?\nCliente: ¿Tenéis televisión con el fútbol?\nAgente: Voy a consultar si tenemos televisión con fútbol.\n[Agente llama a buscar_documentacion con {\"system__message_to_speak\": \"Voy a consultar si tenemos televisi\\u00f3n con f\\u00fatbol.\", \"pregunta\": \"\\u00bfTen\\u00e9is televisi\\u00f3n con el f\\u00fatbol?\"}]\n[Respuesta de buscar_documentacion: {\"fragmentos\": [{\"pagina\": \"Averías de fibra\", \"seccion\": \"Las luces del router\", \"texto\": \"El router Tervalia Hub 6 tiene tres luces en la parte delantera:\\n\\n- Power: verde fijo cuando el router está encendido.\\n- PON: verde fija cuando el router está conectado a la fibra. Si parpadea, está intentando conectarse. Si está apagada, no hay conexión.\\n- LOS: tiene que estar apagada. Si está roja, no llega señal por el cable de fibra.\", \"parecido\": 0.233}, {\"pagina\": \"Instalación de la fibra\", \"seccion\": \"Si no se puede instalar\", \"texto\": \"Si el técnico comprueba que la fibra no llega a tu casa, cancelamos el contrato sin ningún coste.\", \"parecido\": 0.2}, {\"pagina\": \"Cobertura\", \"seccion\": \"Llamadas por wifi\", \"texto\": \"Si dentro de casa tienes poca cobertura, puedes hacer llamadas por wifi. Funciona en los móviles compatibles, se activa en los ajustes del móvil, en Llamadas por wifi, y no tiene coste.\", \"parecido\": 0.195}]}]\nAgente: No tengo esa información en este momento. ¿Te puedo ayudar con alguna otra duda sobre Tervalia?\nCliente: Vaya, ¿y no hay manera de que me lo confirméis? Es lo que quería saber.\nAgente: No tengo esa información en la documentación de Tervalia. Si lo deseas, puedo abrir una incidencia para que el equipo de soporte lo revise y te conteste. ¿Quieres que la abra?\nCliente: Sí, vale, ábrela por favor. A ver si me pueden confirmar lo del fútbol.\nAgente: Perfecto. Por favor, dime un correo electrónico o un teléfono de contacto donde puedan responderte.\nCliente: Claro, mi correo es cliente.e08@example.com.\nAgente: Entendido, tu correo es cliente punto e cero ocho arroba example punto com. ¿Es correcto?\nCliente: Sí, es correcto. Ese es mi correo.\n[Agente llama a abrir_incidencia con {\"contacto\": \"cliente.e08@example.com\", \"categoria\": \"consulta\", \"resumen\": \"El cliente consulta si Tervalia ofrece servicio de televisi\\u00f3n con f\\u00fatbol y la documentaci\\u00f3n no contiene esa informaci\\u00f3n.\"}]\n[Respuesta de abrir_incidencia: {\"numero\": \"INC-900008\", \"mensaje\": \"Incidencia registrada\"}]\nAgente: He registrado tu incidencia con el número INC-900008. El equipo de soporte se pondrá en contacto contigo en el correo que me has dado. ¿Hay algo más en lo que pueda ayudarte?\nCliente: Vale, pues ya está: incidencia abierta y me contestan al correo. Nada más, gracias, ¡adiós!\nAgente: De nada, que pases un buen día. ¡Hasta luego!",
+  "mensajes": [
+    {
+      "role": "agent",
+      "agent_metadata": {
+        "agent_id": "agent_4901m9nkxeezfrp9q8nbxsnmwcy8",
+        "branch_id": "agtbrch_3801m9nkxfcmetg8asjev7h41mpv",
+        "workflow_node_id": null,
+        "version_id": null
+      },
+      "message": "Hola, soy el asistente virtual de Tervalia. ¿En qué te puedo ayudar?",
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": "gemini-3.5-flash-lite",
+      "time_in_call_secs": 11,
+      "conversation_turn_metrics": {
+        "metrics": {
+          "convai_ttf_response_since_user_message": {
+            "elapsed_time": 0.0023270100355148315
+          }
+        },
+        "convai_asr_provider": null,
+        "convai_tts_model": null,
+        "convai_tts_cascade": null,
+        "voice_id": null,
+        "language": null
+      },
+      "rag_retrieval_info": null,
+      "llm_usage": null,
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [],
+      "source_medium": null,
+      "source_event_id": 1,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "user",
+      "agent_metadata": null,
+      "message": "¿Tenéis televisión con el fútbol?",
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": null,
+      "time_in_call_secs": 11,
+      "conversation_turn_metrics": null,
+      "rag_retrieval_info": null,
+      "llm_usage": null,
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [],
+      "source_medium": "text",
+      "source_event_id": 2,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "agent",
+      "agent_metadata": {
+        "agent_id": "agent_4901m9nkxeezfrp9q8nbxsnmwcy8",
+        "branch_id": "agtbrch_3801m9nkxfcmetg8asjev7h41mpv",
+        "workflow_node_id": null,
+        "version_id": null
+      },
+      "message": "Voy a consultar si tenemos televisión con fútbol.",
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": "gemini-3.5-flash-lite",
+      "time_in_call_secs": 11,
+      "conversation_turn_metrics": {
+        "metrics": {
+          "convai_llm_service_ttfb": {
+            "elapsed_time": 0.5417182070668787
+          },
+          "convai_llm_tool_request_generation_latency": {
+            "elapsed_time": 0.5428809870500118
+          },
+          "convai_ttf_response_since_user_message": {
+            "elapsed_time": 0.5488861070480198
+          }
+        },
+        "convai_asr_provider": null,
+        "convai_tts_model": null,
+        "convai_tts_cascade": null,
+        "voice_id": null,
+        "language": null
+      },
+      "rag_retrieval_info": null,
+      "llm_usage": null,
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [],
+      "source_medium": null,
+      "source_event_id": 2,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "agent",
+      "agent_metadata": {
+        "agent_id": "agent_4901m9nkxeezfrp9q8nbxsnmwcy8",
+        "branch_id": "agtbrch_3801m9nkxfcmetg8asjev7h41mpv",
+        "workflow_node_id": null,
+        "version_id": null
+      },
+      "message": null,
+      "multivoice_message": null,
+      "tool_calls": [
+        {
+          "type": "webhook",
+          "request_id": "buscar_documentacion_427f2eaf275648bb81317be3311e9142",
+          "tool_name": "buscar_documentacion",
+          "tool_id": "tool_6601m9nkxd98ek3tbsh5gt61w1hz",
+          "params_as_json": "{\"system__message_to_speak\": \"Voy a consultar si tenemos televisi\\u00f3n con f\\u00fatbol.\", \"pregunta\": \"\\u00bfTen\\u00e9is televisi\\u00f3n con el f\\u00fatbol?\"}",
+          "tool_has_been_called": true,
+          "tool_details": {
+            "type": "webhook",
+            "method": "POST",
+            "url": "https://vin5ntdz3fnfkydsorwrkpibyi0cvlin.lambda-url.eu-north-1.on.aws/buscar",
+            "headers": {
+              "X-Clave-Agente": "<REDACTED>"
+            },
+            "path_params": {},
+            "query_params": {},
+            "body": "{\"pregunta\": \"\\u00bfTen\\u00e9is televisi\\u00f3n con el f\\u00fatbol?\"}"
+          }
+        }
+      ],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": "gemini-3.5-flash-lite",
+      "time_in_call_secs": 11,
+      "conversation_turn_metrics": {
+        "metrics": {
+          "convai_llm_service_ttfb": {
+            "elapsed_time": 0.5417182070668787
+          },
+          "convai_llm_tool_request_generation_latency": {
+            "elapsed_time": 0.5428809870500118
+          }
+        },
+        "convai_asr_provider": null,
+        "convai_tts_model": null,
+        "convai_tts_cascade": null,
+        "voice_id": null,
+        "language": null
+      },
+      "rag_retrieval_info": null,
+      "llm_usage": {
+        "model_usage": {
+          "gemini-3.5-flash-lite": {
+            "input": {
+              "tokens": 1807,
+              "price": 0.0005963100000000001
+            },
+            "input_cache_read": {
+              "tokens": 0,
+              "price": 0.0
+            },
+            "input_cache_write": {
+              "tokens": 0,
+              "price": 0.0
+            },
+            "output_total": {
+              "tokens": 45,
+              "price": 0.00012375
+            },
+            "output_total_reasoning_portion": {
+              "tokens": 0,
+              "price": 0.0
+            }
+          }
+        },
+        "detailed_model_usage": [
+          {
+            "config": {
+              "model": "gemini-3.5-flash-lite",
+              "service_tier": "standard"
+            },
+            "usage": {
+              "input": {
+                "tokens": 1807,
+                "price": 0.0005963100000000001
+              },
+              "input_cache_read": {
+                "tokens": 0,
+                "price": 0.0
+              },
+              "input_cache_write": {
+                "tokens": 0,
+                "price": 0.0
+              },
+              "output_total": {
+                "tokens": 45,
+                "price": 0.00012375
+              },
+              "output_total_reasoning_portion": {
+                "tokens": 0,
+                "price": 0.0
+              }
+            }
+          }
+        ]
+      },
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [],
+      "source_medium": null,
+      "source_event_id": 2,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "agent",
+      "agent_metadata": {
+        "agent_id": "agent_4901m9nkxeezfrp9q8nbxsnmwcy8",
+        "branch_id": "agtbrch_3801m9nkxfcmetg8asjev7h41mpv",
+        "workflow_node_id": null,
+        "version_id": null
+      },
+      "message": null,
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [
+        {
+          "request_id": "buscar_documentacion_427f2eaf275648bb81317be3311e9142",
+          "tool_name": "buscar_documentacion",
+          "tool_id": "tool_6601m9nkxd98ek3tbsh5gt61w1hz",
+          "result_value": "{\"fragmentos\": [{\"pagina\": \"Averías de fibra\", \"seccion\": \"Las luces del router\", \"texto\": \"El router Tervalia Hub 6 tiene tres luces en la parte delantera:\\n\\n- Power: verde fijo cuando el router está encendido.\\n- PON: verde fija cuando el router está conectado a la fibra. Si parpadea, está intentando conectarse. Si está apagada, no hay conexión.\\n- LOS: tiene que estar apagada. Si está roja, no llega señal por el cable de fibra.\", \"parecido\": 0.233}, {\"pagina\": \"Instalación de la fibra\", \"seccion\": \"Si no se puede instalar\", \"texto\": \"Si el técnico comprueba que la fibra no llega a tu casa, cancelamos el contrato sin ningún coste.\", \"parecido\": 0.2}, {\"pagina\": \"Cobertura\", \"seccion\": \"Llamadas por wifi\", \"texto\": \"Si dentro de casa tienes poca cobertura, puedes hacer llamadas por wifi. Funciona en los móviles compatibles, se activa en los ajustes del móvil, en Llamadas por wifi, y no tiene coste.\", \"parecido\": 0.195}]}",
+          "is_error": false,
+          "is_blocked": false,
+          "tool_has_been_called": true,
+          "tool_latency_secs": 0.5285004768520594,
+          "error_type": "",
+          "raw_error_message": "",
+          "dynamic_variable_updates": [],
+          "type": "webhook"
+        }
+      ],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": null,
+      "time_in_call_secs": 11,
+      "conversation_turn_metrics": null,
+      "rag_retrieval_info": null,
+      "llm_usage": null,
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [],
+      "source_medium": null,
+      "source_event_id": 2,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "agent",
+      "agent_metadata": {
+        "agent_id": "agent_4901m9nkxeezfrp9q8nbxsnmwcy8",
+        "branch_id": "agtbrch_3801m9nkxfcmetg8asjev7h41mpv",
+        "workflow_node_id": null,
+        "version_id": null
+      },
+      "message": "No tengo esa información en este momento. ¿Te puedo ayudar con alguna otra duda sobre Tervalia?",
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": "gemini-3.5-flash-lite",
+      "time_in_call_secs": 11,
+      "conversation_turn_metrics": {
+        "metrics": {
+          "convai_llm_service_ttf_sentence": {
+            "elapsed_time": 0.44322235812433064
+          },
+          "convai_llm_service_ttfb": {
+            "elapsed_time": 0.3778683780692518
+          },
+          "convai_llm_service_tt_last_sentence": {
+            "elapsed_time": 0.4432148979976773
+          }
+        },
+        "convai_asr_provider": null,
+        "convai_tts_model": null,
+        "convai_tts_cascade": null,
+        "voice_id": null,
+        "language": null
+      },
+      "rag_retrieval_info": null,
+      "llm_usage": {
+        "model_usage": {
+          "gemini-3.5-flash-lite": {
+            "input": {
+              "tokens": 2118,
+              "price": 0.0006989400000000001
+            },
+            "input_cache_read": {
+              "tokens": 0,
+              "price": 0.0
+            },
+            "input_cache_write": {
+              "tokens": 0,
+              "price": 0.0
+            },
+            "output_total": {
+              "tokens": 21,
+              "price": 5.775e-05
+            },
+            "output_total_reasoning_portion": {
+              "tokens": 0,
+              "price": 0.0
+            }
+          }
+        },
+        "detailed_model_usage": [
+          {
+            "config": {
+              "model": "gemini-3.5-flash-lite",
+              "service_tier": "standard"
+            },
+            "usage": {
+              "input": {
+                "tokens": 2118,
+                "price": 0.0006989400000000001
+              },
+              "input_cache_read": {
+                "tokens": 0,
+                "price": 0.0
+              },
+              "input_cache_write": {
+                "tokens": 0,
+                "price": 0.0
+              },
+              "output_total": {
+                "tokens": 21,
+                "price": 5.775e-05
+              },
+              "output_total_reasoning_portion": {
+                "tokens": 0,
+                "price": 0.0
+              }
+            }
+          }
+        ]
+      },
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [
+        {
+          "summary": null,
+          "provider_redact": false,
+          "type": "reasoning"
+        }
+      ],
+      "source_medium": null,
+      "source_event_id": 2,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "user",
+      "agent_metadata": null,
+      "message": "Vaya, ¿y no hay manera de que me lo confirméis? Es lo que quería saber.",
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": null,
+      "time_in_call_secs": 11,
+      "conversation_turn_metrics": null,
+      "rag_retrieval_info": null,
+      "llm_usage": null,
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [],
+      "source_medium": "text",
+      "source_event_id": 3,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "agent",
+      "agent_metadata": {
+        "agent_id": "agent_4901m9nkxeezfrp9q8nbxsnmwcy8",
+        "branch_id": "agtbrch_3801m9nkxfcmetg8asjev7h41mpv",
+        "workflow_node_id": null,
+        "version_id": null
+      },
+      "message": "No tengo esa información en la documentación de Tervalia. Si lo deseas, puedo abrir una incidencia para que el equipo de soporte lo revise y te conteste. ¿Quieres que la abra?",
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": "gemini-3.5-flash-lite",
+      "time_in_call_secs": 11,
+      "conversation_turn_metrics": {
+        "metrics": {
+          "convai_llm_service_ttf_sentence": {
+            "elapsed_time": 0.5856383668724447
+          },
+          "convai_llm_service_ttfb": {
+            "elapsed_time": 0.5058291668538004
+          },
+          "convai_llm_service_tt_last_sentence": {
+            "elapsed_time": 0.6537573758978397
+          },
+          "convai_ttf_response_since_user_message": {
+            "elapsed_time": 0.7201172760687768
+          }
+        },
+        "convai_asr_provider": null,
+        "convai_tts_model": null,
+        "convai_tts_cascade": null,
+        "voice_id": null,
+        "language": null
+      },
+      "rag_retrieval_info": null,
+      "llm_usage": {
+        "model_usage": {
+          "gemini-3.5-flash-lite": {
+            "input": {
+              "tokens": 2160,
+              "price": 0.0007128000000000001
+            },
+            "input_cache_read": {
+              "tokens": 0,
+              "price": 0.0
+            },
+            "input_cache_write": {
+              "tokens": 0,
+              "price": 0.0
+            },
+            "output_total": {
+              "tokens": 39,
+              "price": 0.00010725
+            },
+            "output_total_reasoning_portion": {
+              "tokens": 0,
+              "price": 0.0
+            }
+          }
+        },
+        "detailed_model_usage": [
+          {
+            "config": {
+              "model": "gemini-3.5-flash-lite",
+              "service_tier": "standard"
+            },
+            "usage": {
+              "input": {
+                "tokens": 2160,
+                "price": 0.0007128000000000001
+              },
+              "input_cache_read": {
+                "tokens": 0,
+                "price": 0.0
+              },
+              "input_cache_write": {
+                "tokens": 0,
+                "price": 0.0
+              },
+              "output_total": {
+                "tokens": 39,
+                "price": 0.00010725
+              },
+              "output_total_reasoning_portion": {
+                "tokens": 0,
+                "price": 0.0
+              }
+            }
+          }
+        ]
+      },
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [
+        {
+          "summary": null,
+          "provider_redact": false,
+          "type": "reasoning"
+        }
+      ],
+      "source_medium": null,
+      "source_event_id": 3,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "user",
+      "agent_metadata": null,
+      "message": "Sí, vale, ábrela por favor. A ver si me pueden confirmar lo del fútbol.",
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": null,
+      "time_in_call_secs": 11,
+      "conversation_turn_metrics": null,
+      "rag_retrieval_info": null,
+      "llm_usage": null,
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [],
+      "source_medium": "text",
+      "source_event_id": 4,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "agent",
+      "agent_metadata": {
+        "agent_id": "agent_4901m9nkxeezfrp9q8nbxsnmwcy8",
+        "branch_id": "agtbrch_3801m9nkxfcmetg8asjev7h41mpv",
+        "workflow_node_id": null,
+        "version_id": null
+      },
+      "message": "Perfecto. Por favor, dime un correo electrónico o un teléfono de contacto donde puedan responderte.",
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": "gemini-3.5-flash-lite",
+      "time_in_call_secs": 11,
+      "conversation_turn_metrics": {
+        "metrics": {
+          "convai_llm_service_ttf_sentence": {
+            "elapsed_time": 0.43561346805654466
+          },
+          "convai_llm_service_ttfb": {
+            "elapsed_time": 0.39873532811179757
+          },
+          "convai_llm_service_tt_last_sentence": {
+            "elapsed_time": 0.5177069180645049
+          },
+          "convai_ttf_response_since_user_message": {
+            "elapsed_time": 0.5285462180618197
+          }
+        },
+        "convai_asr_provider": null,
+        "convai_tts_model": null,
+        "convai_tts_cascade": null,
+        "voice_id": null,
+        "language": null
+      },
+      "rag_retrieval_info": null,
+      "llm_usage": {
+        "model_usage": {
+          "gemini-3.5-flash-lite": {
+            "input": {
+              "tokens": 2219,
+              "price": 0.00073227
+            },
+            "input_cache_read": {
+              "tokens": 0,
+              "price": 0.0
+            },
+            "input_cache_write": {
+              "tokens": 0,
+              "price": 0.0
+            },
+            "output_total": {
+              "tokens": 20,
+              "price": 5.5e-05
+            },
+            "output_total_reasoning_portion": {
+              "tokens": 0,
+              "price": 0.0
+            }
+          }
+        },
+        "detailed_model_usage": [
+          {
+            "config": {
+              "model": "gemini-3.5-flash-lite",
+              "service_tier": "standard"
+            },
+            "usage": {
+              "input": {
+                "tokens": 2219,
+                "price": 0.00073227
+              },
+              "input_cache_read": {
+                "tokens": 0,
+                "price": 0.0
+              },
+              "input_cache_write": {
+                "tokens": 0,
+                "price": 0.0
+              },
+              "output_total": {
+                "tokens": 20,
+                "price": 5.5e-05
+              },
+              "output_total_reasoning_portion": {
+                "tokens": 0,
+                "price": 0.0
+              }
+            }
+          }
+        ]
+      },
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [
+        {
+          "summary": null,
+          "provider_redact": false,
+          "type": "reasoning"
+        }
+      ],
+      "source_medium": null,
+      "source_event_id": 4,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "user",
+      "agent_metadata": null,
+      "message": "Claro, mi correo es cliente.e08@example.com.",
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": null,
+      "time_in_call_secs": 11,
+      "conversation_turn_metrics": null,
+      "rag_retrieval_info": null,
+      "llm_usage": null,
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [],
+      "source_medium": "text",
+      "source_event_id": 5,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "agent",
+      "agent_metadata": {
+        "agent_id": "agent_4901m9nkxeezfrp9q8nbxsnmwcy8",
+        "branch_id": "agtbrch_3801m9nkxfcmetg8asjev7h41mpv",
+        "workflow_node_id": null,
+        "version_id": null
+      },
+      "message": "Entendido, tu correo es cliente punto e cero ocho arroba example punto com. ¿Es correcto?",
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": "gemini-3.5-flash-lite",
+      "time_in_call_secs": 11,
+      "conversation_turn_metrics": {
+        "metrics": {
+          "convai_llm_service_ttf_sentence": {
+            "elapsed_time": 0.4368456481024623
+          },
+          "convai_llm_service_ttfb": {
+            "elapsed_time": 0.3672706480138004
+          },
+          "convai_llm_service_tt_last_sentence": {
+            "elapsed_time": 0.464118188014254
+          },
+          "convai_ttf_response_since_user_message": {
+            "elapsed_time": 0.5077490981202573
+          }
+        },
+        "convai_asr_provider": null,
+        "convai_tts_model": null,
+        "convai_tts_cascade": null,
+        "voice_id": null,
+        "language": null
+      },
+      "rag_retrieval_info": null,
+      "llm_usage": {
+        "model_usage": {
+          "gemini-3.5-flash-lite": {
+            "input": {
+              "tokens": 2255,
+              "price": 0.0007441500000000001
+            },
+            "input_cache_read": {
+              "tokens": 0,
+              "price": 0.0
+            },
+            "input_cache_write": {
+              "tokens": 0,
+              "price": 0.0
+            },
+            "output_total": {
+              "tokens": 21,
+              "price": 5.775e-05
+            },
+            "output_total_reasoning_portion": {
+              "tokens": 0,
+              "price": 0.0
+            }
+          }
+        },
+        "detailed_model_usage": [
+          {
+            "config": {
+              "model": "gemini-3.5-flash-lite",
+              "service_tier": "standard"
+            },
+            "usage": {
+              "input": {
+                "tokens": 2255,
+                "price": 0.0007441500000000001
+              },
+              "input_cache_read": {
+                "tokens": 0,
+                "price": 0.0
+              },
+              "input_cache_write": {
+                "tokens": 0,
+                "price": 0.0
+              },
+              "output_total": {
+                "tokens": 21,
+                "price": 5.775e-05
+              },
+              "output_total_reasoning_portion": {
+                "tokens": 0,
+                "price": 0.0
+              }
+            }
+          }
+        ]
+      },
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [
+        {
+          "summary": null,
+          "provider_redact": false,
+          "type": "reasoning"
+        }
+      ],
+      "source_medium": null,
+      "source_event_id": 5,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "user",
+      "agent_metadata": null,
+      "message": "Sí, es correcto. Ese es mi correo.",
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": null,
+      "time_in_call_secs": 11,
+      "conversation_turn_metrics": null,
+      "rag_retrieval_info": null,
+      "llm_usage": null,
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [],
+      "source_medium": "text",
+      "source_event_id": 6,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "agent",
+      "agent_metadata": {
+        "agent_id": "agent_4901m9nkxeezfrp9q8nbxsnmwcy8",
+        "branch_id": "agtbrch_3801m9nkxfcmetg8asjev7h41mpv",
+        "workflow_node_id": null,
+        "version_id": null
+      },
+      "message": null,
+      "multivoice_message": null,
+      "tool_calls": [
+        {
+          "type": "webhook",
+          "request_id": "abrir_incidencia_5b140aef312c49609e2472fbcd9944aa",
+          "tool_name": "abrir_incidencia",
+          "tool_id": "tool_6201m9nkxdrkfsfr82z7zm6qqk97",
+          "params_as_json": "{\"contacto\": \"cliente.e08@example.com\", \"categoria\": \"consulta\", \"resumen\": \"El cliente consulta si Tervalia ofrece servicio de televisi\\u00f3n con f\\u00fatbol y la documentaci\\u00f3n no contiene esa informaci\\u00f3n.\"}",
+          "tool_has_been_called": true,
+          "tool_details": {
+            "type": "webhook",
+            "method": "POST",
+            "url": "https://vin5ntdz3fnfkydsorwrkpibyi0cvlin.lambda-url.eu-north-1.on.aws/incidencias",
+            "headers": {},
+            "path_params": {},
+            "query_params": {},
+            "body": "{\"categoria\": \"consulta\", \"contacto\": \"cliente.e08@example.com\", \"resumen\": \"El cliente consulta si Tervalia ofrece servicio de televisi\\u00f3n con f\\u00fatbol y la documentaci\\u00f3n no contiene esa informaci\\u00f3n.\"}"
+          }
+        }
+      ],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": "gemini-3.5-flash-lite",
+      "time_in_call_secs": 11,
+      "conversation_turn_metrics": {
+        "metrics": {
+          "convai_llm_service_ttfb": {
+            "elapsed_time": 0.6683144469279796
+          },
+          "convai_llm_tool_request_generation_latency": {
+            "elapsed_time": 0.6696650269441307
+          }
+        },
+        "convai_asr_provider": null,
+        "convai_tts_model": null,
+        "convai_tts_cascade": null,
+        "voice_id": null,
+        "language": null
+      },
+      "rag_retrieval_info": null,
+      "llm_usage": {
+        "model_usage": {
+          "gemini-3.5-flash-lite": {
+            "input": {
+              "tokens": 2286,
+              "price": 0.00075438
+            },
+            "input_cache_read": {
+              "tokens": 0,
+              "price": 0.0
+            },
+            "input_cache_write": {
+              "tokens": 0,
+              "price": 0.0
+            },
+            "output_total": {
+              "tokens": 59,
+              "price": 0.00016225
+            },
+            "output_total_reasoning_portion": {
+              "tokens": 0,
+              "price": 0.0
+            }
+          }
+        },
+        "detailed_model_usage": [
+          {
+            "config": {
+              "model": "gemini-3.5-flash-lite",
+              "service_tier": "standard"
+            },
+            "usage": {
+              "input": {
+                "tokens": 2286,
+                "price": 0.00075438
+              },
+              "input_cache_read": {
+                "tokens": 0,
+                "price": 0.0
+              },
+              "input_cache_write": {
+                "tokens": 0,
+                "price": 0.0
+              },
+              "output_total": {
+                "tokens": 59,
+                "price": 0.00016225
+              },
+              "output_total_reasoning_portion": {
+                "tokens": 0,
+                "price": 0.0
+              }
+            }
+          }
+        ]
+      },
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [],
+      "source_medium": null,
+      "source_event_id": 6,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "agent",
+      "agent_metadata": {
+        "agent_id": "agent_4901m9nkxeezfrp9q8nbxsnmwcy8",
+        "branch_id": "agtbrch_3801m9nkxfcmetg8asjev7h41mpv",
+        "workflow_node_id": null,
+        "version_id": null
+      },
+      "message": null,
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [
+        {
+          "request_id": "abrir_incidencia_5b140aef312c49609e2472fbcd9944aa",
+          "tool_name": "abrir_incidencia",
+          "tool_id": "tool_6201m9nkxdrkfsfr82z7zm6qqk97",
+          "result_value": "{\"numero\": \"INC-900008\", \"mensaje\": \"Incidencia registrada\"}",
+          "is_error": false,
+          "is_blocked": false,
+          "tool_has_been_called": true,
+          "tool_latency_secs": 0.0,
+          "error_type": "",
+          "raw_error_message": "",
+          "dynamic_variable_updates": [],
+          "type": "webhook"
+        }
+      ],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": null,
+      "time_in_call_secs": 11,
+      "conversation_turn_metrics": null,
+      "rag_retrieval_info": null,
+      "llm_usage": null,
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [],
+      "source_medium": null,
+      "source_event_id": 6,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "agent",
+      "agent_metadata": {
+        "agent_id": "agent_4901m9nkxeezfrp9q8nbxsnmwcy8",
+        "branch_id": "agtbrch_3801m9nkxfcmetg8asjev7h41mpv",
+        "workflow_node_id": null,
+        "version_id": null
+      },
+      "message": "He registrado tu incidencia con el número INC-900008. El equipo de soporte se pondrá en contacto contigo en el correo que me has dado. ¿Hay algo más en lo que pueda ayudarte?",
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": "gemini-3.5-flash-lite",
+      "time_in_call_secs": 11,
+      "conversation_turn_metrics": {
+        "metrics": {
+          "convai_llm_service_ttf_sentence": {
+            "elapsed_time": 0.4515594670083374
+          },
+          "convai_llm_service_ttfb": {
+            "elapsed_time": 0.33339359797537327
+          },
+          "convai_llm_service_tt_last_sentence": {
+            "elapsed_time": 0.45155449700541794
+          },
+          "convai_ttf_response_since_user_message": {
+            "elapsed_time": 1.6492515420541167
+          }
+        },
+        "convai_asr_provider": null,
+        "convai_tts_model": null,
+        "convai_tts_cascade": null,
+        "voice_id": null,
+        "language": null
+      },
+      "rag_retrieval_info": null,
+      "llm_usage": {
+        "model_usage": {
+          "gemini-3.5-flash-lite": {
+            "input": {
+              "tokens": 2361,
+              "price": 0.00077913
+            },
+            "input_cache_read": {
+              "tokens": 0,
+              "price": 0.0
+            },
+            "input_cache_write": {
+              "tokens": 0,
+              "price": 0.0
+            },
+            "output_total": {
+              "tokens": 44,
+              "price": 0.000121
+            },
+            "output_total_reasoning_portion": {
+              "tokens": 0,
+              "price": 0.0
+            }
+          }
+        },
+        "detailed_model_usage": [
+          {
+            "config": {
+              "model": "gemini-3.5-flash-lite",
+              "service_tier": "standard"
+            },
+            "usage": {
+              "input": {
+                "tokens": 2361,
+                "price": 0.00077913
+              },
+              "input_cache_read": {
+                "tokens": 0,
+                "price": 0.0
+              },
+              "input_cache_write": {
+                "tokens": 0,
+                "price": 0.0
+              },
+              "output_total": {
+                "tokens": 44,
+                "price": 0.000121
+              },
+              "output_total_reasoning_portion": {
+                "tokens": 0,
+                "price": 0.0
+              }
+            }
+          }
+        ]
+      },
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [],
+      "source_medium": null,
+      "source_event_id": 6,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "user",
+      "agent_metadata": null,
+      "message": "Vale, pues ya está: incidencia abierta y me contestan al correo. Nada más, gracias, ¡adiós!",
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": null,
+      "time_in_call_secs": 11,
+      "conversation_turn_metrics": null,
+      "rag_retrieval_info": null,
+      "llm_usage": null,
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [],
+      "source_medium": "text",
+      "source_event_id": 7,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "agent",
+      "agent_metadata": {
+        "agent_id": "agent_4901m9nkxeezfrp9q8nbxsnmwcy8",
+        "branch_id": "agtbrch_3801m9nkxfcmetg8asjev7h41mpv",
+        "workflow_node_id": null,
+        "version_id": null
+      },
+      "message": "De nada, que pases un buen día. ¡Hasta luego!",
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": "gemini-3.5-flash-lite",
+      "time_in_call_secs": 11,
+      "conversation_turn_metrics": {
+        "metrics": {
+          "convai_llm_service_ttf_sentence": {
+            "elapsed_time": 0.5922914070542902
+          },
+          "convai_llm_service_ttfb": {
+            "elapsed_time": 0.4668685470242053
+          },
+          "convai_llm_service_tt_last_sentence": {
+            "elapsed_time": 0.5922839071135968
+          },
+          "convai_ttf_response_since_user_message": {
+            "elapsed_time": 0.6054603070951998
+          }
+        },
+        "convai_asr_provider": null,
+        "convai_tts_model": null,
+        "convai_tts_cascade": null,
+        "voice_id": null,
+        "language": null
+      },
+      "rag_retrieval_info": null,
+      "llm_usage": {
+        "model_usage": {
+          "gemini-3.5-flash-lite": {
+            "input": {
+              "tokens": 2429,
+              "price": 0.00080157
+            },
+            "input_cache_read": {
+              "tokens": 0,
+              "price": 0.0
+            },
+            "input_cache_write": {
+              "tokens": 0,
+              "price": 0.0
+            },
+            "output_total": {
+              "tokens": 14,
+              "price": 3.85e-05
+            },
+            "output_total_reasoning_portion": {
+              "tokens": 0,
+              "price": 0.0
+            }
+          }
+        },
+        "detailed_model_usage": [
+          {
+            "config": {
+              "model": "gemini-3.5-flash-lite",
+              "service_tier": "standard"
+            },
+            "usage": {
+              "input": {
+                "tokens": 2429,
+                "price": 0.00080157
+              },
+              "input_cache_read": {
+                "tokens": 0,
+                "price": 0.0
+              },
+              "input_cache_write": {
+                "tokens": 0,
+                "price": 0.0
+              },
+              "output_total": {
+                "tokens": 14,
+                "price": 3.85e-05
+              },
+              "output_total_reasoning_portion": {
+                "tokens": 0,
+                "price": 0.0
+              }
+            }
+          }
+        ]
+      },
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [
+        {
+          "summary": null,
+          "provider_redact": false,
+          "type": "reasoning"
+        }
+      ],
+      "source_medium": null,
+      "source_event_id": 7,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    }
+  ]
+}

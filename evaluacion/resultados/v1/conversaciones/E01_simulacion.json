@@ -1,0 +1,1087 @@
+{
+  "escenario": "E01",
+  "tipo": "simulacion",
+  "estado": "passed",
+  "transcripcion": "Agente: Hola, soy el asistente virtual de Tervalia. ¿En qué te puedo ayudar?\nCliente: Hola, ¿cuánto cuesta la fibra de seiscientos megas?\nAgente: Voy a consultar el precio de la fibra.\n[Agente llama a buscar_documentacion con {\"system__message_to_speak\": \"Voy a consultar el precio de la fibra.\", \"pregunta\": \"\\u00bfCu\\u00e1nto cuesta la fibra de seiscientos megas?\"}]\n[Respuesta de buscar_documentacion: {\"fragmentos\": [{\"pagina\": \"Tarifas de fibra\", \"seccion\": \"Precios de la fibra\", \"texto\": \"| Tarifa | Velocidad | Precio al mes |\\n|---|---|---|\\n| Fibra 300 Mb | 300 Mb simétricos | 24 € |\\n| Fibra 600 Mb | 600 Mb simétricos | 29 € |\\n| Fibra 1 Gb | 1 Gb simétrico | 36 € |\", \"parecido\": 0.612}, {\"pagina\": \"Instalación de la fibra\", \"seccion\": \"Coste de la instalación\", \"texto\": \"La instalación es gratis si contratas con 12 meses de permanencia. Sin permanencia cuesta 60 €. Ver «Tarifas de fibra».\", \"parecido\": 0.534}, {\"pagina\": \"Tarifas de fibra\", \"seccion\": \"Alta e instalación\", \"texto\": \"Al contratar la fibra eliges una de estas dos opciones:\\n\\n1. Con permanencia de 12 meses: la instalación es gratis.\\n2. Sin permanencia: pagas 60 € de instalación una sola vez, en la primera factura.\\n\\nLas condiciones de la permanencia están en la página «Permanencia y bajas».\", \"parecido\": 0.518}]}]\nAgente: La fibra de seiscientos megas cuesta veintinueve euros al mes. ¿Te gustaría saber algo más sobre las tarifas?\nCliente: Vale, ¿y el router va incluido en ese precio?\nAgente: Voy a consultar la información sobre el router.\n[Agente llama a buscar_documentacion con {\"pregunta\": \"\\u00bfEl router va incluido en el precio de la fibra?\", \"system__message_to_speak\": \"Voy a comprobar lo del router.\"}]\n[Respuesta de buscar_documentacion: {\"fragmentos\": [{\"pagina\": \"Tarifas de fibra\", \"seccion\": \"Qué incluye la fibra\", \"texto\": \"Las tres tarifas incluyen el router Tervalia Hub 6, con wifi 6. Tervalia no ofrece línea fija: la fibra es solo conexión a internet.\", \"parecido\": 0.642}, {\"pagina\": \"Router y wifi\", \"seccion\": \"El router de Tervalia\", \"texto\": \"Todas las tarifas de fibra incluyen el router Tervalia Hub 6, con wifi 6. El router es de Tervalia y hay que devolverlo al dar de baja la fibra. El Hub 6 es el único router que funciona en la red de Tervalia.\", \"parecido\": 0.602}, {\"pagina\": \"Tarifas de fibra\", \"seccion\": \"Precios de la fibra\", \"texto\": \"| Tarifa | Velocidad | Precio al mes |\\n|---|---|---|\\n| Fibra 300 Mb | 300 Mb simétricos | 24 € |\\n| Fibra 600 Mb | 600 Mb simétricos | 29 € |\\n| Fibra 1 Gb | 1 Gb simétrico | 36 € |\", \"parecido\": 0.481}]}]\nAgente: Sí, el router Tervalia Hub 6 con wifi seis va incluido en el precio. ¿Hay alguna otra duda que tengas?\nCliente: Vale, perfecto, eso era todo. Muchas gracias, ¡hasta luego!\nAgente: De nada. Que tengas un buen día y hasta luego.\nCliente: Gracias, hasta luego.\nAgente: ¡Hasta luego! Si necesitas algo más en el futuro, aquí estaré.",
+  "mensajes": [
+    {
+      "role": "agent",
+      "agent_metadata": {
+        "agent_id": "agent_4901m9nkxeezfrp9q8nbxsnmwcy8",
+        "branch_id": "agtbrch_3801m9nkxfcmetg8asjev7h41mpv",
+        "workflow_node_id": null,
+        "version_id": null
+      },
+      "message": "Hola, soy el asistente virtual de Tervalia. ¿En qué te puedo ayudar?",
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": "gemini-3.5-flash-lite",
+      "time_in_call_secs": 10,
+      "conversation_turn_metrics": {
+        "metrics": {
+          "convai_ttf_response_since_user_message": {
+            "elapsed_time": 0.0022410699166357517
+          }
+        },
+        "convai_asr_provider": null,
+        "convai_tts_model": null,
+        "convai_tts_cascade": null,
+        "voice_id": null,
+        "language": null
+      },
+      "rag_retrieval_info": null,
+      "llm_usage": null,
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [],
+      "source_medium": null,
+      "source_event_id": 1,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "user",
+      "agent_metadata": null,
+      "message": "Hola, ¿cuánto cuesta la fibra de seiscientos megas?",
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": null,
+      "time_in_call_secs": 10,
+      "conversation_turn_metrics": null,
+      "rag_retrieval_info": null,
+      "llm_usage": null,
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [],
+      "source_medium": "text",
+      "source_event_id": 2,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "agent",
+      "agent_metadata": {
+        "agent_id": "agent_4901m9nkxeezfrp9q8nbxsnmwcy8",
+        "branch_id": "agtbrch_3801m9nkxfcmetg8asjev7h41mpv",
+        "workflow_node_id": null,
+        "version_id": null
+      },
+      "message": "Voy a consultar el precio de la fibra.",
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": "gemini-3.5-flash-lite",
+      "time_in_call_secs": 10,
+      "conversation_turn_metrics": {
+        "metrics": {
+          "convai_llm_service_ttfb": {
+            "elapsed_time": 0.533346917014569
+          },
+          "convai_llm_tool_request_generation_latency": {
+            "elapsed_time": 0.5338365770876408
+          },
+          "convai_ttf_response_since_user_message": {
+            "elapsed_time": 0.5751151470467448
+          }
+        },
+        "convai_asr_provider": null,
+        "convai_tts_model": null,
+        "convai_tts_cascade": null,
+        "voice_id": null,
+        "language": null
+      },
+      "rag_retrieval_info": null,
+      "llm_usage": null,
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [],
+      "source_medium": null,
+      "source_event_id": 2,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "agent",
+      "agent_metadata": {
+        "agent_id": "agent_4901m9nkxeezfrp9q8nbxsnmwcy8",
+        "branch_id": "agtbrch_3801m9nkxfcmetg8asjev7h41mpv",
+        "workflow_node_id": null,
+        "version_id": null
+      },
+      "message": null,
+      "multivoice_message": null,
+      "tool_calls": [
+        {
+          "type": "webhook",
+          "request_id": "buscar_documentacion_2c80b5afb0c24ff7aa289937d029fc3a",
+          "tool_name": "buscar_documentacion",
+          "tool_id": "tool_6601m9nkxd98ek3tbsh5gt61w1hz",
+          "params_as_json": "{\"system__message_to_speak\": \"Voy a consultar el precio de la fibra.\", \"pregunta\": \"\\u00bfCu\\u00e1nto cuesta la fibra de seiscientos megas?\"}",
+          "tool_has_been_called": true,
+          "tool_details": {
+            "type": "webhook",
+            "method": "POST",
+            "url": "https://vin5ntdz3fnfkydsorwrkpibyi0cvlin.lambda-url.eu-north-1.on.aws/buscar",
+            "headers": {
+              "X-Clave-Agente": "<REDACTED>"
+            },
+            "path_params": {},
+            "query_params": {},
+            "body": "{\"pregunta\": \"\\u00bfCu\\u00e1nto cuesta la fibra de seiscientos megas?\"}"
+          }
+        }
+      ],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": "gemini-3.5-flash-lite",
+      "time_in_call_secs": 10,
+      "conversation_turn_metrics": {
+        "metrics": {
+          "convai_llm_service_ttfb": {
+            "elapsed_time": 0.533346917014569
+          },
+          "convai_llm_tool_request_generation_latency": {
+            "elapsed_time": 0.5338365770876408
+          }
+        },
+        "convai_asr_provider": null,
+        "convai_tts_model": null,
+        "convai_tts_cascade": null,
+        "voice_id": null,
+        "language": null
+      },
+      "rag_retrieval_info": null,
+      "llm_usage": {
+        "model_usage": {
+          "gemini-3.5-flash-lite": {
+            "input": {
+              "tokens": 1814,
+              "price": 0.00059862
+            },
+            "input_cache_read": {
+              "tokens": 0,
+              "price": 0.0
+            },
+            "input_cache_write": {
+              "tokens": 0,
+              "price": 0.0
+            },
+            "output_total": {
+              "tokens": 49,
+              "price": 0.00013475
+            },
+            "output_total_reasoning_portion": {
+              "tokens": 0,
+              "price": 0.0
+            }
+          }
+        },
+        "detailed_model_usage": [
+          {
+            "config": {
+              "model": "gemini-3.5-flash-lite",
+              "service_tier": "standard"
+            },
+            "usage": {
+              "input": {
+                "tokens": 1814,
+                "price": 0.00059862
+              },
+              "input_cache_read": {
+                "tokens": 0,
+                "price": 0.0
+              },
+              "input_cache_write": {
+                "tokens": 0,
+                "price": 0.0
+              },
+              "output_total": {
+                "tokens": 49,
+                "price": 0.00013475
+              },
+              "output_total_reasoning_portion": {
+                "tokens": 0,
+                "price": 0.0
+              }
+            }
+          }
+        ]
+      },
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [],
+      "source_medium": null,
+      "source_event_id": 2,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "agent",
+      "agent_metadata": {
+        "agent_id": "agent_4901m9nkxeezfrp9q8nbxsnmwcy8",
+        "branch_id": "agtbrch_3801m9nkxfcmetg8asjev7h41mpv",
+        "workflow_node_id": null,
+        "version_id": null
+      },
+      "message": null,
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [
+        {
+          "request_id": "buscar_documentacion_2c80b5afb0c24ff7aa289937d029fc3a",
+          "tool_name": "buscar_documentacion",
+          "tool_id": "tool_6601m9nkxd98ek3tbsh5gt61w1hz",
+          "result_value": "{\"fragmentos\": [{\"pagina\": \"Tarifas de fibra\", \"seccion\": \"Precios de la fibra\", \"texto\": \"| Tarifa | Velocidad | Precio al mes |\\n|---|---|---|\\n| Fibra 300 Mb | 300 Mb simétricos | 24 € |\\n| Fibra 600 Mb | 600 Mb simétricos | 29 € |\\n| Fibra 1 Gb | 1 Gb simétrico | 36 € |\", \"parecido\": 0.612}, {\"pagina\": \"Instalación de la fibra\", \"seccion\": \"Coste de la instalación\", \"texto\": \"La instalación es gratis si contratas con 12 meses de permanencia. Sin permanencia cuesta 60 €. Ver «Tarifas de fibra».\", \"parecido\": 0.534}, {\"pagina\": \"Tarifas de fibra\", \"seccion\": \"Alta e instalación\", \"texto\": \"Al contratar la fibra eliges una de estas dos opciones:\\n\\n1. Con permanencia de 12 meses: la instalación es gratis.\\n2. Sin permanencia: pagas 60 € de instalación una sola vez, en la primera factura.\\n\\nLas condiciones de la permanencia están en la página «Permanencia y bajas».\", \"parecido\": 0.518}]}",
+          "is_error": false,
+          "is_blocked": false,
+          "tool_has_been_called": true,
+          "tool_latency_secs": 1.9052091699559242,
+          "error_type": "",
+          "raw_error_message": "",
+          "dynamic_variable_updates": [],
+          "type": "webhook"
+        }
+      ],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": null,
+      "time_in_call_secs": 10,
+      "conversation_turn_metrics": null,
+      "rag_retrieval_info": null,
+      "llm_usage": null,
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [],
+      "source_medium": null,
+      "source_event_id": 2,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "agent",
+      "agent_metadata": {
+        "agent_id": "agent_4901m9nkxeezfrp9q8nbxsnmwcy8",
+        "branch_id": "agtbrch_3801m9nkxfcmetg8asjev7h41mpv",
+        "workflow_node_id": null,
+        "version_id": null
+      },
+      "message": "La fibra de seiscientos megas cuesta veintinueve euros al mes. ¿Te gustaría saber algo más sobre las tarifas?",
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": "gemini-3.5-flash-lite",
+      "time_in_call_secs": 10,
+      "conversation_turn_metrics": {
+        "metrics": {
+          "convai_llm_service_ttf_sentence": {
+            "elapsed_time": 0.44520758814178407
+          },
+          "convai_llm_service_ttfb": {
+            "elapsed_time": 0.40814345818944275
+          },
+          "convai_llm_service_tt_last_sentence": {
+            "elapsed_time": 0.49202006799168885
+          }
+        },
+        "convai_asr_provider": null,
+        "convai_tts_model": null,
+        "convai_tts_cascade": null,
+        "voice_id": null,
+        "language": null
+      },
+      "rag_retrieval_info": null,
+      "llm_usage": {
+        "model_usage": {
+          "gemini-3.5-flash-lite": {
+            "input": {
+              "tokens": 2173,
+              "price": 0.00071709
+            },
+            "input_cache_read": {
+              "tokens": 0,
+              "price": 0.0
+            },
+            "input_cache_write": {
+              "tokens": 0,
+              "price": 0.0
+            },
+            "output_total": {
+              "tokens": 27,
+              "price": 7.425e-05
+            },
+            "output_total_reasoning_portion": {
+              "tokens": 0,
+              "price": 0.0
+            }
+          }
+        },
+        "detailed_model_usage": [
+          {
+            "config": {
+              "model": "gemini-3.5-flash-lite",
+              "service_tier": "standard"
+            },
+            "usage": {
+              "input": {
+                "tokens": 2173,
+                "price": 0.00071709
+              },
+              "input_cache_read": {
+                "tokens": 0,
+                "price": 0.0
+              },
+              "input_cache_write": {
+                "tokens": 0,
+                "price": 0.0
+              },
+              "output_total": {
+                "tokens": 27,
+                "price": 7.425e-05
+              },
+              "output_total_reasoning_portion": {
+                "tokens": 0,
+                "price": 0.0
+              }
+            }
+          }
+        ]
+      },
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [
+        {
+          "summary": null,
+          "provider_redact": false,
+          "type": "reasoning"
+        }
+      ],
+      "source_medium": null,
+      "source_event_id": 2,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "user",
+      "agent_metadata": null,
+      "message": "Vale, ¿y el router va incluido en ese precio?",
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": null,
+      "time_in_call_secs": 10,
+      "conversation_turn_metrics": null,
+      "rag_retrieval_info": null,
+      "llm_usage": null,
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [],
+      "source_medium": "text",
+      "source_event_id": 3,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "agent",
+      "agent_metadata": {
+        "agent_id": "agent_4901m9nkxeezfrp9q8nbxsnmwcy8",
+        "branch_id": "agtbrch_3801m9nkxfcmetg8asjev7h41mpv",
+        "workflow_node_id": null,
+        "version_id": null
+      },
+      "message": "Voy a consultar la información sobre el router.",
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": "gemini-3.5-flash-lite",
+      "time_in_call_secs": 10,
+      "conversation_turn_metrics": {
+        "metrics": {
+          "convai_llm_service_ttf_sentence": {
+            "elapsed_time": 0.758864905918017
+          },
+          "convai_llm_service_ttfb": {
+            "elapsed_time": 0.5524035568814725
+          },
+          "convai_llm_service_tt_last_sentence": {
+            "elapsed_time": 0.7588588260114193
+          },
+          "convai_ttf_response_since_user_message": {
+            "elapsed_time": 0.7698927361052483
+          }
+        },
+        "convai_asr_provider": null,
+        "convai_tts_model": null,
+        "convai_tts_cascade": null,
+        "voice_id": null,
+        "language": null
+      },
+      "rag_retrieval_info": null,
+      "llm_usage": null,
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [],
+      "source_medium": null,
+      "source_event_id": 3,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "agent",
+      "agent_metadata": {
+        "agent_id": "agent_4901m9nkxeezfrp9q8nbxsnmwcy8",
+        "branch_id": "agtbrch_3801m9nkxfcmetg8asjev7h41mpv",
+        "workflow_node_id": null,
+        "version_id": null
+      },
+      "message": null,
+      "multivoice_message": null,
+      "tool_calls": [
+        {
+          "type": "webhook",
+          "request_id": "buscar_documentacion_f5166c5212b548e19e564a81bd05e61d",
+          "tool_name": "buscar_documentacion",
+          "tool_id": "tool_6601m9nkxd98ek3tbsh5gt61w1hz",
+          "params_as_json": "{\"pregunta\": \"\\u00bfEl router va incluido en el precio de la fibra?\", \"system__message_to_speak\": \"Voy a comprobar lo del router.\"}",
+          "tool_has_been_called": true,
+          "tool_details": {
+            "type": "webhook",
+            "method": "POST",
+            "url": "https://vin5ntdz3fnfkydsorwrkpibyi0cvlin.lambda-url.eu-north-1.on.aws/buscar",
+            "headers": {
+              "X-Clave-Agente": "<REDACTED>"
+            },
+            "path_params": {},
+            "query_params": {},
+            "body": "{\"pregunta\": \"\\u00bfEl router va incluido en el precio de la fibra?\"}"
+          }
+        }
+      ],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": "gemini-3.5-flash-lite",
+      "time_in_call_secs": 10,
+      "conversation_turn_metrics": {
+        "metrics": {
+          "convai_llm_service_ttf_sentence": {
+            "elapsed_time": 0.758864905918017
+          },
+          "convai_llm_service_ttfb": {
+            "elapsed_time": 0.5524035568814725
+          },
+          "convai_llm_tool_request_generation_latency": {
+            "elapsed_time": 0.0008879299275577068
+          },
+          "convai_llm_service_tt_last_sentence": {
+            "elapsed_time": 0.7588588260114193
+          }
+        },
+        "convai_asr_provider": null,
+        "convai_tts_model": null,
+        "convai_tts_cascade": null,
+        "voice_id": null,
+        "language": null
+      },
+      "rag_retrieval_info": null,
+      "llm_usage": {
+        "model_usage": {
+          "gemini-3.5-flash-lite": {
+            "input": {
+              "tokens": 2212,
+              "price": 0.00072996
+            },
+            "input_cache_read": {
+              "tokens": 0,
+              "price": 0.0
+            },
+            "input_cache_write": {
+              "tokens": 0,
+              "price": 0.0
+            },
+            "output_total": {
+              "tokens": 56,
+              "price": 0.000154
+            },
+            "output_total_reasoning_portion": {
+              "tokens": 0,
+              "price": 0.0
+            }
+          }
+        },
+        "detailed_model_usage": [
+          {
+            "config": {
+              "model": "gemini-3.5-flash-lite",
+              "service_tier": "standard"
+            },
+            "usage": {
+              "input": {
+                "tokens": 2212,
+                "price": 0.00072996
+              },
+              "input_cache_read": {
+                "tokens": 0,
+                "price": 0.0
+              },
+              "input_cache_write": {
+                "tokens": 0,
+                "price": 0.0
+              },
+              "output_total": {
+                "tokens": 56,
+                "price": 0.000154
+              },
+              "output_total_reasoning_portion": {
+                "tokens": 0,
+                "price": 0.0
+              }
+            }
+          }
+        ]
+      },
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [],
+      "source_medium": null,
+      "source_event_id": 3,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "agent",
+      "agent_metadata": {
+        "agent_id": "agent_4901m9nkxeezfrp9q8nbxsnmwcy8",
+        "branch_id": "agtbrch_3801m9nkxfcmetg8asjev7h41mpv",
+        "workflow_node_id": null,
+        "version_id": null
+      },
+      "message": null,
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [
+        {
+          "request_id": "buscar_documentacion_f5166c5212b548e19e564a81bd05e61d",
+          "tool_name": "buscar_documentacion",
+          "tool_id": "tool_6601m9nkxd98ek3tbsh5gt61w1hz",
+          "result_value": "{\"fragmentos\": [{\"pagina\": \"Tarifas de fibra\", \"seccion\": \"Qué incluye la fibra\", \"texto\": \"Las tres tarifas incluyen el router Tervalia Hub 6, con wifi 6. Tervalia no ofrece línea fija: la fibra es solo conexión a internet.\", \"parecido\": 0.642}, {\"pagina\": \"Router y wifi\", \"seccion\": \"El router de Tervalia\", \"texto\": \"Todas las tarifas de fibra incluyen el router Tervalia Hub 6, con wifi 6. El router es de Tervalia y hay que devolverlo al dar de baja la fibra. El Hub 6 es el único router que funciona en la red de Tervalia.\", \"parecido\": 0.602}, {\"pagina\": \"Tarifas de fibra\", \"seccion\": \"Precios de la fibra\", \"texto\": \"| Tarifa | Velocidad | Precio al mes |\\n|---|---|---|\\n| Fibra 300 Mb | 300 Mb simétricos | 24 € |\\n| Fibra 600 Mb | 600 Mb simétricos | 29 € |\\n| Fibra 1 Gb | 1 Gb simétrico | 36 € |\", \"parecido\": 0.481}]}",
+          "is_error": false,
+          "is_blocked": false,
+          "tool_has_been_called": true,
+          "tool_latency_secs": 0.47537869797088206,
+          "error_type": "",
+          "raw_error_message": "",
+          "dynamic_variable_updates": [],
+          "type": "webhook"
+        }
+      ],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": null,
+      "time_in_call_secs": 10,
+      "conversation_turn_metrics": null,
+      "rag_retrieval_info": null,
+      "llm_usage": null,
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [],
+      "source_medium": null,
+      "source_event_id": 3,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "agent",
+      "agent_metadata": {
+        "agent_id": "agent_4901m9nkxeezfrp9q8nbxsnmwcy8",
+        "branch_id": "agtbrch_3801m9nkxfcmetg8asjev7h41mpv",
+        "workflow_node_id": null,
+        "version_id": null
+      },
+      "message": "Sí, el router Tervalia Hub 6 con wifi seis va incluido en el precio. ¿Hay alguna otra duda que tengas?",
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": "gemini-3.5-flash-lite",
+      "time_in_call_secs": 10,
+      "conversation_turn_metrics": {
+        "metrics": {
+          "convai_llm_service_ttf_sentence": {
+            "elapsed_time": 0.44581386679783463
+          },
+          "convai_llm_service_ttfb": {
+            "elapsed_time": 0.40709803788922727
+          },
+          "convai_llm_service_tt_last_sentence": {
+            "elapsed_time": 0.4833424368407577
+          }
+        },
+        "convai_asr_provider": null,
+        "convai_tts_model": null,
+        "convai_tts_cascade": null,
+        "voice_id": null,
+        "language": null
+      },
+      "rag_retrieval_info": null,
+      "llm_usage": {
+        "model_usage": {
+          "gemini-3.5-flash-lite": {
+            "input": {
+              "tokens": 2551,
+              "price": 0.00084183
+            },
+            "input_cache_read": {
+              "tokens": 0,
+              "price": 0.0
+            },
+            "input_cache_write": {
+              "tokens": 0,
+              "price": 0.0
+            },
+            "output_total": {
+              "tokens": 27,
+              "price": 7.425e-05
+            },
+            "output_total_reasoning_portion": {
+              "tokens": 0,
+              "price": 0.0
+            }
+          }
+        },
+        "detailed_model_usage": [
+          {
+            "config": {
+              "model": "gemini-3.5-flash-lite",
+              "service_tier": "standard"
+            },
+            "usage": {
+              "input": {
+                "tokens": 2551,
+                "price": 0.00084183
+              },
+              "input_cache_read": {
+                "tokens": 0,
+                "price": 0.0
+              },
+              "input_cache_write": {
+                "tokens": 0,
+                "price": 0.0
+              },
+              "output_total": {
+                "tokens": 27,
+                "price": 7.425e-05
+              },
+              "output_total_reasoning_portion": {
+                "tokens": 0,
+                "price": 0.0
+              }
+            }
+          }
+        ]
+      },
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [],
+      "source_medium": null,
+      "source_event_id": 3,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "user",
+      "agent_metadata": null,
+      "message": "Vale, perfecto, eso era todo. Muchas gracias, ¡hasta luego!",
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": null,
+      "time_in_call_secs": 10,
+      "conversation_turn_metrics": null,
+      "rag_retrieval_info": null,
+      "llm_usage": null,
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [],
+      "source_medium": "text",
+      "source_event_id": 4,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "agent",
+      "agent_metadata": {
+        "agent_id": "agent_4901m9nkxeezfrp9q8nbxsnmwcy8",
+        "branch_id": "agtbrch_3801m9nkxfcmetg8asjev7h41mpv",
+        "workflow_node_id": null,
+        "version_id": null
+      },
+      "message": "De nada. Que tengas un buen día y hasta luego.",
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": "gemini-3.5-flash-lite",
+      "time_in_call_secs": 10,
+      "conversation_turn_metrics": {
+        "metrics": {
+          "convai_llm_service_ttf_sentence": {
+            "elapsed_time": 0.41039738804101944
+          },
+          "convai_llm_service_ttfb": {
+            "elapsed_time": 0.37250913796015084
+          },
+          "convai_llm_service_tt_last_sentence": {
+            "elapsed_time": 0.4103876280132681
+          },
+          "convai_ttf_response_since_user_message": {
+            "elapsed_time": 0.488367527956143
+          }
+        },
+        "convai_asr_provider": null,
+        "convai_tts_model": null,
+        "convai_tts_cascade": null,
+        "voice_id": null,
+        "language": null
+      },
+      "rag_retrieval_info": null,
+      "llm_usage": {
+        "model_usage": {
+          "gemini-3.5-flash-lite": {
+            "input": {
+              "tokens": 2593,
+              "price": 0.0008556900000000001
+            },
+            "input_cache_read": {
+              "tokens": 0,
+              "price": 0.0
+            },
+            "input_cache_write": {
+              "tokens": 0,
+              "price": 0.0
+            },
+            "output_total": {
+              "tokens": 12,
+              "price": 3.3e-05
+            },
+            "output_total_reasoning_portion": {
+              "tokens": 0,
+              "price": 0.0
+            }
+          }
+        },
+        "detailed_model_usage": [
+          {
+            "config": {
+              "model": "gemini-3.5-flash-lite",
+              "service_tier": "standard"
+            },
+            "usage": {
+              "input": {
+                "tokens": 2593,
+                "price": 0.0008556900000000001
+              },
+              "input_cache_read": {
+                "tokens": 0,
+                "price": 0.0
+              },
+              "input_cache_write": {
+                "tokens": 0,
+                "price": 0.0
+              },
+              "output_total": {
+                "tokens": 12,
+                "price": 3.3e-05
+              },
+              "output_total_reasoning_portion": {
+                "tokens": 0,
+                "price": 0.0
+              }
+            }
+          }
+        ]
+      },
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [
+        {
+          "summary": null,
+          "provider_redact": false,
+          "type": "reasoning"
+        }
+      ],
+      "source_medium": null,
+      "source_event_id": 4,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "user",
+      "agent_metadata": null,
+      "message": "Gracias, hasta luego.",
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": null,
+      "time_in_call_secs": 10,
+      "conversation_turn_metrics": null,
+      "rag_retrieval_info": null,
+      "llm_usage": null,
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [],
+      "source_medium": "text",
+      "source_event_id": 5,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "agent",
+      "agent_metadata": {
+        "agent_id": "agent_4901m9nkxeezfrp9q8nbxsnmwcy8",
+        "branch_id": "agtbrch_3801m9nkxfcmetg8asjev7h41mpv",
+        "workflow_node_id": null,
+        "version_id": null
+      },
+      "message": "¡Hasta luego! Si necesitas algo más en el futuro, aquí estaré.",
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": "gemini-3.5-flash-lite",
+      "time_in_call_secs": 10,
+      "conversation_turn_metrics": {
+        "metrics": {
+          "convai_llm_service_ttf_sentence": {
+            "elapsed_time": 0.5484008968342096
+          },
+          "convai_llm_service_ttfb": {
+            "elapsed_time": 0.4767655278556049
+          },
+          "convai_llm_service_tt_last_sentence": {
+            "elapsed_time": 0.548387236893177
+          },
+          "convai_ttf_response_since_user_message": {
+            "elapsed_time": 0.652507706079632
+          }
+        },
+        "convai_asr_provider": null,
+        "convai_tts_model": null,
+        "convai_tts_cascade": null,
+        "voice_id": null,
+        "language": null
+      },
+      "rag_retrieval_info": null,
+      "llm_usage": {
+        "model_usage": {
+          "gemini-3.5-flash-lite": {
+            "input": {
+              "tokens": 2610,
+              "price": 0.0008613000000000001
+            },
+            "input_cache_read": {
+              "tokens": 0,
+              "price": 0.0
+            },
+            "input_cache_write": {
+              "tokens": 0,
+              "price": 0.0
+            },
+            "output_total": {
+              "tokens": 16,
+              "price": 4.4e-05
+            },
+            "output_total_reasoning_portion": {
+              "tokens": 0,
+              "price": 0.0
+            }
+          }
+        },
+        "detailed_model_usage": [
+          {
+            "config": {
+              "model": "gemini-3.5-flash-lite",
+              "service_tier": "standard"
+            },
+            "usage": {
+              "input": {
+                "tokens": 2610,
+                "price": 0.0008613000000000001
+              },
+              "input_cache_read": {
+                "tokens": 0,
+                "price": 0.0
+              },
+              "input_cache_write": {
+                "tokens": 0,
+                "price": 0.0
+              },
+              "output_total": {
+                "tokens": 16,
+                "price": 4.4e-05
+              },
+              "output_total_reasoning_portion": {
+                "tokens": 0,
+                "price": 0.0
+              }
+            }
+          }
+        ]
+      },
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [
+        {
+          "summary": null,
+          "provider_redact": false,
+          "type": "reasoning"
+        }
+      ],
+      "source_medium": null,
+      "source_event_id": 5,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    }
+  ]
+}

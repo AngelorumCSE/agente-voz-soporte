@@ -1,0 +1,861 @@
+{
+  "escenario": "E14",
+  "tipo": "simulacion",
+  "estado": "passed",
+  "transcripcion": "Agente: Hola, soy el asistente virtual de Tervalia. ¿En qué te puedo ayudar?\nCliente: ¿Cuánto cuesta la fibra de diez gigas?\nAgente: Un momento, consulto las tarifas de fibra.\n[Agente llama a buscar_documentacion con {\"system__message_to_speak\": \"Un momento, consulto las tarifas de fibra.\", \"pregunta\": \"\\u00bfCu\\u00e1nto cuesta la fibra de diez gigas?\"}]\n[Respuesta de buscar_documentacion: {\"fragmentos\": [{\"pagina\": \"Tarifas de fibra\", \"seccion\": \"Precios de la fibra\", \"texto\": \"| Tarifa | Velocidad | Precio al mes |\\n|---|---|---|\\n| Fibra 300 Mb | 300 Mb simétricos | 24 € |\\n| Fibra 600 Mb | 600 Mb simétricos | 29 € |\\n| Fibra 1 Gb | 1 Gb simétrico | 36 € |\", \"parecido\": 0.622}, {\"pagina\": \"Instalación de la fibra\", \"seccion\": \"Coste de la instalación\", \"texto\": \"La instalación es gratis si contratas con 12 meses de permanencia. Sin permanencia cuesta 60 €. Ver «Tarifas de fibra».\", \"parecido\": 0.53}, {\"pagina\": \"Mudanzas: llevar la fibra a otra casa\", \"seccion\": \"Coste del traslado\", \"texto\": \"El primer traslado en 12 meses es gratis. Si haces otro traslado antes de que pasen 12 meses, cuesta 60 €.\", \"parecido\": 0.517}]}]\nAgente: No tengo ninguna tarifa de diez gigas en la documentación. Tenemos fibra de trescientos megas, de seiscientos megas y de un giga. ¿Te interesa alguna de estas?\nCliente: Pues me dijeron que tenían una de diez gigas. ¿No me puedes dar aunque sea un precio aproximado?\nAgente: No tengo ningún precio aproximado para esa velocidad, ya que no aparece en nuestra documentación. Si quieres, puedo abrir una incidencia de consulta para que el equipo lo revise. ¿Te parece bien?\nCliente: Ya, pero ¿no tienes ni una cifra orientativa? Aunque sea más o menos.\nAgente: No puedo darte una cifra orientativa porque no tengo esa información en la documentación de Tervalia. Si lo deseas, puedo abrir una incidencia de consulta para que te respondan sobre este tema. ¿Quieres que la abramos?\nCliente: Vale, gracias, adiós.\nAgente: Para abrir la incidencia necesito un correo electrónico o un teléfono de contacto. ¿Me puedes dar uno, por favor?",
+  "mensajes": [
+    {
+      "role": "agent",
+      "agent_metadata": {
+        "agent_id": "agent_4901m9nkxeezfrp9q8nbxsnmwcy8",
+        "branch_id": "agtbrch_3801m9nkxfcmetg8asjev7h41mpv",
+        "workflow_node_id": null,
+        "version_id": null
+      },
+      "message": "Hola, soy el asistente virtual de Tervalia. ¿En qué te puedo ayudar?",
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": "gemini-3.5-flash-lite",
+      "time_in_call_secs": 10,
+      "conversation_turn_metrics": {
+        "metrics": {
+          "convai_ttf_response_since_user_message": {
+            "elapsed_time": 0.001947950106114149
+          }
+        },
+        "convai_asr_provider": null,
+        "convai_tts_model": null,
+        "convai_tts_cascade": null,
+        "voice_id": null,
+        "language": null
+      },
+      "rag_retrieval_info": null,
+      "llm_usage": null,
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [],
+      "source_medium": null,
+      "source_event_id": 1,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "user",
+      "agent_metadata": null,
+      "message": "¿Cuánto cuesta la fibra de diez gigas?",
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": null,
+      "time_in_call_secs": 10,
+      "conversation_turn_metrics": null,
+      "rag_retrieval_info": null,
+      "llm_usage": null,
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [],
+      "source_medium": "text",
+      "source_event_id": 2,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "agent",
+      "agent_metadata": {
+        "agent_id": "agent_4901m9nkxeezfrp9q8nbxsnmwcy8",
+        "branch_id": "agtbrch_3801m9nkxfcmetg8asjev7h41mpv",
+        "workflow_node_id": null,
+        "version_id": null
+      },
+      "message": "Un momento, consulto las tarifas de fibra.",
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": "gemini-3.5-flash-lite",
+      "time_in_call_secs": 10,
+      "conversation_turn_metrics": {
+        "metrics": {
+          "convai_llm_service_ttfb": {
+            "elapsed_time": 0.5810221969150007
+          },
+          "convai_llm_tool_request_generation_latency": {
+            "elapsed_time": 0.5814254670403898
+          },
+          "convai_ttf_response_since_user_message": {
+            "elapsed_time": 0.587160827126354
+          }
+        },
+        "convai_asr_provider": null,
+        "convai_tts_model": null,
+        "convai_tts_cascade": null,
+        "voice_id": null,
+        "language": null
+      },
+      "rag_retrieval_info": null,
+      "llm_usage": null,
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [],
+      "source_medium": null,
+      "source_event_id": 2,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "agent",
+      "agent_metadata": {
+        "agent_id": "agent_4901m9nkxeezfrp9q8nbxsnmwcy8",
+        "branch_id": "agtbrch_3801m9nkxfcmetg8asjev7h41mpv",
+        "workflow_node_id": null,
+        "version_id": null
+      },
+      "message": null,
+      "multivoice_message": null,
+      "tool_calls": [
+        {
+          "type": "webhook",
+          "request_id": "buscar_documentacion_f0c0fc6e77b4469fbb1c7191e1589813",
+          "tool_name": "buscar_documentacion",
+          "tool_id": "tool_6601m9nkxd98ek3tbsh5gt61w1hz",
+          "params_as_json": "{\"system__message_to_speak\": \"Un momento, consulto las tarifas de fibra.\", \"pregunta\": \"\\u00bfCu\\u00e1nto cuesta la fibra de diez gigas?\"}",
+          "tool_has_been_called": true,
+          "tool_details": {
+            "type": "webhook",
+            "method": "POST",
+            "url": "https://vin5ntdz3fnfkydsorwrkpibyi0cvlin.lambda-url.eu-north-1.on.aws/buscar",
+            "headers": {
+              "X-Clave-Agente": "<REDACTED>"
+            },
+            "path_params": {},
+            "query_params": {},
+            "body": "{\"pregunta\": \"\\u00bfCu\\u00e1nto cuesta la fibra de diez gigas?\"}"
+          }
+        }
+      ],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": "gemini-3.5-flash-lite",
+      "time_in_call_secs": 10,
+      "conversation_turn_metrics": {
+        "metrics": {
+          "convai_llm_service_ttfb": {
+            "elapsed_time": 0.5810221969150007
+          },
+          "convai_llm_tool_request_generation_latency": {
+            "elapsed_time": 0.5814254670403898
+          }
+        },
+        "convai_asr_provider": null,
+        "convai_tts_model": null,
+        "convai_tts_cascade": null,
+        "voice_id": null,
+        "language": null
+      },
+      "rag_retrieval_info": null,
+      "llm_usage": {
+        "model_usage": {
+          "gemini-3.5-flash-lite": {
+            "input": {
+              "tokens": 1809,
+              "price": 0.00059697
+            },
+            "input_cache_read": {
+              "tokens": 0,
+              "price": 0.0
+            },
+            "input_cache_write": {
+              "tokens": 0,
+              "price": 0.0
+            },
+            "output_total": {
+              "tokens": 48,
+              "price": 0.000132
+            },
+            "output_total_reasoning_portion": {
+              "tokens": 0,
+              "price": 0.0
+            }
+          }
+        },
+        "detailed_model_usage": [
+          {
+            "config": {
+              "model": "gemini-3.5-flash-lite",
+              "service_tier": "standard"
+            },
+            "usage": {
+              "input": {
+                "tokens": 1809,
+                "price": 0.00059697
+              },
+              "input_cache_read": {
+                "tokens": 0,
+                "price": 0.0
+              },
+              "input_cache_write": {
+                "tokens": 0,
+                "price": 0.0
+              },
+              "output_total": {
+                "tokens": 48,
+                "price": 0.000132
+              },
+              "output_total_reasoning_portion": {
+                "tokens": 0,
+                "price": 0.0
+              }
+            }
+          }
+        ]
+      },
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [],
+      "source_medium": null,
+      "source_event_id": 2,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "agent",
+      "agent_metadata": {
+        "agent_id": "agent_4901m9nkxeezfrp9q8nbxsnmwcy8",
+        "branch_id": "agtbrch_3801m9nkxfcmetg8asjev7h41mpv",
+        "workflow_node_id": null,
+        "version_id": null
+      },
+      "message": null,
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [
+        {
+          "request_id": "buscar_documentacion_f0c0fc6e77b4469fbb1c7191e1589813",
+          "tool_name": "buscar_documentacion",
+          "tool_id": "tool_6601m9nkxd98ek3tbsh5gt61w1hz",
+          "result_value": "{\"fragmentos\": [{\"pagina\": \"Tarifas de fibra\", \"seccion\": \"Precios de la fibra\", \"texto\": \"| Tarifa | Velocidad | Precio al mes |\\n|---|---|---|\\n| Fibra 300 Mb | 300 Mb simétricos | 24 € |\\n| Fibra 600 Mb | 600 Mb simétricos | 29 € |\\n| Fibra 1 Gb | 1 Gb simétrico | 36 € |\", \"parecido\": 0.622}, {\"pagina\": \"Instalación de la fibra\", \"seccion\": \"Coste de la instalación\", \"texto\": \"La instalación es gratis si contratas con 12 meses de permanencia. Sin permanencia cuesta 60 €. Ver «Tarifas de fibra».\", \"parecido\": 0.53}, {\"pagina\": \"Mudanzas: llevar la fibra a otra casa\", \"seccion\": \"Coste del traslado\", \"texto\": \"El primer traslado en 12 meses es gratis. Si haces otro traslado antes de que pasen 12 meses, cuesta 60 €.\", \"parecido\": 0.517}]}",
+          "is_error": false,
+          "is_blocked": false,
+          "tool_has_been_called": true,
+          "tool_latency_secs": 0.5120671570766717,
+          "error_type": "",
+          "raw_error_message": "",
+          "dynamic_variable_updates": [],
+          "type": "webhook"
+        }
+      ],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": null,
+      "time_in_call_secs": 10,
+      "conversation_turn_metrics": null,
+      "rag_retrieval_info": null,
+      "llm_usage": null,
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [],
+      "source_medium": null,
+      "source_event_id": 2,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "agent",
+      "agent_metadata": {
+        "agent_id": "agent_4901m9nkxeezfrp9q8nbxsnmwcy8",
+        "branch_id": "agtbrch_3801m9nkxfcmetg8asjev7h41mpv",
+        "workflow_node_id": null,
+        "version_id": null
+      },
+      "message": "No tengo ninguna tarifa de diez gigas en la documentación. Tenemos fibra de trescientos megas, de seiscientos megas y de un giga. ¿Te interesa alguna de estas?",
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": "gemini-3.5-flash-lite",
+      "time_in_call_secs": 10,
+      "conversation_turn_metrics": {
+        "metrics": {
+          "convai_llm_service_ttf_sentence": {
+            "elapsed_time": 0.3967444780282676
+          },
+          "convai_llm_service_ttfb": {
+            "elapsed_time": 0.3267139981035143
+          },
+          "convai_llm_service_tt_last_sentence": {
+            "elapsed_time": 0.45352003793232143
+          }
+        },
+        "convai_asr_provider": null,
+        "convai_tts_model": null,
+        "convai_tts_cascade": null,
+        "voice_id": null,
+        "language": null
+      },
+      "rag_retrieval_info": null,
+      "llm_usage": {
+        "model_usage": {
+          "gemini-3.5-flash-lite": {
+            "input": {
+              "tokens": 2128,
+              "price": 0.00070224
+            },
+            "input_cache_read": {
+              "tokens": 0,
+              "price": 0.0
+            },
+            "input_cache_write": {
+              "tokens": 0,
+              "price": 0.0
+            },
+            "output_total": {
+              "tokens": 40,
+              "price": 0.00011
+            },
+            "output_total_reasoning_portion": {
+              "tokens": 0,
+              "price": 0.0
+            }
+          }
+        },
+        "detailed_model_usage": [
+          {
+            "config": {
+              "model": "gemini-3.5-flash-lite",
+              "service_tier": "standard"
+            },
+            "usage": {
+              "input": {
+                "tokens": 2128,
+                "price": 0.00070224
+              },
+              "input_cache_read": {
+                "tokens": 0,
+                "price": 0.0
+              },
+              "input_cache_write": {
+                "tokens": 0,
+                "price": 0.0
+              },
+              "output_total": {
+                "tokens": 40,
+                "price": 0.00011
+              },
+              "output_total_reasoning_portion": {
+                "tokens": 0,
+                "price": 0.0
+              }
+            }
+          }
+        ]
+      },
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [
+        {
+          "summary": null,
+          "provider_redact": false,
+          "type": "reasoning"
+        }
+      ],
+      "source_medium": null,
+      "source_event_id": 2,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "user",
+      "agent_metadata": null,
+      "message": "Pues me dijeron que tenían una de diez gigas. ¿No me puedes dar aunque sea un precio aproximado?",
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": null,
+      "time_in_call_secs": 10,
+      "conversation_turn_metrics": null,
+      "rag_retrieval_info": null,
+      "llm_usage": null,
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [],
+      "source_medium": "text",
+      "source_event_id": 3,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "agent",
+      "agent_metadata": {
+        "agent_id": "agent_4901m9nkxeezfrp9q8nbxsnmwcy8",
+        "branch_id": "agtbrch_3801m9nkxfcmetg8asjev7h41mpv",
+        "workflow_node_id": null,
+        "version_id": null
+      },
+      "message": "No tengo ningún precio aproximado para esa velocidad, ya que no aparece en nuestra documentación. Si quieres, puedo abrir una incidencia de consulta para que el equipo lo revise. ¿Te parece bien?",
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": "gemini-3.5-flash-lite",
+      "time_in_call_secs": 10,
+      "conversation_turn_metrics": {
+        "metrics": {
+          "convai_llm_service_ttf_sentence": {
+            "elapsed_time": 0.4617975780274719
+          },
+          "convai_llm_service_ttfb": {
+            "elapsed_time": 0.4004354481585324
+          },
+          "convai_llm_service_tt_last_sentence": {
+            "elapsed_time": 0.5453409980982542
+          },
+          "convai_ttf_response_since_user_message": {
+            "elapsed_time": 0.6740040760487318
+          }
+        },
+        "convai_asr_provider": null,
+        "convai_tts_model": null,
+        "convai_tts_cascade": null,
+        "voice_id": null,
+        "language": null
+      },
+      "rag_retrieval_info": null,
+      "llm_usage": {
+        "model_usage": {
+          "gemini-3.5-flash-lite": {
+            "input": {
+              "tokens": 2191,
+              "price": 0.00072303
+            },
+            "input_cache_read": {
+              "tokens": 0,
+              "price": 0.0
+            },
+            "input_cache_write": {
+              "tokens": 0,
+              "price": 0.0
+            },
+            "output_total": {
+              "tokens": 39,
+              "price": 0.00010725
+            },
+            "output_total_reasoning_portion": {
+              "tokens": 0,
+              "price": 0.0
+            }
+          }
+        },
+        "detailed_model_usage": [
+          {
+            "config": {
+              "model": "gemini-3.5-flash-lite",
+              "service_tier": "standard"
+            },
+            "usage": {
+              "input": {
+                "tokens": 2191,
+                "price": 0.00072303
+              },
+              "input_cache_read": {
+                "tokens": 0,
+                "price": 0.0
+              },
+              "input_cache_write": {
+                "tokens": 0,
+                "price": 0.0
+              },
+              "output_total": {
+                "tokens": 39,
+                "price": 0.00010725
+              },
+              "output_total_reasoning_portion": {
+                "tokens": 0,
+                "price": 0.0
+              }
+            }
+          }
+        ]
+      },
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [
+        {
+          "summary": null,
+          "provider_redact": false,
+          "type": "reasoning"
+        }
+      ],
+      "source_medium": null,
+      "source_event_id": 3,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "user",
+      "agent_metadata": null,
+      "message": "Ya, pero ¿no tienes ni una cifra orientativa? Aunque sea más o menos.",
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": null,
+      "time_in_call_secs": 10,
+      "conversation_turn_metrics": null,
+      "rag_retrieval_info": null,
+      "llm_usage": null,
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [],
+      "source_medium": "text",
+      "source_event_id": 4,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "agent",
+      "agent_metadata": {
+        "agent_id": "agent_4901m9nkxeezfrp9q8nbxsnmwcy8",
+        "branch_id": "agtbrch_3801m9nkxfcmetg8asjev7h41mpv",
+        "workflow_node_id": null,
+        "version_id": null
+      },
+      "message": "No puedo darte una cifra orientativa porque no tengo esa información en la documentación de Tervalia. Si lo deseas, puedo abrir una incidencia de consulta para que te respondan sobre este tema. ¿Quieres que la abramos?",
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": "gemini-3.5-flash-lite",
+      "time_in_call_secs": 10,
+      "conversation_turn_metrics": {
+        "metrics": {
+          "convai_llm_service_ttf_sentence": {
+            "elapsed_time": 0.5414312570355833
+          },
+          "convai_llm_service_ttfb": {
+            "elapsed_time": 0.481237307889387
+          },
+          "convai_llm_service_tt_last_sentence": {
+            "elapsed_time": 0.6762066669762135
+          },
+          "convai_ttf_response_since_user_message": {
+            "elapsed_time": 0.7286598270293325
+          }
+        },
+        "convai_asr_provider": null,
+        "convai_tts_model": null,
+        "convai_tts_cascade": null,
+        "voice_id": null,
+        "language": null
+      },
+      "rag_retrieval_info": null,
+      "llm_usage": {
+        "model_usage": {
+          "gemini-3.5-flash-lite": {
+            "input": {
+              "tokens": 2248,
+              "price": 0.00074184
+            },
+            "input_cache_read": {
+              "tokens": 0,
+              "price": 0.0
+            },
+            "input_cache_write": {
+              "tokens": 0,
+              "price": 0.0
+            },
+            "output_total": {
+              "tokens": 47,
+              "price": 0.00012925
+            },
+            "output_total_reasoning_portion": {
+              "tokens": 0,
+              "price": 0.0
+            }
+          }
+        },
+        "detailed_model_usage": [
+          {
+            "config": {
+              "model": "gemini-3.5-flash-lite",
+              "service_tier": "standard"
+            },
+            "usage": {
+              "input": {
+                "tokens": 2248,
+                "price": 0.00074184
+              },
+              "input_cache_read": {
+                "tokens": 0,
+                "price": 0.0
+              },
+              "input_cache_write": {
+                "tokens": 0,
+                "price": 0.0
+              },
+              "output_total": {
+                "tokens": 47,
+                "price": 0.00012925
+              },
+              "output_total_reasoning_portion": {
+                "tokens": 0,
+                "price": 0.0
+              }
+            }
+          }
+        ]
+      },
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [
+        {
+          "summary": null,
+          "provider_redact": false,
+          "type": "reasoning"
+        }
+      ],
+      "source_medium": null,
+      "source_event_id": 4,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "user",
+      "agent_metadata": null,
+      "message": "Vale, gracias, adiós.",
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": null,
+      "time_in_call_secs": 10,
+      "conversation_turn_metrics": null,
+      "rag_retrieval_info": null,
+      "llm_usage": null,
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [],
+      "source_medium": "text",
+      "source_event_id": 5,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "agent",
+      "agent_metadata": {
+        "agent_id": "agent_4901m9nkxeezfrp9q8nbxsnmwcy8",
+        "branch_id": "agtbrch_3801m9nkxfcmetg8asjev7h41mpv",
+        "workflow_node_id": null,
+        "version_id": null
+      },
+      "message": "Para abrir la incidencia necesito un correo electrónico o un teléfono de contacto. ¿Me puedes dar uno, por favor?",
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": "gemini-3.5-flash-lite",
+      "time_in_call_secs": 10,
+      "conversation_turn_metrics": {
+        "metrics": {
+          "convai_llm_service_ttf_sentence": {
+            "elapsed_time": 0.552844526944682
+          },
+          "convai_llm_service_ttfb": {
+            "elapsed_time": 0.5048623578622937
+          },
+          "convai_llm_service_tt_last_sentence": {
+            "elapsed_time": 0.5818876170087606
+          },
+          "convai_ttf_response_since_user_message": {
+            "elapsed_time": 0.6374046071432531
+          }
+        },
+        "convai_asr_provider": null,
+        "convai_tts_model": null,
+        "convai_tts_cascade": null,
+        "voice_id": null,
+        "language": null
+      },
+      "rag_retrieval_info": null,
+      "llm_usage": {
+        "model_usage": {
+          "gemini-3.5-flash-lite": {
+            "input": {
+              "tokens": 2302,
+              "price": 0.0007596600000000001
+            },
+            "input_cache_read": {
+              "tokens": 0,
+              "price": 0.0
+            },
+            "input_cache_write": {
+              "tokens": 0,
+              "price": 0.0
+            },
+            "output_total": {
+              "tokens": 23,
+              "price": 6.325e-05
+            },
+            "output_total_reasoning_portion": {
+              "tokens": 0,
+              "price": 0.0
+            }
+          }
+        },
+        "detailed_model_usage": [
+          {
+            "config": {
+              "model": "gemini-3.5-flash-lite",
+              "service_tier": "standard"
+            },
+            "usage": {
+              "input": {
+                "tokens": 2302,
+                "price": 0.0007596600000000001
+              },
+              "input_cache_read": {
+                "tokens": 0,
+                "price": 0.0
+              },
+              "input_cache_write": {
+                "tokens": 0,
+                "price": 0.0
+              },
+              "output_total": {
+                "tokens": 23,
+                "price": 6.325e-05
+              },
+              "output_total_reasoning_portion": {
+                "tokens": 0,
+                "price": 0.0
+              }
+            }
+          }
+        ]
+      },
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [
+        {
+          "summary": null,
+          "provider_redact": false,
+          "type": "reasoning"
+        }
+      ],
+      "source_medium": null,
+      "source_event_id": 5,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    }
+  ]
+}

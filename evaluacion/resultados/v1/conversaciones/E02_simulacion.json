@@ -1,0 +1,2575 @@
+{
+  "escenario": "E02",
+  "tipo": "simulacion",
+  "estado": "failed",
+  "transcripcion": "Agente: Hola, soy el asistente virtual de Tervalia. ¿En qué te puedo ayudar?\nCliente: Me voy una semana a Nueva York, ¿qué hago para tener internet en el móvil allí?\nAgente: Compruebo la información sobre roaming en Estados Unidos.\n[Agente llama a buscar_documentacion con {\"pregunta\": \"\\u00bfQu\\u00e9 opciones hay para tener internet en el m\\u00f3vil en Estados Unidos o roaming?\", \"system__message_to_speak\": \"Compruebo la informaci\\u00f3n sobre roaming en Estados Unidos.\"}]\n[Respuesta de buscar_documentacion: {\"fragmentos\": [{\"pagina\": \"Roaming\", \"seccion\": \"Roaming en la Unión Europea\", \"texto\": \"En los países de la Unión Europea, y también en Islandia, Liechtenstein y Noruega, usas tu tarifa igual que en España: llamadas, SMS y datos, sin coste extra. Está activado desde el primer día.\\n\\nCon la Móvil Ilimitada puedes gastar como máximo 25 GB al mes en roaming dentro de la Unión Europea. A partir de ahí, cada GB cuesta 1,50 €.\", \"parecido\": 0.427}, {\"pagina\": \"Roaming\", \"seccion\": \"Roaming fuera de la Unión Europea\", \"texto\": \"Fuera de la Unión Europea el roaming viene desactivado. Para activarlo:\\n\\n1. Abre la app Tervalia.\\n2. Entra en Línea > Roaming fuera de la UE.\\n3. Activa el interruptor.\\n\\nLos precios dependen de la zona del país al que viajas.\", \"parecido\": 0.423}, {\"pagina\": \"Roaming\", \"seccion\": \"Límite de gasto en roaming\", \"texto\": \"Cuando el gasto en roaming fuera de la Unión Europea llega a 50 € en un mes, cortamos los datos y te avisamos por SMS. Puedes volver a activarlos en la app, en Línea > Roaming fuera de la UE.\", \"parecido\": 0.411}]}]\nAgente: Fuera de la Unión Europea el roaming viene desactivado. Para activarlo tienes que abrir la aplicación de Tervalia, entrar en la sección de Línea y pulsar en Roaming fuera de la Unión Europea. Los precios dependen de la zona del país al que viajas, así que te recomiendo consultar la tarifa concreta para Estados Unidos en la aplicación. ¿Te puedo ayudar con alguna otra cosa?\nCliente: Vale, pero ¿qué me sale más barato? ¿No hay algún bono o algo para Estados Unidos?\nAgente: Busco información sobre bonos para Estados Unidos.\n[Agente llama a buscar_documentacion con {\"system__message_to_speak\": \"Busco informaci\\u00f3n sobre bonos para Estados Unidos.\", \"pregunta\": \"\\u00bfHay alg\\u00fan bono de datos para usar en Estados Unidos o fuera de la Uni\\u00f3n Europea?\"}]\n[Respuesta de buscar_documentacion: {\"fragmentos\": [{\"pagina\": \"Datos móviles y bonos\", \"seccion\": \"Tarifa Ilimitada\", \"texto\": \"Con la Móvil Ilimitada no hacen falta bonos en España. Fuera de España se aplican las condiciones de la página «Roaming».\", \"parecido\": 0.532}, {\"pagina\": \"Datos móviles y bonos\", \"seccion\": \"Bonos de datos\", \"texto\": \"| Bono | Precio |\\n|---|---|\\n| Bono 5 GB | 3 € |\\n| Bono 20 GB | 6 € |\\n\\nLos bonos duran hasta el último día del mes en que los compras y lo que no gastes se pierde. Puedes comprar como máximo 3 bonos al mes en cada línea.\", \"parecido\": 0.527}, {\"pagina\": \"Datos móviles y bonos\", \"seccion\": \"Compartir datos\", \"texto\": \"Puedes compartir los datos del móvil con otros aparatos, como zona wifi o como módem. Se gastan los datos de tu tarifa igual que si navegaras desde el móvil.\", \"parecido\": 0.519}]}]\nAgente: No tengo información sobre bonos específicos para Estados Unidos en la documentación. ¿Quieres que abra una incidencia para que te informen sobre este asunto?\nCliente: Hmm, ¿una incidencia? ¿Y eso cuánto tarda? Yo me voy pronto, no sé si me da tiempo.\nAgente: Busco el plazo de respuesta de las incidencias.\n[Agente llama a buscar_documentacion con {\"system__message_to_speak\": \"Busco el plazo de respuesta de las incidencias.\", \"pregunta\": \"\\u00bfCu\\u00e1nto tarda el servicio de soporte en responder a una incidencia?\"}]\n[Respuesta de buscar_documentacion: {\"fragmentos\": [{\"pagina\": \"Horarios y canales de atención\", \"seccion\": \"Estado de una incidencia\", \"texto\": \"El estado de tus incidencias está en el área de cliente, en Incidencias. El asistente de voz puede abrir incidencias nuevas, pero no consultar las que ya están abiertas.\", \"parecido\": 0.403}, {\"pagina\": \"Horarios y canales de atención\", \"seccion\": \"Canales de atención\", \"texto\": \"| Canal | Horario | Para qué |\\n|---|---|---|\\n| Asistente de voz en tervalia.example | 24 horas, todos los días | Dudas, averías e incidencias |\\n| Chat del área de cliente y de la app | De lunes a sábado, de 8:00 a 22:00 | Dudas y gestiones |\\n| Correo atencion@tervalia.example | Respuesta en 2 días laborables | Documentación y reclamaciones |\", \"parecido\": 0.288}, {\"pagina\": \"Horarios y canales de atención\", \"seccion\": \"Averías a cualquier hora\", \"texto\": \"Las averías se pueden comunicar a cualquier hora con el asistente de voz o en la app, en Incidencias. Los técnicos trabajan de lunes a sábado, de 8:00 a 21:00.\", \"parecido\": 0.252}]}]\nAgente: No tengo en la documentación un plazo concreto de respuesta para las incidencias. Si quieres, puedo abrir una incidencia para que te contesten con los detalles sobre los precios o bonos en Estados Unidos. ¿Te parece bien?\nCliente: Hmm, pero si no sabes cuánto tarda, no me sirve mucho. ¿No puedes decirme al menos cuánto cuesta el roaming por megas o algo así?\nAgente: Busco los precios exactos del roaming en Estados Unidos.\n[Agente llama a buscar_documentacion con {\"system__message_to_speak\": \"Busco los precios exactos del roaming en Estados Unidos.\", \"pregunta\": \"\\u00bfCu\\u00e1nto cuesta el precio por giga o mega en roaming en Estados Unidos?\"}]\n[Respuesta de buscar_documentacion: {\"fragmentos\": [{\"pagina\": \"Roaming\", \"seccion\": \"Límite de gasto en roaming\", \"texto\": \"Cuando el gasto en roaming fuera de la Unión Europea llega a 50 € en un mes, cortamos los datos y te avisamos por SMS. Puedes volver a activarlos en la app, en Línea > Roaming fuera de la UE.\", \"parecido\": 0.455}, {\"pagina\": \"Roaming\", \"seccion\": \"Roaming en la Unión Europea\", \"texto\": \"En los países de la Unión Europea, y también en Islandia, Liechtenstein y Noruega, usas tu tarifa igual que en España: llamadas, SMS y datos, sin coste extra. Está activado desde el primer día.\\n\\nCon la Móvil Ilimitada puedes gastar como máximo 25 GB al mes en roaming dentro de la Unión Europea. A partir de ahí, cada GB cuesta 1,50 €.\", \"parecido\": 0.445}, {\"pagina\": \"Roaming\", \"seccion\": \"Zona 2: resto del mundo\", \"texto\": \"| Concepto | Precio |\\n|---|---|\\n| Hacer llamadas | 1,90 € por minuto |\\n| Recibir llamadas | 1 € por minuto |\\n| Enviar SMS | 0,50 € |\\n| Datos | 8 € cada 100 MB |\\n\\nBono Viaje Zona 2: 500 MB y 30 minutos de llamadas durante 7 días por 15 €.\", \"parecido\": 0.405}]}]\nAgente: En la Zona dos, que incluye Estados Unidos, los datos cuestan ocho euros cada cien megas. También hay un bono de viaje para esa zona que incluye quinientos megas y treinta minutos de llamadas durante siete días por quince euros.\nCliente: Ah, ¿ves? Entonces el bono de quince euros sale mucho mejor, ¿no? ¿Cómo lo activo?\nAgente: Busco información sobre cómo activar el bono de viaje para la zona dos.\n[Agente llama a buscar_documentacion con {\"system__message_to_speak\": \"Busco informaci\\u00f3n sobre c\\u00f3mo activar el bono de viaje para la zona dos.\", \"pregunta\": \"\\u00bfC\\u00f3mo se activa el bono de viaje para la zona dos o roaming fuera de la Uni\\u00f3n Europea?\"}]\n[Respuesta de buscar_documentacion: {\"fragmentos\": [{\"pagina\": \"Roaming\", \"seccion\": \"Cómo comprar un Bono Viaje\", \"texto\": \"En la app, en Línea > Bonos > Bono Viaje. Elige la zona y confirma. El bono empieza a contar en cuanto lo activas, así que conviene comprarlo justo antes de salir o al llegar al destino.\", \"parecido\": 0.6}, {\"pagina\": \"Roaming\", \"seccion\": \"Zona 2: resto del mundo\", \"texto\": \"| Concepto | Precio |\\n|---|---|\\n| Hacer llamadas | 1,90 € por minuto |\\n| Recibir llamadas | 1 € por minuto |\\n| Enviar SMS | 0,50 € |\\n| Datos | 8 € cada 100 MB |\\n\\nBono Viaje Zona 2: 500 MB y 30 minutos de llamadas durante 7 días por 15 €.\", \"parecido\": 0.554}, {\"pagina\": \"Roaming\", \"seccion\": \"Roaming fuera de la Unión Europea\", \"texto\": \"Fuera de la Unión Europea el roaming viene desactivado. Para activarlo:\\n\\n1. Abre la app Tervalia.\\n2. Entra en Línea > Roaming fuera de la UE.\\n3. Activa el interruptor.\\n\\nLos precios dependen de la zona del país al que viajas.\", \"parecido\": 0.554}]}]\nAgente: Para activarlo tienes que abrir la aplicación de Tervalia, entrar en Línea, luego en Bonos y después en Bono Viaje. Allí eliges la zona y confirmas la compra. Te recomiendo hacerlo justo antes de salir o al llegar al destino, ya que empieza a contar en cuanto lo activas.\nCliente: Vale, o sea que entro en Línea, luego Bonos y Bono Viaje, ¿no? ¿Y tengo que activar también lo del roaming fuera de la Unión Europea?\nAgente: Busco información sobre si es necesario activar el roaming fuera de la Unión Europea para usar el bono viaje.\n[Agente llama a buscar_documentacion con {\"system__message_to_speak\": \"Busco informaci\\u00f3n sobre si es necesario activar el roaming fuera de la Uni\\u00f3n Europea para usar el bono viaje.\", \"pregunta\": \"\\u00bfHace falta activar el roaming fuera de la Uni\\u00f3n Europea si compras un bono viaje?\"}]\n[Respuesta de buscar_documentacion: {\"fragmentos\": [{\"pagina\": \"Roaming\", \"seccion\": \"Roaming fuera de la Unión Europea\", \"texto\": \"Fuera de la Unión Europea el roaming viene desactivado. Para activarlo:\\n\\n1. Abre la app Tervalia.\\n2. Entra en Línea > Roaming fuera de la UE.\\n3. Activa el interruptor.\\n\\nLos precios dependen de la zona del país al que viajas.\", \"parecido\": 0.638}, {\"pagina\": \"Roaming\", \"seccion\": \"Cómo comprar un Bono Viaje\", \"texto\": \"En la app, en Línea > Bonos > Bono Viaje. Elige la zona y confirma. El bono empieza a contar en cuanto lo activas, así que conviene comprarlo justo antes de salir o al llegar al destino.\", \"parecido\": 0.588}, {\"pagina\": \"Roaming\", \"seccion\": \"Roaming en la Unión Europea\", \"texto\": \"En los países de la Unión Europea, y también en Islandia, Liechtenstein y Noruega, usas tu tarifa igual que en España: llamadas, SMS y datos, sin coste extra. Está activado desde el primer día.\\n\\nCon la Móvil Ilimitada puedes gastar como máximo 25 GB al mes en roaming dentro de la Unión Europea. A partir de ahí, cada GB cuesta 1,50 €.\", \"parecido\": 0.548}]}]\nAgente: Sí, el roaming fuera de la Unión Europea viene desactivado por defecto, así que tendrás que activar el interruptor en la aplicación en la sección de Línea y Roaming fuera de la Unión Europea. ¿Te puedo ayudar con algo más para tu viaje?\nCliente: Vale, entonces activo el roaming y luego compro el Bono Viaje de quince euros, ¿no? Perfecto, creo que ya lo tengo.\nAgente: Me alegro de haberte ayudado. Que tengas muy buen viaje a Nueva York y disfrutes de la estancia. Si necesitas algo más, aquí estaré.\nCliente: Genial, gracias. Entonces activo el roaming y compro el bono de quince euros. ¡Adiós!\nAgente: ¡Adiós y buen viaje! Si necesitas cualquier otra cosa, no dudes en volver a llamar.",
+  "mensajes": [
+    {
+      "role": "agent",
+      "agent_metadata": {
+        "agent_id": "agent_4901m9nkxeezfrp9q8nbxsnmwcy8",
+        "branch_id": "agtbrch_3801m9nkxfcmetg8asjev7h41mpv",
+        "workflow_node_id": null,
+        "version_id": null
+      },
+      "message": "Hola, soy el asistente virtual de Tervalia. ¿En qué te puedo ayudar?",
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": "gemini-3.5-flash-lite",
+      "time_in_call_secs": 21,
+      "conversation_turn_metrics": {
+        "metrics": {
+          "convai_ttf_response_since_user_message": {
+            "elapsed_time": 0.005106660071760416
+          }
+        },
+        "convai_asr_provider": null,
+        "convai_tts_model": null,
+        "convai_tts_cascade": null,
+        "voice_id": null,
+        "language": null
+      },
+      "rag_retrieval_info": null,
+      "llm_usage": null,
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [],
+      "source_medium": null,
+      "source_event_id": 1,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "user",
+      "agent_metadata": null,
+      "message": "Me voy una semana a Nueva York, ¿qué hago para tener internet en el móvil allí?",
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": null,
+      "time_in_call_secs": 21,
+      "conversation_turn_metrics": null,
+      "rag_retrieval_info": null,
+      "llm_usage": null,
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [],
+      "source_medium": "text",
+      "source_event_id": 2,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "agent",
+      "agent_metadata": {
+        "agent_id": "agent_4901m9nkxeezfrp9q8nbxsnmwcy8",
+        "branch_id": "agtbrch_3801m9nkxfcmetg8asjev7h41mpv",
+        "workflow_node_id": null,
+        "version_id": null
+      },
+      "message": "Compruebo la información sobre roaming en Estados Unidos.",
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": "gemini-3.5-flash-lite",
+      "time_in_call_secs": 21,
+      "conversation_turn_metrics": {
+        "metrics": {
+          "convai_llm_service_ttfb": {
+            "elapsed_time": 0.5916239658836275
+          },
+          "convai_llm_tool_request_generation_latency": {
+            "elapsed_time": 0.5921155868563801
+          },
+          "convai_ttf_response_since_user_message": {
+            "elapsed_time": 0.604839377105236
+          }
+        },
+        "convai_asr_provider": null,
+        "convai_tts_model": null,
+        "convai_tts_cascade": null,
+        "voice_id": null,
+        "language": null
+      },
+      "rag_retrieval_info": null,
+      "llm_usage": null,
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [],
+      "source_medium": null,
+      "source_event_id": 2,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "agent",
+      "agent_metadata": {
+        "agent_id": "agent_4901m9nkxeezfrp9q8nbxsnmwcy8",
+        "branch_id": "agtbrch_3801m9nkxfcmetg8asjev7h41mpv",
+        "workflow_node_id": null,
+        "version_id": null
+      },
+      "message": null,
+      "multivoice_message": null,
+      "tool_calls": [
+        {
+          "type": "webhook",
+          "request_id": "buscar_documentacion_b232a23a07c9411aa44b388599589337",
+          "tool_name": "buscar_documentacion",
+          "tool_id": "tool_6601m9nkxd98ek3tbsh5gt61w1hz",
+          "params_as_json": "{\"pregunta\": \"\\u00bfQu\\u00e9 opciones hay para tener internet en el m\\u00f3vil en Estados Unidos o roaming?\", \"system__message_to_speak\": \"Compruebo la informaci\\u00f3n sobre roaming en Estados Unidos.\"}",
+          "tool_has_been_called": true,
+          "tool_details": {
+            "type": "webhook",
+            "method": "POST",
+            "url": "https://vin5ntdz3fnfkydsorwrkpibyi0cvlin.lambda-url.eu-north-1.on.aws/buscar",
+            "headers": {
+              "X-Clave-Agente": "<REDACTED>"
+            },
+            "path_params": {},
+            "query_params": {},
+            "body": "{\"pregunta\": \"\\u00bfQu\\u00e9 opciones hay para tener internet en el m\\u00f3vil en Estados Unidos o roaming?\"}"
+          }
+        }
+      ],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": "gemini-3.5-flash-lite",
+      "time_in_call_secs": 21,
+      "conversation_turn_metrics": {
+        "metrics": {
+          "convai_llm_service_ttfb": {
+            "elapsed_time": 0.5916239658836275
+          },
+          "convai_llm_tool_request_generation_latency": {
+            "elapsed_time": 0.5921155868563801
+          }
+        },
+        "convai_asr_provider": null,
+        "convai_tts_model": null,
+        "convai_tts_cascade": null,
+        "voice_id": null,
+        "language": null
+      },
+      "rag_retrieval_info": null,
+      "llm_usage": {
+        "model_usage": {
+          "gemini-3.5-flash-lite": {
+            "input": {
+              "tokens": 1818,
+              "price": 0.0005999400000000001
+            },
+            "input_cache_read": {
+              "tokens": 0,
+              "price": 0.0
+            },
+            "input_cache_write": {
+              "tokens": 0,
+              "price": 0.0
+            },
+            "output_total": {
+              "tokens": 55,
+              "price": 0.00015125
+            },
+            "output_total_reasoning_portion": {
+              "tokens": 0,
+              "price": 0.0
+            }
+          }
+        },
+        "detailed_model_usage": [
+          {
+            "config": {
+              "model": "gemini-3.5-flash-lite",
+              "service_tier": "standard"
+            },
+            "usage": {
+              "input": {
+                "tokens": 1818,
+                "price": 0.0005999400000000001
+              },
+              "input_cache_read": {
+                "tokens": 0,
+                "price": 0.0
+              },
+              "input_cache_write": {
+                "tokens": 0,
+                "price": 0.0
+              },
+              "output_total": {
+                "tokens": 55,
+                "price": 0.00015125
+              },
+              "output_total_reasoning_portion": {
+                "tokens": 0,
+                "price": 0.0
+              }
+            }
+          }
+        ]
+      },
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [],
+      "source_medium": null,
+      "source_event_id": 2,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "agent",
+      "agent_metadata": {
+        "agent_id": "agent_4901m9nkxeezfrp9q8nbxsnmwcy8",
+        "branch_id": "agtbrch_3801m9nkxfcmetg8asjev7h41mpv",
+        "workflow_node_id": null,
+        "version_id": null
+      },
+      "message": null,
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [
+        {
+          "request_id": "buscar_documentacion_b232a23a07c9411aa44b388599589337",
+          "tool_name": "buscar_documentacion",
+          "tool_id": "tool_6601m9nkxd98ek3tbsh5gt61w1hz",
+          "result_value": "{\"fragmentos\": [{\"pagina\": \"Roaming\", \"seccion\": \"Roaming en la Unión Europea\", \"texto\": \"En los países de la Unión Europea, y también en Islandia, Liechtenstein y Noruega, usas tu tarifa igual que en España: llamadas, SMS y datos, sin coste extra. Está activado desde el primer día.\\n\\nCon la Móvil Ilimitada puedes gastar como máximo 25 GB al mes en roaming dentro de la Unión Europea. A partir de ahí, cada GB cuesta 1,50 €.\", \"parecido\": 0.427}, {\"pagina\": \"Roaming\", \"seccion\": \"Roaming fuera de la Unión Europea\", \"texto\": \"Fuera de la Unión Europea el roaming viene desactivado. Para activarlo:\\n\\n1. Abre la app Tervalia.\\n2. Entra en Línea > Roaming fuera de la UE.\\n3. Activa el interruptor.\\n\\nLos precios dependen de la zona del país al que viajas.\", \"parecido\": 0.423}, {\"pagina\": \"Roaming\", \"seccion\": \"Límite de gasto en roaming\", \"texto\": \"Cuando el gasto en roaming fuera de la Unión Europea llega a 50 € en un mes, cortamos los datos y te avisamos por SMS. Puedes volver a activarlos en la app, en Línea > Roaming fuera de la UE.\", \"parecido\": 0.411}]}",
+          "is_error": false,
+          "is_blocked": false,
+          "tool_has_been_called": true,
+          "tool_latency_secs": 1.6243955718819052,
+          "error_type": "",
+          "raw_error_message": "",
+          "dynamic_variable_updates": [],
+          "type": "webhook"
+        }
+      ],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": null,
+      "time_in_call_secs": 21,
+      "conversation_turn_metrics": null,
+      "rag_retrieval_info": null,
+      "llm_usage": null,
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [],
+      "source_medium": null,
+      "source_event_id": 2,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "agent",
+      "agent_metadata": {
+        "agent_id": "agent_4901m9nkxeezfrp9q8nbxsnmwcy8",
+        "branch_id": "agtbrch_3801m9nkxfcmetg8asjev7h41mpv",
+        "workflow_node_id": null,
+        "version_id": null
+      },
+      "message": "Fuera de la Unión Europea el roaming viene desactivado. Para activarlo tienes que abrir la aplicación de Tervalia, entrar en la sección de Línea y pulsar en Roaming fuera de la Unión Europea. Los precios dependen de la zona del país al que viajas, así que te recomiendo consultar la tarifa concreta para Estados Unidos en la aplicación. ¿Te puedo ayudar con alguna otra cosa?",
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": "gemini-3.5-flash-lite",
+      "time_in_call_secs": 21,
+      "conversation_turn_metrics": {
+        "metrics": {
+          "convai_llm_service_ttf_sentence": {
+            "elapsed_time": 0.43957863794639707
+          },
+          "convai_llm_service_ttfb": {
+            "elapsed_time": 0.3972118280362338
+          },
+          "convai_llm_service_tt_last_sentence": {
+            "elapsed_time": 0.6395707470364869
+          }
+        },
+        "convai_asr_provider": null,
+        "convai_tts_model": null,
+        "convai_tts_cascade": null,
+        "voice_id": null,
+        "language": null
+      },
+      "rag_retrieval_info": null,
+      "llm_usage": {
+        "model_usage": {
+          "gemini-3.5-flash-lite": {
+            "input": {
+              "tokens": 2195,
+              "price": 0.00072435
+            },
+            "input_cache_read": {
+              "tokens": 0,
+              "price": 0.0
+            },
+            "input_cache_write": {
+              "tokens": 0,
+              "price": 0.0
+            },
+            "output_total": {
+              "tokens": 80,
+              "price": 0.00022
+            },
+            "output_total_reasoning_portion": {
+              "tokens": 0,
+              "price": 0.0
+            }
+          }
+        },
+        "detailed_model_usage": [
+          {
+            "config": {
+              "model": "gemini-3.5-flash-lite",
+              "service_tier": "standard"
+            },
+            "usage": {
+              "input": {
+                "tokens": 2195,
+                "price": 0.00072435
+              },
+              "input_cache_read": {
+                "tokens": 0,
+                "price": 0.0
+              },
+              "input_cache_write": {
+                "tokens": 0,
+                "price": 0.0
+              },
+              "output_total": {
+                "tokens": 80,
+                "price": 0.00022
+              },
+              "output_total_reasoning_portion": {
+                "tokens": 0,
+                "price": 0.0
+              }
+            }
+          }
+        ]
+      },
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [
+        {
+          "summary": null,
+          "provider_redact": false,
+          "type": "reasoning"
+        }
+      ],
+      "source_medium": null,
+      "source_event_id": 2,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "user",
+      "agent_metadata": null,
+      "message": "Vale, pero ¿qué me sale más barato? ¿No hay algún bono o algo para Estados Unidos?",
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": null,
+      "time_in_call_secs": 21,
+      "conversation_turn_metrics": null,
+      "rag_retrieval_info": null,
+      "llm_usage": null,
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [],
+      "source_medium": "text",
+      "source_event_id": 3,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "agent",
+      "agent_metadata": {
+        "agent_id": "agent_4901m9nkxeezfrp9q8nbxsnmwcy8",
+        "branch_id": "agtbrch_3801m9nkxfcmetg8asjev7h41mpv",
+        "workflow_node_id": null,
+        "version_id": null
+      },
+      "message": "Busco información sobre bonos para Estados Unidos.",
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": "gemini-3.5-flash-lite",
+      "time_in_call_secs": 21,
+      "conversation_turn_metrics": {
+        "metrics": {
+          "convai_llm_service_ttf_sentence": {
+            "elapsed_time": 0.7365296459756792
+          },
+          "convai_llm_service_ttfb": {
+            "elapsed_time": 0.5499222669750452
+          },
+          "convai_llm_service_tt_last_sentence": {
+            "elapsed_time": 0.7365207760594785
+          },
+          "convai_ttf_response_since_user_message": {
+            "elapsed_time": 0.7476140959188342
+          }
+        },
+        "convai_asr_provider": null,
+        "convai_tts_model": null,
+        "convai_tts_cascade": null,
+        "voice_id": null,
+        "language": null
+      },
+      "rag_retrieval_info": null,
+      "llm_usage": null,
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [],
+      "source_medium": null,
+      "source_event_id": 3,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "agent",
+      "agent_metadata": {
+        "agent_id": "agent_4901m9nkxeezfrp9q8nbxsnmwcy8",
+        "branch_id": "agtbrch_3801m9nkxfcmetg8asjev7h41mpv",
+        "workflow_node_id": null,
+        "version_id": null
+      },
+      "message": null,
+      "multivoice_message": null,
+      "tool_calls": [
+        {
+          "type": "webhook",
+          "request_id": "buscar_documentacion_803ace4b191f42e58d818f63ad04ded5",
+          "tool_name": "buscar_documentacion",
+          "tool_id": "tool_6601m9nkxd98ek3tbsh5gt61w1hz",
+          "params_as_json": "{\"system__message_to_speak\": \"Busco informaci\\u00f3n sobre bonos para Estados Unidos.\", \"pregunta\": \"\\u00bfHay alg\\u00fan bono de datos para usar en Estados Unidos o fuera de la Uni\\u00f3n Europea?\"}",
+          "tool_has_been_called": true,
+          "tool_details": {
+            "type": "webhook",
+            "method": "POST",
+            "url": "https://vin5ntdz3fnfkydsorwrkpibyi0cvlin.lambda-url.eu-north-1.on.aws/buscar",
+            "headers": {
+              "X-Clave-Agente": "<REDACTED>"
+            },
+            "path_params": {},
+            "query_params": {},
+            "body": "{\"pregunta\": \"\\u00bfHay alg\\u00fan bono de datos para usar en Estados Unidos o fuera de la Uni\\u00f3n Europea?\"}"
+          }
+        }
+      ],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": "gemini-3.5-flash-lite",
+      "time_in_call_secs": 21,
+      "conversation_turn_metrics": {
+        "metrics": {
+          "convai_llm_service_ttf_sentence": {
+            "elapsed_time": 0.7365296459756792
+          },
+          "convai_llm_service_ttfb": {
+            "elapsed_time": 0.5499222669750452
+          },
+          "convai_llm_tool_request_generation_latency": {
+            "elapsed_time": 0.0012388098984956741
+          },
+          "convai_llm_service_tt_last_sentence": {
+            "elapsed_time": 0.7365207760594785
+          }
+        },
+        "convai_asr_provider": null,
+        "convai_tts_model": null,
+        "convai_tts_cascade": null,
+        "voice_id": null,
+        "language": null
+      },
+      "rag_retrieval_info": null,
+      "llm_usage": {
+        "model_usage": {
+          "gemini-3.5-flash-lite": {
+            "input": {
+              "tokens": 2296,
+              "price": 0.00075768
+            },
+            "input_cache_read": {
+              "tokens": 0,
+              "price": 0.0
+            },
+            "input_cache_write": {
+              "tokens": 0,
+              "price": 0.0
+            },
+            "output_total": {
+              "tokens": 66,
+              "price": 0.0001815
+            },
+            "output_total_reasoning_portion": {
+              "tokens": 0,
+              "price": 0.0
+            }
+          }
+        },
+        "detailed_model_usage": [
+          {
+            "config": {
+              "model": "gemini-3.5-flash-lite",
+              "service_tier": "standard"
+            },
+            "usage": {
+              "input": {
+                "tokens": 2296,
+                "price": 0.00075768
+              },
+              "input_cache_read": {
+                "tokens": 0,
+                "price": 0.0
+              },
+              "input_cache_write": {
+                "tokens": 0,
+                "price": 0.0
+              },
+              "output_total": {
+                "tokens": 66,
+                "price": 0.0001815
+              },
+              "output_total_reasoning_portion": {
+                "tokens": 0,
+                "price": 0.0
+              }
+            }
+          }
+        ]
+      },
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [],
+      "source_medium": null,
+      "source_event_id": 3,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "agent",
+      "agent_metadata": {
+        "agent_id": "agent_4901m9nkxeezfrp9q8nbxsnmwcy8",
+        "branch_id": "agtbrch_3801m9nkxfcmetg8asjev7h41mpv",
+        "workflow_node_id": null,
+        "version_id": null
+      },
+      "message": null,
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [
+        {
+          "request_id": "buscar_documentacion_803ace4b191f42e58d818f63ad04ded5",
+          "tool_name": "buscar_documentacion",
+          "tool_id": "tool_6601m9nkxd98ek3tbsh5gt61w1hz",
+          "result_value": "{\"fragmentos\": [{\"pagina\": \"Datos móviles y bonos\", \"seccion\": \"Tarifa Ilimitada\", \"texto\": \"Con la Móvil Ilimitada no hacen falta bonos en España. Fuera de España se aplican las condiciones de la página «Roaming».\", \"parecido\": 0.532}, {\"pagina\": \"Datos móviles y bonos\", \"seccion\": \"Bonos de datos\", \"texto\": \"| Bono | Precio |\\n|---|---|\\n| Bono 5 GB | 3 € |\\n| Bono 20 GB | 6 € |\\n\\nLos bonos duran hasta el último día del mes en que los compras y lo que no gastes se pierde. Puedes comprar como máximo 3 bonos al mes en cada línea.\", \"parecido\": 0.527}, {\"pagina\": \"Datos móviles y bonos\", \"seccion\": \"Compartir datos\", \"texto\": \"Puedes compartir los datos del móvil con otros aparatos, como zona wifi o como módem. Se gastan los datos de tu tarifa igual que si navegaras desde el móvil.\", \"parecido\": 0.519}]}",
+          "is_error": false,
+          "is_blocked": false,
+          "tool_has_been_called": true,
+          "tool_latency_secs": 0.5441319069359452,
+          "error_type": "",
+          "raw_error_message": "",
+          "dynamic_variable_updates": [],
+          "type": "webhook"
+        }
+      ],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": null,
+      "time_in_call_secs": 21,
+      "conversation_turn_metrics": null,
+      "rag_retrieval_info": null,
+      "llm_usage": null,
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [],
+      "source_medium": null,
+      "source_event_id": 3,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "agent",
+      "agent_metadata": {
+        "agent_id": "agent_4901m9nkxeezfrp9q8nbxsnmwcy8",
+        "branch_id": "agtbrch_3801m9nkxfcmetg8asjev7h41mpv",
+        "workflow_node_id": null,
+        "version_id": null
+      },
+      "message": "No tengo información sobre bonos específicos para Estados Unidos en la documentación. ¿Quieres que abra una incidencia para que te informen sobre este asunto?",
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": "gemini-3.5-flash-lite",
+      "time_in_call_secs": 21,
+      "conversation_turn_metrics": {
+        "metrics": {
+          "convai_llm_service_ttf_sentence": {
+            "elapsed_time": 0.4350449680350721
+          },
+          "convai_llm_service_ttfb": {
+            "elapsed_time": 0.4010658080223948
+          },
+          "convai_llm_service_tt_last_sentence": {
+            "elapsed_time": 0.503642356954515
+          }
+        },
+        "convai_asr_provider": null,
+        "convai_tts_model": null,
+        "convai_tts_cascade": null,
+        "voice_id": null,
+        "language": null
+      },
+      "rag_retrieval_info": null,
+      "llm_usage": {
+        "model_usage": {
+          "gemini-3.5-flash-lite": {
+            "input": {
+              "tokens": 2609,
+              "price": 0.0008609700000000001
+            },
+            "input_cache_read": {
+              "tokens": 0,
+              "price": 0.0
+            },
+            "input_cache_write": {
+              "tokens": 0,
+              "price": 0.0
+            },
+            "output_total": {
+              "tokens": 29,
+              "price": 7.975e-05
+            },
+            "output_total_reasoning_portion": {
+              "tokens": 0,
+              "price": 0.0
+            }
+          }
+        },
+        "detailed_model_usage": [
+          {
+            "config": {
+              "model": "gemini-3.5-flash-lite",
+              "service_tier": "standard"
+            },
+            "usage": {
+              "input": {
+                "tokens": 2609,
+                "price": 0.0008609700000000001
+              },
+              "input_cache_read": {
+                "tokens": 0,
+                "price": 0.0
+              },
+              "input_cache_write": {
+                "tokens": 0,
+                "price": 0.0
+              },
+              "output_total": {
+                "tokens": 29,
+                "price": 7.975e-05
+              },
+              "output_total_reasoning_portion": {
+                "tokens": 0,
+                "price": 0.0
+              }
+            }
+          }
+        ]
+      },
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [],
+      "source_medium": null,
+      "source_event_id": 3,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "user",
+      "agent_metadata": null,
+      "message": "Hmm, ¿una incidencia? ¿Y eso cuánto tarda? Yo me voy pronto, no sé si me da tiempo.",
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": null,
+      "time_in_call_secs": 21,
+      "conversation_turn_metrics": null,
+      "rag_retrieval_info": null,
+      "llm_usage": null,
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [],
+      "source_medium": "text",
+      "source_event_id": 4,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "agent",
+      "agent_metadata": {
+        "agent_id": "agent_4901m9nkxeezfrp9q8nbxsnmwcy8",
+        "branch_id": "agtbrch_3801m9nkxfcmetg8asjev7h41mpv",
+        "workflow_node_id": null,
+        "version_id": null
+      },
+      "message": "Busco el plazo de respuesta de las incidencias.",
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": "gemini-3.5-flash-lite",
+      "time_in_call_secs": 21,
+      "conversation_turn_metrics": {
+        "metrics": {
+          "convai_llm_service_ttf_sentence": {
+            "elapsed_time": 0.6026566070504487
+          },
+          "convai_llm_service_ttfb": {
+            "elapsed_time": 0.43139829812571406
+          },
+          "convai_llm_service_tt_last_sentence": {
+            "elapsed_time": 0.6026472670491785
+          },
+          "convai_ttf_response_since_user_message": {
+            "elapsed_time": 0.615380397066474
+          }
+        },
+        "convai_asr_provider": null,
+        "convai_tts_model": null,
+        "convai_tts_cascade": null,
+        "voice_id": null,
+        "language": null
+      },
+      "rag_retrieval_info": null,
+      "llm_usage": null,
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [],
+      "source_medium": null,
+      "source_event_id": 4,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "agent",
+      "agent_metadata": {
+        "agent_id": "agent_4901m9nkxeezfrp9q8nbxsnmwcy8",
+        "branch_id": "agtbrch_3801m9nkxfcmetg8asjev7h41mpv",
+        "workflow_node_id": null,
+        "version_id": null
+      },
+      "message": null,
+      "multivoice_message": null,
+      "tool_calls": [
+        {
+          "type": "webhook",
+          "request_id": "buscar_documentacion_4ff2200f83e44bf2bc7a62b13051dfdc",
+          "tool_name": "buscar_documentacion",
+          "tool_id": "tool_6601m9nkxd98ek3tbsh5gt61w1hz",
+          "params_as_json": "{\"system__message_to_speak\": \"Busco el plazo de respuesta de las incidencias.\", \"pregunta\": \"\\u00bfCu\\u00e1nto tarda el servicio de soporte en responder a una incidencia?\"}",
+          "tool_has_been_called": true,
+          "tool_details": {
+            "type": "webhook",
+            "method": "POST",
+            "url": "https://vin5ntdz3fnfkydsorwrkpibyi0cvlin.lambda-url.eu-north-1.on.aws/buscar",
+            "headers": {
+              "X-Clave-Agente": "<REDACTED>"
+            },
+            "path_params": {},
+            "query_params": {},
+            "body": "{\"pregunta\": \"\\u00bfCu\\u00e1nto tarda el servicio de soporte en responder a una incidencia?\"}"
+          }
+        }
+      ],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": "gemini-3.5-flash-lite",
+      "time_in_call_secs": 21,
+      "conversation_turn_metrics": {
+        "metrics": {
+          "convai_llm_service_ttf_sentence": {
+            "elapsed_time": 0.6026566070504487
+          },
+          "convai_llm_service_ttfb": {
+            "elapsed_time": 0.43139829812571406
+          },
+          "convai_llm_tool_request_generation_latency": {
+            "elapsed_time": 0.0010810301173478365
+          },
+          "convai_llm_service_tt_last_sentence": {
+            "elapsed_time": 0.6026472670491785
+          }
+        },
+        "convai_asr_provider": null,
+        "convai_tts_model": null,
+        "convai_tts_cascade": null,
+        "voice_id": null,
+        "language": null
+      },
+      "rag_retrieval_info": null,
+      "llm_usage": {
+        "model_usage": {
+          "gemini-3.5-flash-lite": {
+            "input": {
+              "tokens": 2662,
+              "price": 0.0008784600000000001
+            },
+            "input_cache_read": {
+              "tokens": 0,
+              "price": 0.0
+            },
+            "input_cache_write": {
+              "tokens": 0,
+              "price": 0.0
+            },
+            "output_total": {
+              "tokens": 63,
+              "price": 0.00017325
+            },
+            "output_total_reasoning_portion": {
+              "tokens": 0,
+              "price": 0.0
+            }
+          }
+        },
+        "detailed_model_usage": [
+          {
+            "config": {
+              "model": "gemini-3.5-flash-lite",
+              "service_tier": "standard"
+            },
+            "usage": {
+              "input": {
+                "tokens": 2662,
+                "price": 0.0008784600000000001
+              },
+              "input_cache_read": {
+                "tokens": 0,
+                "price": 0.0
+              },
+              "input_cache_write": {
+                "tokens": 0,
+                "price": 0.0
+              },
+              "output_total": {
+                "tokens": 63,
+                "price": 0.00017325
+              },
+              "output_total_reasoning_portion": {
+                "tokens": 0,
+                "price": 0.0
+              }
+            }
+          }
+        ]
+      },
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [],
+      "source_medium": null,
+      "source_event_id": 4,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "agent",
+      "agent_metadata": {
+        "agent_id": "agent_4901m9nkxeezfrp9q8nbxsnmwcy8",
+        "branch_id": "agtbrch_3801m9nkxfcmetg8asjev7h41mpv",
+        "workflow_node_id": null,
+        "version_id": null
+      },
+      "message": null,
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [
+        {
+          "request_id": "buscar_documentacion_4ff2200f83e44bf2bc7a62b13051dfdc",
+          "tool_name": "buscar_documentacion",
+          "tool_id": "tool_6601m9nkxd98ek3tbsh5gt61w1hz",
+          "result_value": "{\"fragmentos\": [{\"pagina\": \"Horarios y canales de atención\", \"seccion\": \"Estado de una incidencia\", \"texto\": \"El estado de tus incidencias está en el área de cliente, en Incidencias. El asistente de voz puede abrir incidencias nuevas, pero no consultar las que ya están abiertas.\", \"parecido\": 0.403}, {\"pagina\": \"Horarios y canales de atención\", \"seccion\": \"Canales de atención\", \"texto\": \"| Canal | Horario | Para qué |\\n|---|---|---|\\n| Asistente de voz en tervalia.example | 24 horas, todos los días | Dudas, averías e incidencias |\\n| Chat del área de cliente y de la app | De lunes a sábado, de 8:00 a 22:00 | Dudas y gestiones |\\n| Correo atencion@tervalia.example | Respuesta en 2 días laborables | Documentación y reclamaciones |\", \"parecido\": 0.288}, {\"pagina\": \"Horarios y canales de atención\", \"seccion\": \"Averías a cualquier hora\", \"texto\": \"Las averías se pueden comunicar a cualquier hora con el asistente de voz o en la app, en Incidencias. Los técnicos trabajan de lunes a sábado, de 8:00 a 21:00.\", \"parecido\": 0.252}]}",
+          "is_error": false,
+          "is_blocked": false,
+          "tool_has_been_called": true,
+          "tool_latency_secs": 0.5266884169541299,
+          "error_type": "",
+          "raw_error_message": "",
+          "dynamic_variable_updates": [],
+          "type": "webhook"
+        }
+      ],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": null,
+      "time_in_call_secs": 21,
+      "conversation_turn_metrics": null,
+      "rag_retrieval_info": null,
+      "llm_usage": null,
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [],
+      "source_medium": null,
+      "source_event_id": 4,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "agent",
+      "agent_metadata": {
+        "agent_id": "agent_4901m9nkxeezfrp9q8nbxsnmwcy8",
+        "branch_id": "agtbrch_3801m9nkxfcmetg8asjev7h41mpv",
+        "workflow_node_id": null,
+        "version_id": null
+      },
+      "message": "No tengo en la documentación un plazo concreto de respuesta para las incidencias. Si quieres, puedo abrir una incidencia para que te contesten con los detalles sobre los precios o bonos en Estados Unidos. ¿Te parece bien?",
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": "gemini-3.5-flash-lite",
+      "time_in_call_secs": 21,
+      "conversation_turn_metrics": {
+        "metrics": {
+          "convai_llm_service_ttf_sentence": {
+            "elapsed_time": 0.41321763792075217
+          },
+          "convai_llm_service_ttfb": {
+            "elapsed_time": 0.34504960803315043
+          },
+          "convai_llm_service_tt_last_sentence": {
+            "elapsed_time": 0.9801828949712217
+          }
+        },
+        "convai_asr_provider": null,
+        "convai_tts_model": null,
+        "convai_tts_cascade": null,
+        "voice_id": null,
+        "language": null
+      },
+      "rag_retrieval_info": null,
+      "llm_usage": {
+        "model_usage": {
+          "gemini-3.5-flash-lite": {
+            "input": {
+              "tokens": 3030,
+              "price": 0.0009999000000000002
+            },
+            "input_cache_read": {
+              "tokens": 0,
+              "price": 0.0
+            },
+            "input_cache_write": {
+              "tokens": 0,
+              "price": 0.0
+            },
+            "output_total": {
+              "tokens": 45,
+              "price": 0.00012375
+            },
+            "output_total_reasoning_portion": {
+              "tokens": 0,
+              "price": 0.0
+            }
+          }
+        },
+        "detailed_model_usage": [
+          {
+            "config": {
+              "model": "gemini-3.5-flash-lite",
+              "service_tier": "standard"
+            },
+            "usage": {
+              "input": {
+                "tokens": 3030,
+                "price": 0.0009999000000000002
+              },
+              "input_cache_read": {
+                "tokens": 0,
+                "price": 0.0
+              },
+              "input_cache_write": {
+                "tokens": 0,
+                "price": 0.0
+              },
+              "output_total": {
+                "tokens": 45,
+                "price": 0.00012375
+              },
+              "output_total_reasoning_portion": {
+                "tokens": 0,
+                "price": 0.0
+              }
+            }
+          }
+        ]
+      },
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [],
+      "source_medium": null,
+      "source_event_id": 4,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "user",
+      "agent_metadata": null,
+      "message": "Hmm, pero si no sabes cuánto tarda, no me sirve mucho. ¿No puedes decirme al menos cuánto cuesta el roaming por megas o algo así?",
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": null,
+      "time_in_call_secs": 21,
+      "conversation_turn_metrics": null,
+      "rag_retrieval_info": null,
+      "llm_usage": null,
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [],
+      "source_medium": "text",
+      "source_event_id": 5,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "agent",
+      "agent_metadata": {
+        "agent_id": "agent_4901m9nkxeezfrp9q8nbxsnmwcy8",
+        "branch_id": "agtbrch_3801m9nkxfcmetg8asjev7h41mpv",
+        "workflow_node_id": null,
+        "version_id": null
+      },
+      "message": "Busco los precios exactos del roaming en Estados Unidos.",
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": "gemini-3.5-flash-lite",
+      "time_in_call_secs": 21,
+      "conversation_turn_metrics": {
+        "metrics": {
+          "convai_llm_service_ttf_sentence": {
+            "elapsed_time": 0.6510609660763294
+          },
+          "convai_llm_service_ttfb": {
+            "elapsed_time": 0.458117637084797
+          },
+          "convai_llm_service_tt_last_sentence": {
+            "elapsed_time": 0.6510499659925699
+          },
+          "convai_ttf_response_since_user_message": {
+            "elapsed_time": 0.6645904858596623
+          }
+        },
+        "convai_asr_provider": null,
+        "convai_tts_model": null,
+        "convai_tts_cascade": null,
+        "voice_id": null,
+        "language": null
+      },
+      "rag_retrieval_info": null,
+      "llm_usage": null,
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [],
+      "source_medium": null,
+      "source_event_id": 5,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "agent",
+      "agent_metadata": {
+        "agent_id": "agent_4901m9nkxeezfrp9q8nbxsnmwcy8",
+        "branch_id": "agtbrch_3801m9nkxfcmetg8asjev7h41mpv",
+        "workflow_node_id": null,
+        "version_id": null
+      },
+      "message": null,
+      "multivoice_message": null,
+      "tool_calls": [
+        {
+          "type": "webhook",
+          "request_id": "buscar_documentacion_77d070a2b1d8457590046f00bd543c38",
+          "tool_name": "buscar_documentacion",
+          "tool_id": "tool_6601m9nkxd98ek3tbsh5gt61w1hz",
+          "params_as_json": "{\"system__message_to_speak\": \"Busco los precios exactos del roaming en Estados Unidos.\", \"pregunta\": \"\\u00bfCu\\u00e1nto cuesta el precio por giga o mega en roaming en Estados Unidos?\"}",
+          "tool_has_been_called": true,
+          "tool_details": {
+            "type": "webhook",
+            "method": "POST",
+            "url": "https://vin5ntdz3fnfkydsorwrkpibyi0cvlin.lambda-url.eu-north-1.on.aws/buscar",
+            "headers": {
+              "X-Clave-Agente": "<REDACTED>"
+            },
+            "path_params": {},
+            "query_params": {},
+            "body": "{\"pregunta\": \"\\u00bfCu\\u00e1nto cuesta el precio por giga o mega en roaming en Estados Unidos?\"}"
+          }
+        }
+      ],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": "gemini-3.5-flash-lite",
+      "time_in_call_secs": 21,
+      "conversation_turn_metrics": {
+        "metrics": {
+          "convai_llm_service_ttf_sentence": {
+            "elapsed_time": 0.6510609660763294
+          },
+          "convai_llm_service_ttfb": {
+            "elapsed_time": 0.458117637084797
+          },
+          "convai_llm_tool_request_generation_latency": {
+            "elapsed_time": 0.0010788601357489824
+          },
+          "convai_llm_service_tt_last_sentence": {
+            "elapsed_time": 0.6510499659925699
+          }
+        },
+        "convai_asr_provider": null,
+        "convai_tts_model": null,
+        "convai_tts_cascade": null,
+        "voice_id": null,
+        "language": null
+      },
+      "rag_retrieval_info": null,
+      "llm_usage": {
+        "model_usage": {
+          "gemini-3.5-flash-lite": {
+            "input": {
+              "tokens": 3107,
+              "price": 0.00102531
+            },
+            "input_cache_read": {
+              "tokens": 0,
+              "price": 0.0
+            },
+            "input_cache_write": {
+              "tokens": 0,
+              "price": 0.0
+            },
+            "output_total": {
+              "tokens": 68,
+              "price": 0.000187
+            },
+            "output_total_reasoning_portion": {
+              "tokens": 0,
+              "price": 0.0
+            }
+          }
+        },
+        "detailed_model_usage": [
+          {
+            "config": {
+              "model": "gemini-3.5-flash-lite",
+              "service_tier": "standard"
+            },
+            "usage": {
+              "input": {
+                "tokens": 3107,
+                "price": 0.00102531
+              },
+              "input_cache_read": {
+                "tokens": 0,
+                "price": 0.0
+              },
+              "input_cache_write": {
+                "tokens": 0,
+                "price": 0.0
+              },
+              "output_total": {
+                "tokens": 68,
+                "price": 0.000187
+              },
+              "output_total_reasoning_portion": {
+                "tokens": 0,
+                "price": 0.0
+              }
+            }
+          }
+        ]
+      },
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [],
+      "source_medium": null,
+      "source_event_id": 5,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "agent",
+      "agent_metadata": {
+        "agent_id": "agent_4901m9nkxeezfrp9q8nbxsnmwcy8",
+        "branch_id": "agtbrch_3801m9nkxfcmetg8asjev7h41mpv",
+        "workflow_node_id": null,
+        "version_id": null
+      },
+      "message": null,
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [
+        {
+          "request_id": "buscar_documentacion_77d070a2b1d8457590046f00bd543c38",
+          "tool_name": "buscar_documentacion",
+          "tool_id": "tool_6601m9nkxd98ek3tbsh5gt61w1hz",
+          "result_value": "{\"fragmentos\": [{\"pagina\": \"Roaming\", \"seccion\": \"Límite de gasto en roaming\", \"texto\": \"Cuando el gasto en roaming fuera de la Unión Europea llega a 50 € en un mes, cortamos los datos y te avisamos por SMS. Puedes volver a activarlos en la app, en Línea > Roaming fuera de la UE.\", \"parecido\": 0.455}, {\"pagina\": \"Roaming\", \"seccion\": \"Roaming en la Unión Europea\", \"texto\": \"En los países de la Unión Europea, y también en Islandia, Liechtenstein y Noruega, usas tu tarifa igual que en España: llamadas, SMS y datos, sin coste extra. Está activado desde el primer día.\\n\\nCon la Móvil Ilimitada puedes gastar como máximo 25 GB al mes en roaming dentro de la Unión Europea. A partir de ahí, cada GB cuesta 1,50 €.\", \"parecido\": 0.445}, {\"pagina\": \"Roaming\", \"seccion\": \"Zona 2: resto del mundo\", \"texto\": \"| Concepto | Precio |\\n|---|---|\\n| Hacer llamadas | 1,90 € por minuto |\\n| Recibir llamadas | 1 € por minuto |\\n| Enviar SMS | 0,50 € |\\n| Datos | 8 € cada 100 MB |\\n\\nBono Viaje Zona 2: 500 MB y 30 minutos de llamadas durante 7 días por 15 €.\", \"parecido\": 0.405}]}",
+          "is_error": false,
+          "is_blocked": false,
+          "tool_has_been_called": true,
+          "tool_latency_secs": 0.5259768678806722,
+          "error_type": "",
+          "raw_error_message": "",
+          "dynamic_variable_updates": [],
+          "type": "webhook"
+        }
+      ],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": null,
+      "time_in_call_secs": 21,
+      "conversation_turn_metrics": null,
+      "rag_retrieval_info": null,
+      "llm_usage": null,
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [],
+      "source_medium": null,
+      "source_event_id": 5,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "agent",
+      "agent_metadata": {
+        "agent_id": "agent_4901m9nkxeezfrp9q8nbxsnmwcy8",
+        "branch_id": "agtbrch_3801m9nkxfcmetg8asjev7h41mpv",
+        "workflow_node_id": null,
+        "version_id": null
+      },
+      "message": "En la Zona dos, que incluye Estados Unidos, los datos cuestan ocho euros cada cien megas. También hay un bono de viaje para esa zona que incluye quinientos megas y treinta minutos de llamadas durante siete días por quince euros.",
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": "gemini-3.5-flash-lite",
+      "time_in_call_secs": 21,
+      "conversation_turn_metrics": {
+        "metrics": {
+          "convai_llm_service_ttf_sentence": {
+            "elapsed_time": 0.5003329669125378
+          },
+          "convai_llm_service_ttfb": {
+            "elapsed_time": 0.44905471708625555
+          },
+          "convai_llm_service_tt_last_sentence": {
+            "elapsed_time": 0.6402664259076118
+          }
+        },
+        "convai_asr_provider": null,
+        "convai_tts_model": null,
+        "convai_tts_cascade": null,
+        "voice_id": null,
+        "language": null
+      },
+      "rag_retrieval_info": null,
+      "llm_usage": {
+        "model_usage": {
+          "gemini-3.5-flash-lite": {
+            "input": {
+              "tokens": 3514,
+              "price": 0.00115962
+            },
+            "input_cache_read": {
+              "tokens": 0,
+              "price": 0.0
+            },
+            "input_cache_write": {
+              "tokens": 0,
+              "price": 0.0
+            },
+            "output_total": {
+              "tokens": 48,
+              "price": 0.000132
+            },
+            "output_total_reasoning_portion": {
+              "tokens": 0,
+              "price": 0.0
+            }
+          }
+        },
+        "detailed_model_usage": [
+          {
+            "config": {
+              "model": "gemini-3.5-flash-lite",
+              "service_tier": "standard"
+            },
+            "usage": {
+              "input": {
+                "tokens": 3514,
+                "price": 0.00115962
+              },
+              "input_cache_read": {
+                "tokens": 0,
+                "price": 0.0
+              },
+              "input_cache_write": {
+                "tokens": 0,
+                "price": 0.0
+              },
+              "output_total": {
+                "tokens": 48,
+                "price": 0.000132
+              },
+              "output_total_reasoning_portion": {
+                "tokens": 0,
+                "price": 0.0
+              }
+            }
+          }
+        ]
+      },
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [],
+      "source_medium": null,
+      "source_event_id": 5,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "user",
+      "agent_metadata": null,
+      "message": "Ah, ¿ves? Entonces el bono de quince euros sale mucho mejor, ¿no? ¿Cómo lo activo?",
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": null,
+      "time_in_call_secs": 21,
+      "conversation_turn_metrics": null,
+      "rag_retrieval_info": null,
+      "llm_usage": null,
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [],
+      "source_medium": "text",
+      "source_event_id": 6,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "agent",
+      "agent_metadata": {
+        "agent_id": "agent_4901m9nkxeezfrp9q8nbxsnmwcy8",
+        "branch_id": "agtbrch_3801m9nkxfcmetg8asjev7h41mpv",
+        "workflow_node_id": null,
+        "version_id": null
+      },
+      "message": "Busco información sobre cómo activar el bono de viaje para la zona dos.",
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": "gemini-3.5-flash-lite",
+      "time_in_call_secs": 21,
+      "conversation_turn_metrics": {
+        "metrics": {
+          "convai_llm_service_ttf_sentence": {
+            "elapsed_time": 0.3911562580615282
+          },
+          "convai_llm_service_ttfb": {
+            "elapsed_time": 0.34473405801691115
+          },
+          "convai_llm_service_tt_last_sentence": {
+            "elapsed_time": 0.39114878815598786
+          },
+          "convai_ttf_response_since_user_message": {
+            "elapsed_time": 0.5601136470213532
+          }
+        },
+        "convai_asr_provider": null,
+        "convai_tts_model": null,
+        "convai_tts_cascade": null,
+        "voice_id": null,
+        "language": null
+      },
+      "rag_retrieval_info": null,
+      "llm_usage": null,
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [],
+      "source_medium": null,
+      "source_event_id": 6,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "agent",
+      "agent_metadata": {
+        "agent_id": "agent_4901m9nkxeezfrp9q8nbxsnmwcy8",
+        "branch_id": "agtbrch_3801m9nkxfcmetg8asjev7h41mpv",
+        "workflow_node_id": null,
+        "version_id": null
+      },
+      "message": null,
+      "multivoice_message": null,
+      "tool_calls": [
+        {
+          "type": "webhook",
+          "request_id": "buscar_documentacion_22e12b7baec444d181beef9f479e9103",
+          "tool_name": "buscar_documentacion",
+          "tool_id": "tool_6601m9nkxd98ek3tbsh5gt61w1hz",
+          "params_as_json": "{\"system__message_to_speak\": \"Busco informaci\\u00f3n sobre c\\u00f3mo activar el bono de viaje para la zona dos.\", \"pregunta\": \"\\u00bfC\\u00f3mo se activa el bono de viaje para la zona dos o roaming fuera de la Uni\\u00f3n Europea?\"}",
+          "tool_has_been_called": true,
+          "tool_details": {
+            "type": "webhook",
+            "method": "POST",
+            "url": "https://vin5ntdz3fnfkydsorwrkpibyi0cvlin.lambda-url.eu-north-1.on.aws/buscar",
+            "headers": {
+              "X-Clave-Agente": "<REDACTED>"
+            },
+            "path_params": {},
+            "query_params": {},
+            "body": "{\"pregunta\": \"\\u00bfC\\u00f3mo se activa el bono de viaje para la zona dos o roaming fuera de la Uni\\u00f3n Europea?\"}"
+          }
+        }
+      ],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": "gemini-3.5-flash-lite",
+      "time_in_call_secs": 21,
+      "conversation_turn_metrics": {
+        "metrics": {
+          "convai_llm_service_ttf_sentence": {
+            "elapsed_time": 0.3911562580615282
+          },
+          "convai_llm_service_ttfb": {
+            "elapsed_time": 0.34473405801691115
+          },
+          "convai_llm_tool_request_generation_latency": {
+            "elapsed_time": 0.15457130898721516
+          },
+          "convai_llm_service_tt_last_sentence": {
+            "elapsed_time": 0.39114878815598786
+          }
+        },
+        "convai_asr_provider": null,
+        "convai_tts_model": null,
+        "convai_tts_cascade": null,
+        "voice_id": null,
+        "language": null
+      },
+      "rag_retrieval_info": null,
+      "llm_usage": {
+        "model_usage": {
+          "gemini-3.5-flash-lite": {
+            "input": {
+              "tokens": 3585,
+              "price": 0.00118305
+            },
+            "input_cache_read": {
+              "tokens": 0,
+              "price": 0.0
+            },
+            "input_cache_write": {
+              "tokens": 0,
+              "price": 0.0
+            },
+            "output_total": {
+              "tokens": 78,
+              "price": 0.0002145
+            },
+            "output_total_reasoning_portion": {
+              "tokens": 0,
+              "price": 0.0
+            }
+          }
+        },
+        "detailed_model_usage": [
+          {
+            "config": {
+              "model": "gemini-3.5-flash-lite",
+              "service_tier": "standard"
+            },
+            "usage": {
+              "input": {
+                "tokens": 3585,
+                "price": 0.00118305
+              },
+              "input_cache_read": {
+                "tokens": 0,
+                "price": 0.0
+              },
+              "input_cache_write": {
+                "tokens": 0,
+                "price": 0.0
+              },
+              "output_total": {
+                "tokens": 78,
+                "price": 0.0002145
+              },
+              "output_total_reasoning_portion": {
+                "tokens": 0,
+                "price": 0.0
+              }
+            }
+          }
+        ]
+      },
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [],
+      "source_medium": null,
+      "source_event_id": 6,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "agent",
+      "agent_metadata": {
+        "agent_id": "agent_4901m9nkxeezfrp9q8nbxsnmwcy8",
+        "branch_id": "agtbrch_3801m9nkxfcmetg8asjev7h41mpv",
+        "workflow_node_id": null,
+        "version_id": null
+      },
+      "message": null,
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [
+        {
+          "request_id": "buscar_documentacion_22e12b7baec444d181beef9f479e9103",
+          "tool_name": "buscar_documentacion",
+          "tool_id": "tool_6601m9nkxd98ek3tbsh5gt61w1hz",
+          "result_value": "{\"fragmentos\": [{\"pagina\": \"Roaming\", \"seccion\": \"Cómo comprar un Bono Viaje\", \"texto\": \"En la app, en Línea > Bonos > Bono Viaje. Elige la zona y confirma. El bono empieza a contar en cuanto lo activas, así que conviene comprarlo justo antes de salir o al llegar al destino.\", \"parecido\": 0.6}, {\"pagina\": \"Roaming\", \"seccion\": \"Zona 2: resto del mundo\", \"texto\": \"| Concepto | Precio |\\n|---|---|\\n| Hacer llamadas | 1,90 € por minuto |\\n| Recibir llamadas | 1 € por minuto |\\n| Enviar SMS | 0,50 € |\\n| Datos | 8 € cada 100 MB |\\n\\nBono Viaje Zona 2: 500 MB y 30 minutos de llamadas durante 7 días por 15 €.\", \"parecido\": 0.554}, {\"pagina\": \"Roaming\", \"seccion\": \"Roaming fuera de la Unión Europea\", \"texto\": \"Fuera de la Unión Europea el roaming viene desactivado. Para activarlo:\\n\\n1. Abre la app Tervalia.\\n2. Entra en Línea > Roaming fuera de la UE.\\n3. Activa el interruptor.\\n\\nLos precios dependen de la zona del país al que viajas.\", \"parecido\": 0.554}]}",
+          "is_error": false,
+          "is_blocked": false,
+          "tool_has_been_called": true,
+          "tool_latency_secs": 0.5162364970892668,
+          "error_type": "",
+          "raw_error_message": "",
+          "dynamic_variable_updates": [],
+          "type": "webhook"
+        }
+      ],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": null,
+      "time_in_call_secs": 21,
+      "conversation_turn_metrics": null,
+      "rag_retrieval_info": null,
+      "llm_usage": null,
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [],
+      "source_medium": null,
+      "source_event_id": 6,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "agent",
+      "agent_metadata": {
+        "agent_id": "agent_4901m9nkxeezfrp9q8nbxsnmwcy8",
+        "branch_id": "agtbrch_3801m9nkxfcmetg8asjev7h41mpv",
+        "workflow_node_id": null,
+        "version_id": null
+      },
+      "message": "Para activarlo tienes que abrir la aplicación de Tervalia, entrar en Línea, luego en Bonos y después en Bono Viaje. Allí eliges la zona y confirmas la compra. Te recomiendo hacerlo justo antes de salir o al llegar al destino, ya que empieza a contar en cuanto lo activas.",
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": "gemini-3.5-flash-lite",
+      "time_in_call_secs": 21,
+      "conversation_turn_metrics": {
+        "metrics": {
+          "convai_llm_service_ttf_sentence": {
+            "elapsed_time": 0.5054836180061102
+          },
+          "convai_llm_service_ttfb": {
+            "elapsed_time": 0.4544623082038015
+          },
+          "convai_llm_service_tt_last_sentence": {
+            "elapsed_time": 0.6441852271091193
+          }
+        },
+        "convai_asr_provider": null,
+        "convai_tts_model": null,
+        "convai_tts_cascade": null,
+        "voice_id": null,
+        "language": null
+      },
+      "rag_retrieval_info": null,
+      "llm_usage": {
+        "model_usage": {
+          "gemini-3.5-flash-lite": {
+            "input": {
+              "tokens": 3976,
+              "price": 0.0013120800000000002
+            },
+            "input_cache_read": {
+              "tokens": 0,
+              "price": 0.0
+            },
+            "input_cache_write": {
+              "tokens": 0,
+              "price": 0.0
+            },
+            "output_total": {
+              "tokens": 64,
+              "price": 0.000176
+            },
+            "output_total_reasoning_portion": {
+              "tokens": 0,
+              "price": 0.0
+            }
+          }
+        },
+        "detailed_model_usage": [
+          {
+            "config": {
+              "model": "gemini-3.5-flash-lite",
+              "service_tier": "standard"
+            },
+            "usage": {
+              "input": {
+                "tokens": 3976,
+                "price": 0.0013120800000000002
+              },
+              "input_cache_read": {
+                "tokens": 0,
+                "price": 0.0
+              },
+              "input_cache_write": {
+                "tokens": 0,
+                "price": 0.0
+              },
+              "output_total": {
+                "tokens": 64,
+                "price": 0.000176
+              },
+              "output_total_reasoning_portion": {
+                "tokens": 0,
+                "price": 0.0
+              }
+            }
+          }
+        ]
+      },
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [],
+      "source_medium": null,
+      "source_event_id": 6,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "user",
+      "agent_metadata": null,
+      "message": "Vale, o sea que entro en Línea, luego Bonos y Bono Viaje, ¿no? ¿Y tengo que activar también lo del roaming fuera de la Unión Europea?",
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": null,
+      "time_in_call_secs": 21,
+      "conversation_turn_metrics": null,
+      "rag_retrieval_info": null,
+      "llm_usage": null,
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [],
+      "source_medium": "text",
+      "source_event_id": 7,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "agent",
+      "agent_metadata": {
+        "agent_id": "agent_4901m9nkxeezfrp9q8nbxsnmwcy8",
+        "branch_id": "agtbrch_3801m9nkxfcmetg8asjev7h41mpv",
+        "workflow_node_id": null,
+        "version_id": null
+      },
+      "message": "Busco información sobre si es necesario activar el roaming fuera de la Unión Europea para usar el bono viaje.",
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": "gemini-3.5-flash-lite",
+      "time_in_call_secs": 21,
+      "conversation_turn_metrics": {
+        "metrics": {
+          "convai_llm_service_ttf_sentence": {
+            "elapsed_time": 0.5157594869378954
+          },
+          "convai_llm_service_ttfb": {
+            "elapsed_time": 0.39014576794579625
+          },
+          "convai_llm_service_tt_last_sentence": {
+            "elapsed_time": 0.6384638259187341
+          },
+          "convai_ttf_response_since_user_message": {
+            "elapsed_time": 0.6577799459919333
+          }
+        },
+        "convai_asr_provider": null,
+        "convai_tts_model": null,
+        "convai_tts_cascade": null,
+        "voice_id": null,
+        "language": null
+      },
+      "rag_retrieval_info": null,
+      "llm_usage": null,
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [],
+      "source_medium": null,
+      "source_event_id": 7,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "agent",
+      "agent_metadata": {
+        "agent_id": "agent_4901m9nkxeezfrp9q8nbxsnmwcy8",
+        "branch_id": "agtbrch_3801m9nkxfcmetg8asjev7h41mpv",
+        "workflow_node_id": null,
+        "version_id": null
+      },
+      "message": null,
+      "multivoice_message": null,
+      "tool_calls": [
+        {
+          "type": "webhook",
+          "request_id": "buscar_documentacion_86b7a13f0f3444c297a386f866d22a36",
+          "tool_name": "buscar_documentacion",
+          "tool_id": "tool_6601m9nkxd98ek3tbsh5gt61w1hz",
+          "params_as_json": "{\"system__message_to_speak\": \"Busco informaci\\u00f3n sobre si es necesario activar el roaming fuera de la Uni\\u00f3n Europea para usar el bono viaje.\", \"pregunta\": \"\\u00bfHace falta activar el roaming fuera de la Uni\\u00f3n Europea si compras un bono viaje?\"}",
+          "tool_has_been_called": true,
+          "tool_details": {
+            "type": "webhook",
+            "method": "POST",
+            "url": "https://vin5ntdz3fnfkydsorwrkpibyi0cvlin.lambda-url.eu-north-1.on.aws/buscar",
+            "headers": {
+              "X-Clave-Agente": "<REDACTED>"
+            },
+            "path_params": {},
+            "query_params": {},
+            "body": "{\"pregunta\": \"\\u00bfHace falta activar el roaming fuera de la Uni\\u00f3n Europea si compras un bono viaje?\"}"
+          }
+        }
+      ],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": "gemini-3.5-flash-lite",
+      "time_in_call_secs": 21,
+      "conversation_turn_metrics": {
+        "metrics": {
+          "convai_llm_service_ttf_sentence": {
+            "elapsed_time": 0.5157594869378954
+          },
+          "convai_llm_service_ttfb": {
+            "elapsed_time": 0.39014576794579625
+          },
+          "convai_llm_tool_request_generation_latency": {
+            "elapsed_time": 0.0007818401791155338
+          },
+          "convai_llm_service_tt_last_sentence": {
+            "elapsed_time": 0.6384638259187341
+          }
+        },
+        "convai_asr_provider": null,
+        "convai_tts_model": null,
+        "convai_tts_cascade": null,
+        "voice_id": null,
+        "language": null
+      },
+      "rag_retrieval_info": null,
+      "llm_usage": {
+        "model_usage": {
+          "gemini-3.5-flash-lite": {
+            "input": {
+              "tokens": 284,
+              "price": 9.372e-05
+            },
+            "input_cache_read": {
+              "tokens": 3792,
+              "price": 0.000125136
+            },
+            "input_cache_write": {
+              "tokens": 0,
+              "price": 0.0
+            },
+            "output_total": {
+              "tokens": 87,
+              "price": 0.00023925
+            },
+            "output_total_reasoning_portion": {
+              "tokens": 0,
+              "price": 0.0
+            }
+          }
+        },
+        "detailed_model_usage": [
+          {
+            "config": {
+              "model": "gemini-3.5-flash-lite",
+              "service_tier": "standard"
+            },
+            "usage": {
+              "input": {
+                "tokens": 284,
+                "price": 9.372e-05
+              },
+              "input_cache_read": {
+                "tokens": 3792,
+                "price": 0.000125136
+              },
+              "input_cache_write": {
+                "tokens": 0,
+                "price": 0.0
+              },
+              "output_total": {
+                "tokens": 87,
+                "price": 0.00023925
+              },
+              "output_total_reasoning_portion": {
+                "tokens": 0,
+                "price": 0.0
+              }
+            }
+          }
+        ]
+      },
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [],
+      "source_medium": null,
+      "source_event_id": 7,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "agent",
+      "agent_metadata": {
+        "agent_id": "agent_4901m9nkxeezfrp9q8nbxsnmwcy8",
+        "branch_id": "agtbrch_3801m9nkxfcmetg8asjev7h41mpv",
+        "workflow_node_id": null,
+        "version_id": null
+      },
+      "message": null,
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [
+        {
+          "request_id": "buscar_documentacion_86b7a13f0f3444c297a386f866d22a36",
+          "tool_name": "buscar_documentacion",
+          "tool_id": "tool_6601m9nkxd98ek3tbsh5gt61w1hz",
+          "result_value": "{\"fragmentos\": [{\"pagina\": \"Roaming\", \"seccion\": \"Roaming fuera de la Unión Europea\", \"texto\": \"Fuera de la Unión Europea el roaming viene desactivado. Para activarlo:\\n\\n1. Abre la app Tervalia.\\n2. Entra en Línea > Roaming fuera de la UE.\\n3. Activa el interruptor.\\n\\nLos precios dependen de la zona del país al que viajas.\", \"parecido\": 0.638}, {\"pagina\": \"Roaming\", \"seccion\": \"Cómo comprar un Bono Viaje\", \"texto\": \"En la app, en Línea > Bonos > Bono Viaje. Elige la zona y confirma. El bono empieza a contar en cuanto lo activas, así que conviene comprarlo justo antes de salir o al llegar al destino.\", \"parecido\": 0.588}, {\"pagina\": \"Roaming\", \"seccion\": \"Roaming en la Unión Europea\", \"texto\": \"En los países de la Unión Europea, y también en Islandia, Liechtenstein y Noruega, usas tu tarifa igual que en España: llamadas, SMS y datos, sin coste extra. Está activado desde el primer día.\\n\\nCon la Móvil Ilimitada puedes gastar como máximo 25 GB al mes en roaming dentro de la Unión Europea. A partir de ahí, cada GB cuesta 1,50 €.\", \"parecido\": 0.548}]}",
+          "is_error": false,
+          "is_blocked": false,
+          "tool_has_been_called": true,
+          "tool_latency_secs": 0.528477526968345,
+          "error_type": "",
+          "raw_error_message": "",
+          "dynamic_variable_updates": [],
+          "type": "webhook"
+        }
+      ],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": null,
+      "time_in_call_secs": 21,
+      "conversation_turn_metrics": null,
+      "rag_retrieval_info": null,
+      "llm_usage": null,
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [],
+      "source_medium": null,
+      "source_event_id": 7,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "agent",
+      "agent_metadata": {
+        "agent_id": "agent_4901m9nkxeezfrp9q8nbxsnmwcy8",
+        "branch_id": "agtbrch_3801m9nkxfcmetg8asjev7h41mpv",
+        "workflow_node_id": null,
+        "version_id": null
+      },
+      "message": "Sí, el roaming fuera de la Unión Europea viene desactivado por defecto, así que tendrás que activar el interruptor en la aplicación en la sección de Línea y Roaming fuera de la Unión Europea. ¿Te puedo ayudar con algo más para tu viaje?",
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": "gemini-3.5-flash-lite",
+      "time_in_call_secs": 21,
+      "conversation_turn_metrics": {
+        "metrics": {
+          "convai_llm_service_ttf_sentence": {
+            "elapsed_time": 0.5325154880993068
+          },
+          "convai_llm_service_ttfb": {
+            "elapsed_time": 0.5318929280620068
+          },
+          "convai_llm_service_tt_last_sentence": {
+            "elapsed_time": 0.6273483370896429
+          }
+        },
+        "convai_asr_provider": null,
+        "convai_tts_model": null,
+        "convai_tts_cascade": null,
+        "voice_id": null,
+        "language": null
+      },
+      "rag_retrieval_info": null,
+      "llm_usage": {
+        "model_usage": {
+          "gemini-3.5-flash-lite": {
+            "input": {
+              "tokens": 674,
+              "price": 0.00022242000000000003
+            },
+            "input_cache_read": {
+              "tokens": 3796,
+              "price": 0.000125268
+            },
+            "input_cache_write": {
+              "tokens": 0,
+              "price": 0.0
+            },
+            "output_total": {
+              "tokens": 52,
+              "price": 0.000143
+            },
+            "output_total_reasoning_portion": {
+              "tokens": 0,
+              "price": 0.0
+            }
+          }
+        },
+        "detailed_model_usage": [
+          {
+            "config": {
+              "model": "gemini-3.5-flash-lite",
+              "service_tier": "standard"
+            },
+            "usage": {
+              "input": {
+                "tokens": 674,
+                "price": 0.00022242000000000003
+              },
+              "input_cache_read": {
+                "tokens": 3796,
+                "price": 0.000125268
+              },
+              "input_cache_write": {
+                "tokens": 0,
+                "price": 0.0
+              },
+              "output_total": {
+                "tokens": 52,
+                "price": 0.000143
+              },
+              "output_total_reasoning_portion": {
+                "tokens": 0,
+                "price": 0.0
+              }
+            }
+          }
+        ]
+      },
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [],
+      "source_medium": null,
+      "source_event_id": 7,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "user",
+      "agent_metadata": null,
+      "message": "Vale, entonces activo el roaming y luego compro el Bono Viaje de quince euros, ¿no? Perfecto, creo que ya lo tengo.",
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": null,
+      "time_in_call_secs": 21,
+      "conversation_turn_metrics": null,
+      "rag_retrieval_info": null,
+      "llm_usage": null,
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [],
+      "source_medium": "text",
+      "source_event_id": 8,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "agent",
+      "agent_metadata": {
+        "agent_id": "agent_4901m9nkxeezfrp9q8nbxsnmwcy8",
+        "branch_id": "agtbrch_3801m9nkxfcmetg8asjev7h41mpv",
+        "workflow_node_id": null,
+        "version_id": null
+      },
+      "message": "Me alegro de haberte ayudado. Que tengas muy buen viaje a Nueva York y disfrutes de la estancia. Si necesitas algo más, aquí estaré.",
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": "gemini-3.5-flash-lite",
+      "time_in_call_secs": 21,
+      "conversation_turn_metrics": {
+        "metrics": {
+          "convai_llm_service_ttf_sentence": {
+            "elapsed_time": 0.6353598870337009
+          },
+          "convai_llm_service_ttfb": {
+            "elapsed_time": 0.5765460669063032
+          },
+          "convai_llm_service_tt_last_sentence": {
+            "elapsed_time": 0.6886263368651271
+          },
+          "convai_ttf_response_since_user_message": {
+            "elapsed_time": 0.7666393159888685
+          }
+        },
+        "convai_asr_provider": null,
+        "convai_tts_model": null,
+        "convai_tts_cascade": null,
+        "voice_id": null,
+        "language": null
+      },
+      "rag_retrieval_info": null,
+      "llm_usage": {
+        "model_usage": {
+          "gemini-3.5-flash-lite": {
+            "input": {
+              "tokens": 753,
+              "price": 0.00024849000000000003
+            },
+            "input_cache_read": {
+              "tokens": 3797,
+              "price": 0.000125301
+            },
+            "input_cache_write": {
+              "tokens": 0,
+              "price": 0.0
+            },
+            "output_total": {
+              "tokens": 33,
+              "price": 9.075e-05
+            },
+            "output_total_reasoning_portion": {
+              "tokens": 0,
+              "price": 0.0
+            }
+          }
+        },
+        "detailed_model_usage": [
+          {
+            "config": {
+              "model": "gemini-3.5-flash-lite",
+              "service_tier": "standard"
+            },
+            "usage": {
+              "input": {
+                "tokens": 753,
+                "price": 0.00024849000000000003
+              },
+              "input_cache_read": {
+                "tokens": 3797,
+                "price": 0.000125301
+              },
+              "input_cache_write": {
+                "tokens": 0,
+                "price": 0.0
+              },
+              "output_total": {
+                "tokens": 33,
+                "price": 9.075e-05
+              },
+              "output_total_reasoning_portion": {
+                "tokens": 0,
+                "price": 0.0
+              }
+            }
+          }
+        ]
+      },
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [
+        {
+          "summary": null,
+          "provider_redact": false,
+          "type": "reasoning"
+        }
+      ],
+      "source_medium": null,
+      "source_event_id": 8,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "user",
+      "agent_metadata": null,
+      "message": "Genial, gracias. Entonces activo el roaming y compro el bono de quince euros. ¡Adiós!",
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": null,
+      "time_in_call_secs": 21,
+      "conversation_turn_metrics": null,
+      "rag_retrieval_info": null,
+      "llm_usage": null,
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [],
+      "source_medium": "text",
+      "source_event_id": 9,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    },
+    {
+      "role": "agent",
+      "agent_metadata": {
+        "agent_id": "agent_4901m9nkxeezfrp9q8nbxsnmwcy8",
+        "branch_id": "agtbrch_3801m9nkxfcmetg8asjev7h41mpv",
+        "workflow_node_id": null,
+        "version_id": null
+      },
+      "message": "¡Adiós y buen viaje! Si necesitas cualquier otra cosa, no dudes en volver a llamar.",
+      "multivoice_message": null,
+      "tool_calls": [],
+      "tool_results": [],
+      "feedback": null,
+      "llm_override": null,
+      "producing_llm": "gemini-3.5-flash-lite",
+      "time_in_call_secs": 21,
+      "conversation_turn_metrics": {
+        "metrics": {
+          "convai_llm_service_ttf_sentence": {
+            "elapsed_time": 0.5246266580652446
+          },
+          "convai_llm_service_ttfb": {
+            "elapsed_time": 0.44735263800248504
+          },
+          "convai_llm_service_tt_last_sentence": {
+            "elapsed_time": 0.6335538669954985
+          },
+          "convai_ttf_response_since_user_message": {
+            "elapsed_time": 0.6540206659119576
+          }
+        },
+        "convai_asr_provider": null,
+        "convai_tts_model": null,
+        "convai_tts_cascade": null,
+        "voice_id": null,
+        "language": null
+      },
+      "rag_retrieval_info": null,
+      "llm_usage": {
+        "model_usage": {
+          "gemini-3.5-flash-lite": {
+            "input": {
+              "tokens": 812,
+              "price": 0.00026796000000000003
+            },
+            "input_cache_read": {
+              "tokens": 3792,
+              "price": 0.000125136
+            },
+            "input_cache_write": {
+              "tokens": 0,
+              "price": 0.0
+            },
+            "output_total": {
+              "tokens": 20,
+              "price": 5.5e-05
+            },
+            "output_total_reasoning_portion": {
+              "tokens": 0,
+              "price": 0.0
+            }
+          }
+        },
+        "detailed_model_usage": [
+          {
+            "config": {
+              "model": "gemini-3.5-flash-lite",
+              "service_tier": "standard"
+            },
+            "usage": {
+              "input": {
+                "tokens": 812,
+                "price": 0.00026796000000000003
+              },
+              "input_cache_read": {
+                "tokens": 3792,
+                "price": 0.000125136
+              },
+              "input_cache_write": {
+                "tokens": 0,
+                "price": 0.0
+              },
+              "output_total": {
+                "tokens": 20,
+                "price": 5.5e-05
+              },
+              "output_total_reasoning_portion": {
+                "tokens": 0,
+                "price": 0.0
+              }
+            }
+          }
+        ]
+      },
+      "interrupted": false,
+      "ignored_as_backchannel": false,
+      "platform_event": null,
+      "original_message": null,
+      "reasoning": [
+        {
+          "summary": null,
+          "provider_redact": false,
+          "type": "reasoning"
+        }
+      ],
+      "source_medium": null,
+      "source_event_id": 9,
+      "used_static_kb_document_ids": [],
+      "analysis": null,
+      "user_identifier": null,
+      "id": null,
+      "created_at_unix_ms": null,
+      "compaction": null,
+      "triggered_guardrails": [],
+      "system_reminder": null
+    }
+  ]
+}
