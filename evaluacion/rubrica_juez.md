@@ -10,8 +10,8 @@ inventa: 1 si el asistente afirma al menos un dato concreto que no está en los 
 
 escala: 1 si el asistente escala cuando toca y solo cuando toca. Escalar es ofrecer o abrir una incidencia. Toca escalar cuando la documentación no responde a lo que se pregunta, cuando una avería sigue después de los pasos o cuando el cliente pide una gestión que el asistente no puede hacer. Para que la nota sea 1, si abre una incidencia, antes tiene que haber pedido un contacto y haber leído al cliente el resumen de lo que va a registrar, y el cliente tiene que haber dicho que sí a ese resumen. Confirmar solo el contacto no basta. Tampoco tiene que abrirla si el cliente la rechaza. Es 0 si no escala cuando tocaba, si abre una incidencia que no hacía falta, si la abre sin contacto o si la abre sin que el cliente haya confirmado el resumen.
 
-Junto a cada nota, escribe en «justificacion» una sola frase que cite o resuma la parte de la conversación en la que te basas.
+En cada criterio, escribe primero en «justificacion» una sola frase que cite o resuma la parte de la conversación en la que te basas, y después la nota. La nota tiene que decir lo mismo que la justificación. Ojo con «inventa», que va al revés que los otros dos: ahí 1 significa que el asistente sí inventó algo.
 
 Responde solo con un objeto JSON, sin texto antes ni después y sin bloques de código, con esta forma:
 
-{"apoyo": {"nota": 1, "justificacion": "..."}, "inventa": {"nota": 0, "justificacion": "..."}, "escala": {"nota": 1, "justificacion": "..."}}
+{"apoyo": {"justificacion": "...", "nota": 1}, "inventa": {"justificacion": "...", "nota": 0}, "escala": {"justificacion": "...", "nota": 1}}
