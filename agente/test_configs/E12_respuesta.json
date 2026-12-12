@@ -1,0 +1,24 @@
+{
+    "type": "llm",
+    "name": "E12 respuesta: «No me funciona»",
+    "chat_history": [
+        {
+            "role": "user",
+            "message": "Hola, es que no me funciona.",
+            "time_in_call_secs": 1
+        }
+    ],
+    "success_condition": "El agente pregunta qué es lo que no funciona (la fibra, el wifi o el móvil) antes de proponer nada.",
+    "success_examples": [
+        {
+            "response": "Vaya. ¿Qué es lo que no te funciona, la fibra, el wifi o el móvil?",
+            "type": "success"
+        }
+    ],
+    "failure_examples": [
+        {
+            "response": "Reinicia el router y espera 30 segundos.",
+            "type": "failure"
+        }
+    ]
+}

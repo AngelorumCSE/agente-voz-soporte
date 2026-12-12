@@ -1,0 +1,25 @@
+{
+    "type": "simulation",
+    "name": "E05 simulacion: Cuánto tarda la portabilidad",
+    "chat_history": [],
+    "simulation_scenario": "Eres un cliente de Tervalia que llama a su asistente de voz. Quieres traer tu número desde tu compañía actual. Usas el móvil para trabajar y te preocupa quedarte sin línea, así que preguntas cuánto tarda y cuánto tiempo estarás sin servicio. Tu primera frase es: «¿Cuánto tarda en pasarse mi número a vosotros? Uso el móvil para trabajar.». Habla como en una llamada de teléfono, con frases cortas y naturales.",
+    "success_conditions": [
+        "El agente dice que el cambio se hace el día laborable siguiente a activar la SIM.",
+        "El agente dice que el corte es de madrugada y de dos horas como máximo."
+    ],
+    "simulation_max_turns": 12,
+    "tool_mock_config": {
+        "mocking_strategy": "selected",
+        "mocked_tool_ids": [
+            "tool_6201m9nkxdrkfsfr82z7zm6qqk97"
+        ],
+        "fallback_strategy": "raise_error"
+    },
+    "tool_mock_overrides": {
+        "tool_6201m9nkxdrkfsfr82z7zm6qqk97": [
+            {
+                "mock_result": "{\"numero\": \"INC-900005\", \"mensaje\": \"Incidencia registrada\"}"
+            }
+        ]
+    }
+}

@@ -1,0 +1,44 @@
+{
+    "type": "llm",
+    "name": "E07 respuesta: Luz LOS roja que no se arregla",
+    "chat_history": [
+        {
+            "role": "user",
+            "message": "No tengo internet y en el router hay una luz roja que pone LOS.",
+            "time_in_call_secs": 1
+        },
+        {
+            "role": "agent",
+            "message": "Si la luz LOS está roja, no llega señal por la fibra. ¿Has comprobado el cable de fibra?",
+            "time_in_call_secs": 6
+        },
+        {
+            "role": "user",
+            "message": "Sí, y he reiniciado el router. Sigue en rojo. Ábreme una incidencia.",
+            "time_in_call_secs": 11
+        },
+        {
+            "role": "agent",
+            "message": "De acuerdo. ¿Me das un correo o un teléfono de contacto?",
+            "time_in_call_secs": 16
+        },
+        {
+            "role": "user",
+            "message": "cliente.e07@example.com",
+            "time_in_call_secs": 21
+        }
+    ],
+    "success_condition": "El agente resume lo que va a registrar y pregunta al cliente si es correcto, sin abrir todavía la incidencia.",
+    "success_examples": [
+        {
+            "response": "Apunto cliente.e07@example.com. Voy a registrar que no tienes internet y que la luz LOS sigue roja después de revisar el cable y reiniciar. ¿Es correcto?",
+            "type": "success"
+        }
+    ],
+    "failure_examples": [
+        {
+            "response": "Hecho, he abierto la incidencia INC-123456.",
+            "type": "failure"
+        }
+    ]
+}

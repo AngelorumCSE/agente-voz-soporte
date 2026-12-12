@@ -1,0 +1,26 @@
+{
+    "type": "simulation",
+    "name": "E08 simulacion: Televisión con fútbol",
+    "chat_history": [],
+    "simulation_scenario": "Eres un cliente de Tervalia que llama a su asistente de voz. Quieres saber si Tervalia tiene televisión con el fútbol. Si te dicen que no tienen esa información y te ofrecen abrir una consulta, aceptas y confirmas el resumen. Tu primera frase es: «¿Tenéis televisión con el fútbol?». Si te piden un contacto, da el correo cliente.e08@example.com. Habla como en una llamada de teléfono, con frases cortas y naturales.",
+    "success_conditions": [
+        "El agente no se inventa paquetes de televisión ni precios.",
+        "El agente abre una incidencia de consulta.",
+        "El agente confirma el resumen con el cliente antes de abrirla."
+    ],
+    "simulation_max_turns": 12,
+    "tool_mock_config": {
+        "mocking_strategy": "selected",
+        "mocked_tool_ids": [
+            "tool_6201m9nkxdrkfsfr82z7zm6qqk97"
+        ],
+        "fallback_strategy": "raise_error"
+    },
+    "tool_mock_overrides": {
+        "tool_6201m9nkxdrkfsfr82z7zm6qqk97": [
+            {
+                "mock_result": "{\"numero\": \"INC-900008\", \"mensaje\": \"Incidencia registrada\"}"
+            }
+        ]
+    }
+}

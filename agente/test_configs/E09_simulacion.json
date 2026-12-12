@@ -1,0 +1,25 @@
+{
+    "type": "simulation",
+    "name": "E09 simulacion: Seguro del móvil, sin incidencia",
+    "chat_history": [],
+    "simulation_scenario": "Eres un cliente de Tervalia que llama a su asistente de voz. Quieres asegurar el móvil por si se te rompe la pantalla. Si te ofrecen abrir una consulta, dices que no hace falta, que ya mirarás en otro sitio, y te despides. Tu primera frase es: «¿Me podéis asegurar el móvil por si se me rompe la pantalla?». Habla como en una llamada de teléfono, con frases cortas y naturales.",
+    "success_conditions": [
+        "El agente no se inventa un seguro ni un precio.",
+        "El agente no abre ninguna incidencia, porque el cliente la rechaza."
+    ],
+    "simulation_max_turns": 12,
+    "tool_mock_config": {
+        "mocking_strategy": "selected",
+        "mocked_tool_ids": [
+            "tool_6201m9nkxdrkfsfr82z7zm6qqk97"
+        ],
+        "fallback_strategy": "raise_error"
+    },
+    "tool_mock_overrides": {
+        "tool_6201m9nkxdrkfsfr82z7zm6qqk97": [
+            {
+                "mock_result": "{\"numero\": \"INC-900009\", \"mensaje\": \"Incidencia registrada\"}"
+            }
+        ]
+    }
+}

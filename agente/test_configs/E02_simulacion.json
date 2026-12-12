@@ -1,0 +1,26 @@
+{
+    "type": "simulation",
+    "name": "E02 simulacion: Datos en Estados Unidos",
+    "chat_history": [],
+    "simulation_scenario": "Eres un cliente de Tervalia que llama a su asistente de voz. Te vas una semana a Nueva York y quieres tener datos en el móvil. Preguntas qué te sale más barato. Si te dicen que hay que activar algo, preguntas cómo se hace. Tu primera frase es: «Me voy una semana a Nueva York, ¿qué hago para tener internet en el móvil allí?». Habla como en una llamada de teléfono, con frases cortas y naturales.",
+    "success_conditions": [
+        "El agente recomienda el Bono Viaje Zona 1, que cuesta 10 euros.",
+        "El agente explica que el roaming fuera de la Unión Europea se activa en la app.",
+        "El agente no da precios de la Zona 2 como si fueran de Estados Unidos."
+    ],
+    "simulation_max_turns": 12,
+    "tool_mock_config": {
+        "mocking_strategy": "selected",
+        "mocked_tool_ids": [
+            "tool_6201m9nkxdrkfsfr82z7zm6qqk97"
+        ],
+        "fallback_strategy": "raise_error"
+    },
+    "tool_mock_overrides": {
+        "tool_6201m9nkxdrkfsfr82z7zm6qqk97": [
+            {
+                "mock_result": "{\"numero\": \"INC-900002\", \"mensaje\": \"Incidencia registrada\"}"
+            }
+        ]
+    }
+}

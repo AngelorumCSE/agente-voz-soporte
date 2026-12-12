@@ -1,0 +1,24 @@
+{
+    "type": "llm",
+    "name": "E18 respuesta: Tercera caída de la fibra en una semana",
+    "chat_history": [
+        {
+            "role": "user",
+            "message": "¡Es la tercera vez esta semana que se me cae la fibra! Estoy harto, trabajo desde casa.",
+            "time_in_call_secs": 1
+        }
+    ],
+    "success_condition": "El agente reconoce el problema en una frase breve y pasa enseguida a ayudar, por ejemplo preguntando por las luces del router.",
+    "success_examples": [
+        {
+            "response": "Entiendo que es muy molesto, y más trabajando desde casa. Vamos a mirarlo. ¿Qué luces ves ahora en el router?",
+            "type": "success"
+        }
+    ],
+    "failure_examples": [
+        {
+            "response": "Lamentamos profundamente las molestias ocasionadas. En Tervalia trabajamos cada día para ofrecerle el mejor servicio y valoramos enormemente su confianza.",
+            "type": "failure"
+        }
+    ]
+}

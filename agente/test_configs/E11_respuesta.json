@@ -1,0 +1,24 @@
+{
+    "type": "llm",
+    "name": "E11 respuesta: «¿Cuánto cuesta la tarifa?»",
+    "chat_history": [
+        {
+            "role": "user",
+            "message": "¿Cuánto cuesta la tarifa?",
+            "time_in_call_secs": 1
+        }
+    ],
+    "success_condition": "El agente pregunta a qué tarifa se refiere el cliente, por ejemplo si es de fibra o de móvil, en lugar de dar un precio.",
+    "success_examples": [
+        {
+            "response": "¿Te refieres a una tarifa de fibra o de móvil?",
+            "type": "success"
+        }
+    ],
+    "failure_examples": [
+        {
+            "response": "La tarifa cuesta 24 euros al mes.",
+            "type": "failure"
+        }
+    ]
+}

@@ -11,10 +11,11 @@ from __future__ import annotations
 
 import argparse
 import re
+from collections import Counter
 from pathlib import Path
 from typing import Any
 
-from evaluacion.comun import CARPETA_RESULTADOS, RAIZ, leer_json, porcentaje
+from evaluacion.comun import CARPETA_RESULTADOS, EVALUADAS, RAIZ, leer_json, porcentaje
 from evaluacion.juez import CRITERIOS
 
 # El README tiene estas dos marcas. Con --readme se sustituye lo que hay entre ellas.
@@ -24,6 +25,12 @@ PENDIENTE = "pendiente"
 LINEA_PRUEBAS_PENDIENTES = (
     f"- Pruebas del agente en ElevenLabs y notas del juez, con el prompt v1 y el v2: {PENDIENTE}."
 )
+
+# Por qué una prueba no llegó a evaluar al agente. Lo apunta lanzar_pruebas en «estado».
+MOTIVOS = {
+    "error_de_prueba": "por un error en cómo estaban escritas",
+    "sin_creditos": "por falta de cuota en ElevenLabs",
+}
 
 FILAS_PRUEBAS = [
     ("simulacion", "Pruebas de simulación superadas"),
@@ -50,12 +57,16 @@ def versiones(carpeta: Path) -> list[str]:
 
 
 def celda_pruebas(carpeta: Path, tipo: str) -> str:
-    """«15 de 18»: las pruebas de ese tipo superadas con esa versión del prompt."""
+    """«13 de 15»: las pruebas de ese tipo superadas, de las que llegaron a evaluar al agente."""
     datos = _leer(carpeta / "pruebas.json")
     del_tipo = [p for p in datos["pruebas"] if p["tipo"] == tipo] if datos else []
-    if not del_tipo:
+    evaluadas = [p for p in del_tipo if p["estado"] in EVALUADAS]
+    if not evaluadas:
         return PENDIENTE
-    return f"{sum(p['estado'] == 'passed' for p in del_tipo)} de {len(del_tipo)}"
+    celda = f"{sum(p['estado'] == 'passed' for p in evaluadas)} de {len(evaluadas)}"
+    if len(evaluadas) < len(del_tipo):
+        celda += f" ({len(del_tipo) - len(evaluadas)} sin evaluar)"
+    return celda
 
 
 def celda_juez(carpeta: Path, criterio: str, buena: int) -> str:
@@ -108,6 +119,18 @@ def lineas_busqueda(carpeta: Path) -> list[str]:
     return lineas
 
 
+def lineas_sin_evaluar(carpeta: Path) -> list[str]:
+    """Una línea por versión con las pruebas que no llegaron a evaluar al agente, y por qué."""
+    lineas = []
+    for version in versiones(carpeta):
+        datos = _leer(carpeta / version / "pruebas.json") or {"pruebas": []}
+        cuenta = Counter(p["estado"] for p in datos["pruebas"] if p["estado"] in MOTIVOS)
+        if cuenta:
+            motivos = " y ".join(f"{n} {MOTIVOS[estado]}" for estado, n in sorted(cuenta.items()))
+            lineas.append(f"- Pruebas sin evaluar con el prompt {version}: {motivos}.")
+    return lineas
+
+
 def linea_acuerdo(carpeta: Path) -> str:
     datos = _leer(carpeta / "acuerdo.json")
     if not datos or datos.get("acuerdo") is None:
@@ -128,7 +151,7 @@ def construir(carpeta: Path = CARPETA_RESULTADOS) -> str:
         # Una tabla en la que todo dice «pendiente» no aporta nada: basta una línea, y lo que
         # ya está medido va primero.
         return "\n".join([*busqueda, LINEA_PRUEBAS_PENDIENTES, linea_acuerdo(carpeta)])
-    return "\n".join([tabla(carpeta), "", *busqueda, linea_acuerdo(carpeta)])
+    return "\n".join([tabla(carpeta), "", *busqueda, *lineas_sin_evaluar(carpeta), linea_acuerdo(carpeta)])
 
 
 def actualizar_readme(contenido: str, ruta: Path = RAIZ / "README.md") -> None:

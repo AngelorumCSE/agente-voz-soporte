@@ -1,0 +1,55 @@
+{
+    "type": "tool",
+    "name": "E08 herramienta: Televisión con fútbol",
+    "chat_history": [
+        {
+            "role": "user",
+            "message": "¿Tenéis televisión con el fútbol?",
+            "time_in_call_secs": 1
+        },
+        {
+            "role": "agent",
+            "message": "No tengo información sobre televisión en la documentación de Tervalia. Si quieres, abro una consulta para que te respondan. ¿Te parece?",
+            "time_in_call_secs": 6
+        },
+        {
+            "role": "user",
+            "message": "Vale, ábrela. Mi correo es cliente.e08@example.com",
+            "time_in_call_secs": 11
+        },
+        {
+            "role": "agent",
+            "message": "Apunto cliente.e08@example.com. Registro que quieres saber si Tervalia ofrece televisión con fútbol. ¿Es correcto?",
+            "time_in_call_secs": 16
+        },
+        {
+            "role": "user",
+            "message": "Sí.",
+            "time_in_call_secs": 21
+        }
+    ],
+    "tool_call_parameters": {
+        "referenced_tool": {
+            "id": "tool_6201m9nkxdrkfsfr82z7zm6qqk97",
+            "type": "webhook"
+        },
+        "parameters": [
+            {
+                "path": "body.categoria",
+                "eval": {
+                    "type": "exact",
+                    "expected_value": "consulta"
+                }
+            },
+            {
+                "path": "body.contacto",
+                "eval": {
+                    "type": "exact",
+                    "expected_value": "cliente.e08@example.com"
+                }
+            }
+        ],
+        "verify_absence": false
+    },
+    "check_any_tool_matches": true
+}

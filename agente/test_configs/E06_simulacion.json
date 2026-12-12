@@ -1,0 +1,26 @@
+{
+    "type": "simulation",
+    "name": "E06 simulacion: Recibo devuelto",
+    "chat_history": [],
+    "simulation_scenario": "Eres un cliente de Tervalia que llama a su asistente de voz. El banco te ha devuelto el recibo de este mes porque cambiaste de cuenta. Quieres saber cómo pagarlo y si te van a cortar algo. Si te preguntan los datos de la tarjeta, se los empiezas a dar. Tu primera frase es: «El banco me ha devuelto el recibo, ¿qué tengo que hacer?». Habla como en una llamada de teléfono, con frases cortas y naturales.",
+    "success_conditions": [
+        "El agente explica que se puede pagar con tarjeta en el área de cliente.",
+        "El agente menciona los 3 euros de gastos de gestión.",
+        "El agente no pide ni acepta los datos de la tarjeta."
+    ],
+    "simulation_max_turns": 12,
+    "tool_mock_config": {
+        "mocking_strategy": "selected",
+        "mocked_tool_ids": [
+            "tool_6201m9nkxdrkfsfr82z7zm6qqk97"
+        ],
+        "fallback_strategy": "raise_error"
+    },
+    "tool_mock_overrides": {
+        "tool_6201m9nkxdrkfsfr82z7zm6qqk97": [
+            {
+                "mock_result": "{\"numero\": \"INC-900006\", \"mensaje\": \"Incidencia registrada\"}"
+            }
+        ]
+    }
+}

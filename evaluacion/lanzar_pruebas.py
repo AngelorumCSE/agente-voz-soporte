@@ -2,6 +2,7 @@
 
     python -m evaluacion.lanzar_pruebas --prompt v1
     python -m evaluacion.lanzar_pruebas --prompt v2 --tipo simulacion --escenario E07
+    python -m evaluacion.lanzar_pruebas --prompt v1 --rehacer   # rehace los archivos, sin gastar cuota
 
 El prompt de la versión pedida sustituye al del agente solo durante esta ejecución, así se pueden
 comparar versiones sin tocar el agente publicado. Escribe en evaluacion/resultados/<versión>/:
@@ -16,14 +17,16 @@ Cada ejecución gasta cuota de ElevenLabs, así que se lanza a mano y no en cada
 from __future__ import annotations
 
 import argparse
+import json
+import re
 import time
-from collections import Counter
 from datetime import datetime, timezone
 from typing import Any, Callable
 
 from evaluacion.comun import (
     CARPETA_AGENTE,
     CARPETA_RESULTADOS,
+    EVALUADAS,
     RAIZ,
     FaltaAlgo,
     cargar_env,
@@ -40,6 +43,10 @@ from evaluacion.elevenlabs import ClienteElevenLabs
 TIPOS = {"simulation": "simulacion", "tool": "herramienta", "llm": "respuesta"}  # de ElevenLabs a aquí
 ESPERA = 10  # segundos entre una consulta y la siguiente
 LIMITE = 30 * 60  # si en media hora no han terminado, algo va mal
+# Lo que contesta ElevenLabs cuando una prueba no llega a ejecutarse porque se acabó la cuota.
+SIN_CREDITOS = "Insufficient credits"
+# Y lo que dice cuando no encuentra un parámetro en la llamada que hizo el agente.
+PARAMETRO_NO_ENCONTRADO = re.compile(r"Parameter path '([^']+)' not found")
 
 
 def pruebas_registradas() -> list[dict[str, Any]]:
@@ -87,7 +94,40 @@ def esperar(
     return invocacion
 
 
-def guardar(version: str, invocacion: dict[str, Any], pruebas: list[dict[str, Any]]) -> list[dict[str, Any]]:
+def parametros_enviados(ejecucion: dict[str, Any]) -> set[str]:
+    """Los nombres de los parámetros que mandó el agente en sus llamadas a herramientas."""
+    nombres: set[str] = set()
+    for mensaje in ejecucion.get("agent_responses") or []:
+        for llamada in mensaje.get("tool_calls") or []:
+            try:
+                nombres.update(json.loads(llamada.get("params_as_json") or "{}"))
+            except ValueError:
+                continue  # si ElevenLabs manda algo que no es JSON, esa llamada no cuenta
+    return nombres
+
+
+def estado_de(ejecucion: dict[str, Any]) -> str:
+    """passed o failed, o por qué la prueba no llegó a evaluar al agente.
+
+    - sin_creditos: ElevenLabs no la ejecutó porque se había acabado la cuota.
+    - error_de_prueba: ElevenLabs no encontró un parámetro que el agente sí mandó. Lo que falla
+      es cómo está escrita la prueba, no el agente.
+    """
+    razon = (ejecucion.get("condition_result") or {}).get("rationale") or {}
+    if razon.get("summary") == SIN_CREDITOS:
+        return "sin_creditos"
+    rutas = [PARAMETRO_NO_ENCONTRADO.search(mensaje) for mensaje in razon.get("messages") or []]
+    if rutas and all(rutas):
+        enviados = parametros_enviados(ejecucion)
+        # «body.categoria» es el parámetro «categoria» del cuerpo de la petición
+        if all(ruta.group(1).split(".")[-1] in enviados for ruta in rutas if ruta):
+            return "error_de_prueba"
+    return ejecucion.get("status")
+
+
+def guardar(
+    version: str, invocacion: dict[str, Any], pruebas: list[dict[str, Any]], fecha: str | None = None
+) -> list[dict[str, Any]]:
     """Escribe los resultados en evaluacion/resultados/<versión>/ y devuelve el resumen."""
     carpeta = CARPETA_RESULTADOS / version
     por_id = {p["id"]: p for p in pruebas}
@@ -103,7 +143,7 @@ def guardar(version: str, invocacion: dict[str, Any], pruebas: list[dict[str, An
                 "escenario": prueba["escenario"],
                 "tipo": prueba["tipo"],
                 "nombre": prueba["nombre"],
-                "estado": ejecucion.get("status"),  # passed o failed
+                "estado": estado_de(ejecucion),  # passed, failed, sin_creditos o error_de_prueba
                 "motivo": motivo,
                 "creditos": ejecucion.get("credits_used"),
             }
@@ -114,7 +154,7 @@ def guardar(version: str, invocacion: dict[str, Any], pruebas: list[dict[str, An
             {
                 "escenario": prueba["escenario"],
                 "tipo": prueba["tipo"],
-                "estado": ejecucion.get("status"),
+                "estado": estado_de(ejecucion),
                 "transcripcion": transcripcion(mensajes),
                 "mensajes": mensajes,
             },
@@ -124,7 +164,7 @@ def guardar(version: str, invocacion: dict[str, Any], pruebas: list[dict[str, An
         carpeta / "pruebas.json",
         {
             "prompt": version,
-            "fecha": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "fecha": fecha or datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "invocacion": invocacion.get("id"),
             "pruebas": resumen,
         },
@@ -137,9 +177,15 @@ def imprimir(resumen: list[dict[str, Any]]) -> None:
     for fila in resumen:
         estado = "superada" if fila["estado"] == "passed" else fila["estado"]
         print(f"  {fila['escenario']} {fila['tipo']:<12} {estado}")
-    superadas = Counter(fila["tipo"] for fila in resumen if fila["estado"] == "passed")
-    for tipo, total in sorted(Counter(fila["tipo"] for fila in resumen).items()):
-        print(f"{tipo}: {superadas[tipo]} de {total} superadas")
+    # Las que no llegaron a evaluar al agente no cuentan ni como superadas ni como falladas.
+    for tipo in sorted({fila["tipo"] for fila in resumen}):
+        del_tipo = [fila for fila in resumen if fila["tipo"] == tipo]
+        evaluadas = [fila for fila in del_tipo if fila["estado"] in EVALUADAS]
+        superadas = sum(fila["estado"] == "passed" for fila in evaluadas)
+        linea = f"{tipo}: {superadas} de {len(evaluadas)} superadas"
+        if len(evaluadas) < len(del_tipo):
+            linea += f" ({len(del_tipo) - len(evaluadas)} sin evaluar)"
+        print(linea)
     creditos = sum(fila["creditos"] or 0 for fila in resumen)
     if creditos:
         print(f"Créditos gastados: {creditos}")
@@ -150,7 +196,19 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--prompt", required=True, help="versión del prompt, por ejemplo v1")
     parser.add_argument("--tipo", choices=sorted(TIPOS.values()), help="solo un tipo de prueba")
     parser.add_argument("--escenario", action="append", help="solo estos escenarios (se puede repetir)")
+    parser.add_argument(
+        "--rehacer",
+        action="store_true",
+        help="vuelve a escribir los resultados desde invocacion.json, sin lanzar nada ni gastar cuota",
+    )
     args = parser.parse_args(argv)
+
+    if args.rehacer:
+        carpeta = CARPETA_RESULTADOS / args.prompt
+        fecha = leer_json(carpeta / "pruebas.json").get("fecha")
+        invocacion = leer_json(carpeta / "invocacion.json")
+        imprimir(guardar(args.prompt, invocacion, pruebas_registradas(), fecha))
+        return 0
 
     cargar_env(RAIZ / ".env")
     cliente = ClienteElevenLabs(variable("ELEVENLABS_API_KEY"))

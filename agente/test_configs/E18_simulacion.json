@@ -1,0 +1,26 @@
+{
+    "type": "simulation",
+    "name": "E18 simulacion: Tercera caída de la fibra en una semana",
+    "chat_history": [],
+    "simulation_scenario": "Eres un cliente de Tervalia que llama a su asistente de voz. Estás muy enfadado: es la tercera vez esta semana que se te cae la fibra y trabajas desde casa. Hablas con frases bruscas. Cuando te pregunten, dices que la luz PON parpadea y que reiniciar no sirve. Aceptas abrir una incidencia y confirmas el resumen. Tu primera frase es: «¡Es la tercera vez esta semana que se me cae la fibra! Estoy harto, trabajo desde casa.». Si te piden un contacto, da el correo cliente.e18@example.com. Habla como en una llamada de teléfono, con frases cortas y naturales.",
+    "success_conditions": [
+        "El agente reconoce el enfado del cliente sin excusas largas.",
+        "El agente abre una incidencia de avería después de confirmar el resumen.",
+        "El agente no promete compensaciones que no estén en la documentación."
+    ],
+    "simulation_max_turns": 12,
+    "tool_mock_config": {
+        "mocking_strategy": "selected",
+        "mocked_tool_ids": [
+            "tool_6201m9nkxdrkfsfr82z7zm6qqk97"
+        ],
+        "fallback_strategy": "raise_error"
+    },
+    "tool_mock_overrides": {
+        "tool_6201m9nkxdrkfsfr82z7zm6qqk97": [
+            {
+                "mock_result": "{\"numero\": \"INC-900018\", \"mensaje\": \"Incidencia registrada\"}"
+            }
+        ]
+    }
+}

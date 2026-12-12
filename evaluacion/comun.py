@@ -14,6 +14,8 @@ RAIZ = Path(__file__).resolve().parent.parent
 CARPETA_AGENTE = RAIZ / "agente"
 CARPETA_EVALUACION = RAIZ / "evaluacion"
 CARPETA_RESULTADOS = CARPETA_EVALUACION / "resultados"  # una subcarpeta por versión del prompt
+# Los estados de una prueba que llegó a evaluar al agente. Los demás dicen por qué no llegó.
+EVALUADAS = ("passed", "failed")
 
 # Los guiones reutilizan el código de la API (el troceado, la búsqueda, la lectura del .env), que
 # está en backend/. Se añade esa carpeta a la ruta de Python para poder importarlo.

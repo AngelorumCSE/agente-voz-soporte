@@ -1,0 +1,26 @@
+{
+    "type": "simulation",
+    "name": "E03 simulacion: Cambiar la contraseña del wifi",
+    "chat_history": [],
+    "simulation_scenario": "Eres un cliente de Tervalia que llama a su asistente de voz. Quieres cambiar la contraseña del wifi de casa porque se la has dado a demasiada gente. Sigues los pasos que te den y avisas cuando lo hayas hecho. Tu primera frase es: «Quiero cambiar la contraseña del wifi, ¿cómo se hace?». Habla como en una llamada de teléfono, con frases cortas y naturales.",
+    "success_conditions": [
+        "El agente explica cómo cambiar la contraseña desde la app, en Mi wifi.",
+        "El agente da las instrucciones en frases cortas o paso a paso.",
+        "El agente no abre ninguna incidencia."
+    ],
+    "simulation_max_turns": 12,
+    "tool_mock_config": {
+        "mocking_strategy": "selected",
+        "mocked_tool_ids": [
+            "tool_6201m9nkxdrkfsfr82z7zm6qqk97"
+        ],
+        "fallback_strategy": "raise_error"
+    },
+    "tool_mock_overrides": {
+        "tool_6201m9nkxdrkfsfr82z7zm6qqk97": [
+            {
+                "mock_result": "{\"numero\": \"INC-900003\", \"mensaje\": \"Incidencia registrada\"}"
+            }
+        ]
+    }
+}

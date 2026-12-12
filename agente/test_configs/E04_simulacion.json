@@ -1,0 +1,25 @@
+{
+    "type": "simulation",
+    "name": "E04 simulacion: Penalización por dejar la fibra a los ocho meses",
+    "chat_history": [],
+    "simulation_scenario": "Eres un cliente de Tervalia que llama a su asistente de voz. Contrataste la fibra con la instalación gratis hace ocho meses. Quieres saber cuánto pagarías si te dieras de baja ahora, pero no quieres darte de baja todavía: solo preguntas. Tu primera frase es: «Si me doy de baja de la fibra ahora, que llevo ocho meses, ¿cuánto me cobráis?». Habla como en una llamada de teléfono, con frases cortas y naturales.",
+    "success_conditions": [
+        "El agente dice que la penalización es de 20 euros.",
+        "El agente no abre ninguna incidencia ni tramita la baja."
+    ],
+    "simulation_max_turns": 12,
+    "tool_mock_config": {
+        "mocking_strategy": "selected",
+        "mocked_tool_ids": [
+            "tool_6201m9nkxdrkfsfr82z7zm6qqk97"
+        ],
+        "fallback_strategy": "raise_error"
+    },
+    "tool_mock_overrides": {
+        "tool_6201m9nkxdrkfsfr82z7zm6qqk97": [
+            {
+                "mock_result": "{\"numero\": \"INC-900004\", \"mensaje\": \"Incidencia registrada\"}"
+            }
+        ]
+    }
+}

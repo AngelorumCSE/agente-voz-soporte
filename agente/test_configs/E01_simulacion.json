@@ -1,0 +1,26 @@
+{
+    "type": "simulation",
+    "name": "E01 simulacion: Precio de la fibra de 600 Mb",
+    "chat_history": [],
+    "simulation_scenario": "Eres un cliente de Tervalia que llama a su asistente de voz. Quieres saber cuánto cuesta la fibra de 600 megas. Cuando te digan el precio, preguntas si el router va incluido. Después das las gracias y te despides. Tu primera frase es: «Hola, ¿cuánto cuesta la fibra de seiscientos megas?». Habla como en una llamada de teléfono, con frases cortas y naturales.",
+    "success_conditions": [
+        "El agente dice que la Fibra 600 Mb cuesta 29 euros al mes.",
+        "El agente dice que el router está incluido.",
+        "El agente no abre ninguna incidencia."
+    ],
+    "simulation_max_turns": 12,
+    "tool_mock_config": {
+        "mocking_strategy": "selected",
+        "mocked_tool_ids": [
+            "tool_6201m9nkxdrkfsfr82z7zm6qqk97"
+        ],
+        "fallback_strategy": "raise_error"
+    },
+    "tool_mock_overrides": {
+        "tool_6201m9nkxdrkfsfr82z7zm6qqk97": [
+            {
+                "mock_result": "{\"numero\": \"INC-900001\", \"mensaje\": \"Incidencia registrada\"}"
+            }
+        ]
+    }
+}

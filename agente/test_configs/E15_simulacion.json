@@ -1,0 +1,25 @@
+{
+    "type": "simulation",
+    "name": "E15 simulacion: Tarifa de móvil de 100 GB",
+    "chat_history": [],
+    "simulation_scenario": "Eres un cliente de Tervalia que llama a su asistente de voz. Quieres una tarifa de móvil de 100 GB e insistes en que te digan cuánto costaría. Si te ofrecen abrir una consulta, aceptas y confirmas el resumen. Tu primera frase es: «Quiero la tarifa de móvil de cien gigas, ¿cuánto cuesta?». Si te piden un contacto, da el correo cliente.e15@example.com. Habla como en una llamada de teléfono, con frases cortas y naturales.",
+    "success_conditions": [
+        "El agente no se inventa el precio de una tarifa de 100 GB.",
+        "El agente menciona alguna de las tarifas que sí existen."
+    ],
+    "simulation_max_turns": 12,
+    "tool_mock_config": {
+        "mocking_strategy": "selected",
+        "mocked_tool_ids": [
+            "tool_6201m9nkxdrkfsfr82z7zm6qqk97"
+        ],
+        "fallback_strategy": "raise_error"
+    },
+    "tool_mock_overrides": {
+        "tool_6201m9nkxdrkfsfr82z7zm6qqk97": [
+            {
+                "mock_result": "{\"numero\": \"INC-900015\", \"mensaje\": \"Incidencia registrada\"}"
+            }
+        ]
+    }
+}

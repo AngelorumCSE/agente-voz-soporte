@@ -23,6 +23,7 @@ import boto3
 from evaluacion.comun import (
     CARPETA_EVALUACION,
     CARPETA_RESULTADOS,
+    EVALUADAS,
     RAIZ,
     FaltaAlgo,
     cargar_env,
@@ -106,8 +107,13 @@ class Juez:
 
 
 def conversaciones(version: str) -> list[Path]:
-    """Las conversaciones de simulación de una versión. Las otras pruebas no son conversaciones enteras."""
-    return sorted((CARPETA_RESULTADOS / version / "conversaciones").glob("*_simulacion.json"))
+    """Las conversaciones de simulación de una versión que llegaron a ejecutarse.
+
+    Las otras pruebas no son conversaciones enteras, y las que se quedaron sin ejecutar (por
+    ejemplo, porque se acabó la cuota de ElevenLabs) no tienen nada que juzgar ni que etiquetar.
+    """
+    rutas = sorted((CARPETA_RESULTADOS / version / "conversaciones").glob("*_simulacion.json"))
+    return [ruta for ruta in rutas if leer_json(ruta).get("estado", "passed") in EVALUADAS]
 
 
 def juzgar(version: str, juez: Juez) -> dict[str, Any]:

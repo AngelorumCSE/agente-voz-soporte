@@ -106,7 +106,10 @@ def prueba_herramienta(escenario: dict[str, Any], ids: dict[str, str]) -> dict[s
             evaluacion = {"type": "regex", "pattern": regla["patron"]}
         else:
             evaluacion = {"type": "anything"}
-        parametros.append({"path": ruta, "eval": evaluacion})
+        # En las herramientas webhook, ElevenLabs busca los parámetros dentro del cuerpo de la
+        # petición: la ruta es «body.categoria» y no «categoria». Con el nombre solo, la primera
+        # pasada no los encontró aunque el agente los mandaba bien.
+        parametros.append({"path": f"body.{ruta}", "eval": evaluacion})
     return {
         "type": "tool",
         "name": nombre_prueba(escenario, "herramienta"),

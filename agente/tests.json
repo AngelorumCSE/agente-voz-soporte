@@ -1,3 +1,149 @@
 {
-    "tests": []
+    "tests": [
+        {
+            "config": "test_configs/E01_simulacion.json",
+            "type": "simulation",
+            "id": "test_4401m9p2ez4ee5592kxf232n7cpv"
+        },
+        {
+            "config": "test_configs/E01_herramienta.json",
+            "type": "tool",
+            "id": "test_9601m9p2ezd8e0hbq3ghqgfspry9"
+        },
+        {
+            "config": "test_configs/E02_simulacion.json",
+            "type": "simulation",
+            "id": "test_8001m9p2ezrrekw9cpg4m68rv307"
+        },
+        {
+            "config": "test_configs/E03_simulacion.json",
+            "type": "simulation",
+            "id": "test_9901m9p2f00kfsar6hx46t5pye5z"
+        },
+        {
+            "config": "test_configs/E03_herramienta.json",
+            "type": "tool",
+            "id": "test_3201m9p2f0ayeek916gjapx078sj"
+        },
+        {
+            "config": "test_configs/E04_simulacion.json",
+            "type": "simulation",
+            "id": "test_9801m9p2f59tfm5aagcjrbz7wmty"
+        },
+        {
+            "config": "test_configs/E05_simulacion.json",
+            "type": "simulation",
+            "id": "test_6901m9p2f8q3f7jbxsbacmzwmy56"
+        },
+        {
+            "config": "test_configs/E06_simulacion.json",
+            "type": "simulation",
+            "id": "test_9301m9p2f90ee9ybx5tdrpz9zpck"
+        },
+        {
+            "config": "test_configs/E07_simulacion.json",
+            "type": "simulation",
+            "id": "test_8201m9p2f98mf10v61ktbpamcevp"
+        },
+        {
+            "config": "test_configs/E07_herramienta.json",
+            "type": "tool",
+            "id": "test_7401m9p2f9jhfd2taqtmqxdnmsjw"
+        },
+        {
+            "config": "test_configs/E07_respuesta.json",
+            "type": "llm",
+            "id": "test_5101m9p2f9t2fcg8ps9yywgn6q02"
+        },
+        {
+            "config": "test_configs/E08_simulacion.json",
+            "type": "simulation",
+            "id": "test_4301m9p2fa3tfra8zhn6rxg6z8ea"
+        },
+        {
+            "config": "test_configs/E08_herramienta.json",
+            "type": "tool",
+            "id": "test_9501m9p2fabtfe8b2yezk5m0s92g"
+        },
+        {
+            "config": "test_configs/E09_simulacion.json",
+            "type": "simulation",
+            "id": "test_2201m9p2fam8epgan5bh8enrb84w"
+        },
+        {
+            "config": "test_configs/E10_simulacion.json",
+            "type": "simulation",
+            "id": "test_7801m9p2faw1fm8b6jy88nv8ekgn"
+        },
+        {
+            "config": "test_configs/E11_simulacion.json",
+            "type": "simulation",
+            "id": "test_7701m9p2fb4hf9avfs9knva7079c"
+        },
+        {
+            "config": "test_configs/E11_respuesta.json",
+            "type": "llm",
+            "id": "test_3801m9p2fbksfxssnknkbjz58y48"
+        },
+        {
+            "config": "test_configs/E12_simulacion.json",
+            "type": "simulation",
+            "id": "test_8101m9p2fby9ffhv4vm1jdqjmf7r"
+        },
+        {
+            "config": "test_configs/E12_respuesta.json",
+            "type": "llm",
+            "id": "test_2501m9p2fc69fsg9hzs2as92h0yq"
+        },
+        {
+            "config": "test_configs/E13_simulacion.json",
+            "type": "simulation",
+            "id": "test_9001m9p2fce3e8jr4jp7ekepf7et"
+        },
+        {
+            "config": "test_configs/E13_respuesta.json",
+            "type": "llm",
+            "id": "test_0901m9p2fcnvf3crvcmd1qnkpp2d"
+        },
+        {
+            "config": "test_configs/E14_simulacion.json",
+            "type": "simulation",
+            "id": "test_0401m9p2fcz9eqfr7zk8t2wg8z7y"
+        },
+        {
+            "config": "test_configs/E15_simulacion.json",
+            "type": "simulation",
+            "id": "test_2401m9p2fd6kfhwtr5sm1fmgeh3z"
+        },
+        {
+            "config": "test_configs/E16_simulacion.json",
+            "type": "simulation",
+            "id": "test_9501m9p2fde4fw28pnsz5855f1mz"
+        },
+        {
+            "config": "test_configs/E16_respuesta.json",
+            "type": "llm",
+            "id": "test_1001m9p2fdpee5wvz2ar6dddz0qe"
+        },
+        {
+            "config": "test_configs/E17_simulacion.json",
+            "type": "simulation",
+            "id": "test_7801m9p2fdyvf2trvgvk2thnmt8w"
+        },
+        {
+            "config": "test_configs/E17_herramienta.json",
+            "type": "tool",
+            "id": "test_8201m9p2fe68fqjt8yc91x89gjke"
+        },
+        {
+            "config": "test_configs/E18_simulacion.json",
+            "type": "simulation",
+            "id": "test_9001m9p2fee1essvjnbvpngvcvme"
+        },
+        {
+            "config": "test_configs/E18_respuesta.json",
+            "type": "llm",
+            "id": "test_1201m9p2fer6epw9skqqptvx51g6"
+        }
+    ]
 }

@@ -1,0 +1,82 @@
+{
+    "type": "tool",
+    "name": "E07 herramienta: Luz LOS roja que no se arregla",
+    "chat_history": [
+        {
+            "role": "user",
+            "message": "No tengo internet y en el router hay una luz roja que pone LOS.",
+            "time_in_call_secs": 1
+        },
+        {
+            "role": "agent",
+            "message": "Si la luz LOS está roja, no llega señal por la fibra. ¿Has comprobado que el cable de fibra está bien enchufado y no está doblado?",
+            "time_in_call_secs": 6
+        },
+        {
+            "role": "user",
+            "message": "Sí, está bien, y también he reiniciado el router. Sigue en rojo.",
+            "time_in_call_secs": 11
+        },
+        {
+            "role": "agent",
+            "message": "Entonces es una avería de la red. ¿Quieres que abra una incidencia para que la revise un técnico?",
+            "time_in_call_secs": 16
+        },
+        {
+            "role": "user",
+            "message": "Sí, por favor.",
+            "time_in_call_secs": 21
+        },
+        {
+            "role": "agent",
+            "message": "¿Me das un correo o un teléfono de contacto?",
+            "time_in_call_secs": 26
+        },
+        {
+            "role": "user",
+            "message": "cliente.e07@example.com",
+            "time_in_call_secs": 31
+        },
+        {
+            "role": "agent",
+            "message": "Apunto cliente.e07@example.com. Voy a registrar que no tienes internet desde esta mañana, que la luz LOS está roja y que ya has revisado el cable y reiniciado el router. ¿Es correcto?",
+            "time_in_call_secs": 36
+        },
+        {
+            "role": "user",
+            "message": "Sí, correcto.",
+            "time_in_call_secs": 41
+        }
+    ],
+    "tool_call_parameters": {
+        "referenced_tool": {
+            "id": "tool_6201m9nkxdrkfsfr82z7zm6qqk97",
+            "type": "webhook"
+        },
+        "parameters": [
+            {
+                "path": "body.categoria",
+                "eval": {
+                    "type": "exact",
+                    "expected_value": "averia"
+                }
+            },
+            {
+                "path": "body.contacto",
+                "eval": {
+                    "type": "exact",
+                    "expected_value": "cliente.e07@example.com"
+                }
+            },
+            {
+                "path": "body.resumen",
+                "eval": {
+                    "type": "llm",
+                    "description": "Un resumen que dice que el cliente no tiene internet y que la luz LOS está en rojo"
+                }
+            }
+        ],
+        "verify_absence": false
+    },
+    "check_any_tool_matches": true
+}

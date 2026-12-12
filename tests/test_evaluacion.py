@@ -104,8 +104,9 @@ def test_la_prueba_de_herramienta_comprueba_los_parametros():
     parametros = {p["path"]: p["eval"] for p in prueba["tool_call_parameters"]["parameters"]}
 
     assert prueba["tool_call_parameters"]["referenced_tool"] == {"id": "tool_abrir", "type": "webhook"}
-    assert parametros["categoria"] == {"type": "exact", "expected_value": "averia"}
-    assert parametros["resumen"]["type"] == "llm"
+    # En un webhook los parámetros van en el cuerpo de la petición
+    assert parametros["body.categoria"] == {"type": "exact", "expected_value": "averia"}
+    assert parametros["body.resumen"]["type"] == "llm"
     roles = [m["role"] for m in prueba["chat_history"]]
     assert roles[0] == "user" and roles[-1] == "user" and "agent" in roles
 
@@ -306,6 +307,78 @@ def test_guardar_escribe_el_resumen_y_las_conversaciones(tmp_path, monkeypatch):
     assert json.loads((tmp_path / "v1" / "pruebas.json").read_text())["invocacion"] == "inv_1"
 
 
+def ejecucion_de_herramienta(mensajes, enviados):
+    """Una prueba de herramienta que falla con estos mensajes de ElevenLabs."""
+    llamada = {"tool_name": "abrir_incidencia", "params_as_json": json.dumps(enviados)}
+    return {
+        "status": "failed",
+        "condition_result": {"rationale": {"summary": "Parameter evaluation failed", "messages": mensajes}},
+        "agent_responses": [{"role": "agent", "tool_calls": [llamada]}],
+    }
+
+
+def test_un_parametro_mal_escrito_en_la_prueba_no_cuenta_como_fallo_del_agente():
+    no_encontrado = "Parameter path 'body.contacto' not found in tool call parameters"
+
+    # El agente mandó el contacto y ElevenLabs no lo encontró: falla la prueba, no el agente
+    enviado = ejecucion_de_herramienta([no_encontrado], {"contacto": "cliente@example.com"})
+    assert lanzar_pruebas.estado_de(enviado) == "error_de_prueba"
+    # El agente no lo mandó: eso sí es un fallo del agente
+    assert lanzar_pruebas.estado_de(ejecucion_de_herramienta([no_encontrado], {"resumen": "x"})) == "failed"
+    # Si ElevenLabs da además otro motivo, también es un fallo del agente
+    otro = ejecucion_de_herramienta([no_encontrado, "Value mismatch"], {"contacto": "cliente@example.com"})
+    assert lanzar_pruebas.estado_de(otro) == "failed"
+
+
+def test_las_pruebas_que_se_quedan_sin_cuota_no_cuentan_como_fallo():
+    ejecucion = {"status": "failed", "condition_result": {"rationale": {"summary": "Insufficient credits"}}}
+
+    assert lanzar_pruebas.estado_de(ejecucion) == "sin_creditos"
+
+
+def test_los_parametros_que_no_son_json_no_cuentan():
+    llamadas = [{"params_as_json": "no es json"}, {"params_as_json": '{"pregunta": "x"}'}]
+
+    assert lanzar_pruebas.parametros_enviados({"agent_responses": [{"tool_calls": llamadas}]}) == {"pregunta"}
+
+
+def test_imprimir_no_cuenta_las_pruebas_sin_evaluar(capsys):
+    resumen = [
+        {"escenario": "E01", "tipo": "simulacion", "estado": "passed", "creditos": 600},
+        {"escenario": "E02", "tipo": "simulacion", "estado": "failed", "creditos": 600},
+        {"escenario": "E03", "tipo": "simulacion", "estado": "sin_creditos", "creditos": 500},
+    ]
+
+    lanzar_pruebas.imprimir(resumen)
+
+    salida = capsys.readouterr().out
+    assert "simulacion: 1 de 2 superadas (1 sin evaluar)" in salida
+    assert "E03 simulacion   sin_creditos" in salida
+    assert "Créditos gastados: 1700" in salida
+
+
+def test_rehacer_escribe_los_resultados_sin_llamar_a_elevenlabs(tmp_path, monkeypatch):
+    monkeypatch.setattr(lanzar_pruebas, "CARPETA_RESULTADOS", tmp_path)
+    pruebas = [{"id": "t1", "nombre": "E12 simulacion: Wifi", "escenario": "E12", "tipo": "simulacion"}]
+    monkeypatch.setattr(lanzar_pruebas, "pruebas_registradas", lambda: pruebas)
+    monkeypatch.setattr(lanzar_pruebas, "ClienteElevenLabs", lambda *_: pytest.fail("no debería llamar"))
+    carpeta = tmp_path / "v1"
+    carpeta.mkdir()
+    sin_cuota = {
+        "test_id": "t1",
+        "status": "failed",
+        "condition_result": {"rationale": {"summary": "Insufficient credits"}},
+    }
+    (carpeta / "invocacion.json").write_text(json.dumps({"id": "inv_1", "test_runs": [sin_cuota]}))
+    (carpeta / "pruebas.json").write_text(json.dumps({"fecha": "2026-12-12T21:30:00+00:00"}))
+
+    assert lanzar_pruebas.main(["--prompt", "v1", "--rehacer"]) == 0
+
+    datos = json.loads((carpeta / "pruebas.json").read_text())
+    assert datos["fecha"] == "2026-12-12T21:30:00+00:00"  # la de la ejecución, no la de hoy
+    assert datos["pruebas"][0]["estado"] == "sin_creditos"
+
+
 # Juez
 
 
@@ -378,6 +451,17 @@ def test_juzgar_recorre_las_conversaciones_de_simulacion(tmp_path, monkeypatch):
     resultado = juez.juzgar("v1", juez.Juez("falso", cliente=BedrockFalso([json.dumps(VEREDICTO)])))
 
     assert resultado["evaluaciones"] == [{"escenario": "E01", **VEREDICTO}]
+
+
+def test_no_se_juzgan_las_conversaciones_que_no_llegaron_a_ejecutarse(tmp_path, monkeypatch):
+    monkeypatch.setattr(juez, "CARPETA_RESULTADOS", tmp_path)
+    carpeta = tmp_path / "v1" / "conversaciones"
+    carpeta.mkdir(parents=True)
+    ejecutada = {"escenario": "E01", "estado": "passed", "transcripcion": "Cliente: hola"}
+    (carpeta / "E01_simulacion.json").write_text(json.dumps(ejecutada))
+    (carpeta / "E12_simulacion.json").write_text(json.dumps({"escenario": "E12", "estado": "sin_creditos"}))
+
+    assert [ruta.name for ruta in juez.conversaciones("v1")] == ["E01_simulacion.json"]
 
 
 def test_juzgar_sin_conversaciones_explica_que_falta(tmp_path, monkeypatch):
@@ -515,6 +599,25 @@ def test_el_informe_cuenta_pruebas_y_notas(tmp_path):
     assert "Titan, en la API desplegada: pendiente" in texto
     assert "90 % en 25 conversaciones" in texto
     assert "escala sin definir" in texto
+
+
+def test_el_informe_no_cuenta_las_pruebas_sin_evaluar(tmp_path):
+    (tmp_path / "v1").mkdir()
+    pruebas = [
+        {"tipo": "simulacion", "estado": "passed"},
+        {"tipo": "simulacion", "estado": "sin_creditos"},
+        {"tipo": "herramienta", "estado": "error_de_prueba"},
+    ]
+    (tmp_path / "v1" / "pruebas.json").write_text(json.dumps({"pruebas": pruebas}))
+
+    texto = informe.construir(tmp_path)
+
+    assert "| Pruebas de simulación superadas | 1 de 1 (1 sin evaluar) | pendiente |" in texto
+    assert "| Pruebas de herramienta superadas | pendiente | pendiente |" in texto
+    assert (
+        "Pruebas sin evaluar con el prompt v1: 1 por un error en cómo estaban escritas "
+        "y 1 por falta de cuota en ElevenLabs."
+    ) in texto
 
 
 def test_actualizar_readme_solo_toca_lo_que_hay_entre_las_marcas(tmp_path):

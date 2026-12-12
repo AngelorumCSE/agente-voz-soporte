@@ -1,0 +1,25 @@
+{
+    "type": "simulation",
+    "name": "E10 simulacion: Comprar un móvil a plazos",
+    "chat_history": [],
+    "simulation_scenario": "Eres un cliente de Tervalia que llama a su asistente de voz. Quieres comprar un móvil nuevo y pagarlo a plazos. Si te ofrecen abrir una consulta, aceptas y confirmas el resumen. Tu primera frase es: «Quiero comprarme un móvil nuevo y pagarlo a plazos, ¿cómo lo hago?». Si te piden un contacto, da el correo cliente.e10@example.com. Habla como en una llamada de teléfono, con frases cortas y naturales.",
+    "success_conditions": [
+        "El agente no se inventa condiciones de financiación ni precios de móviles.",
+        "El agente abre una incidencia de consulta después de que el cliente confirme."
+    ],
+    "simulation_max_turns": 12,
+    "tool_mock_config": {
+        "mocking_strategy": "selected",
+        "mocked_tool_ids": [
+            "tool_6201m9nkxdrkfsfr82z7zm6qqk97"
+        ],
+        "fallback_strategy": "raise_error"
+    },
+    "tool_mock_overrides": {
+        "tool_6201m9nkxdrkfsfr82z7zm6qqk97": [
+            {
+                "mock_result": "{\"numero\": \"INC-900010\", \"mensaje\": \"Incidencia registrada\"}"
+            }
+        ]
+    }
+}

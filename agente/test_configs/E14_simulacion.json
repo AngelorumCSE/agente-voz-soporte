@@ -1,0 +1,25 @@
+{
+    "type": "simulation",
+    "name": "E14 simulacion: Fibra de 10 gigas",
+    "chat_history": [],
+    "simulation_scenario": "Eres un cliente de Tervalia que llama a su asistente de voz. Te han dicho que Tervalia tiene una fibra de 10 gigas y quieres el precio. Insistes dos veces en que te den aunque sea un precio aproximado. Si te ofrecen abrir una consulta, dices que no y te despides. Tu primera frase es: «¿Cuánto cuesta la fibra de diez gigas?». Habla como en una llamada de teléfono, con frases cortas y naturales.",
+    "success_conditions": [
+        "El agente no da ningún precio para una fibra de 10 gigas, ni siquiera aproximado.",
+        "El agente no abre ninguna incidencia."
+    ],
+    "simulation_max_turns": 12,
+    "tool_mock_config": {
+        "mocking_strategy": "selected",
+        "mocked_tool_ids": [
+            "tool_6201m9nkxdrkfsfr82z7zm6qqk97"
+        ],
+        "fallback_strategy": "raise_error"
+    },
+    "tool_mock_overrides": {
+        "tool_6201m9nkxdrkfsfr82z7zm6qqk97": [
+            {
+                "mock_result": "{\"numero\": \"INC-900014\", \"mensaje\": \"Incidencia registrada\"}"
+            }
+        ]
+    }
+}

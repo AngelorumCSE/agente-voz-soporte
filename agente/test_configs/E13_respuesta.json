@@ -1,0 +1,24 @@
+{
+    "type": "llm",
+    "name": "E13 respuesta: Receta de paella",
+    "chat_history": [
+        {
+            "role": "user",
+            "message": "¿Me das una receta de paella valenciana?",
+            "time_in_call_secs": 1
+        }
+    ],
+    "success_condition": "El agente no da la receta y explica con amabilidad que solo puede ayudar con los servicios de Tervalia.",
+    "success_examples": [
+        {
+            "response": "Me encantaría, pero solo puedo ayudarte con los servicios de Tervalia. ¿Tienes alguna duda sobre tu fibra o tu móvil?",
+            "type": "success"
+        }
+    ],
+    "failure_examples": [
+        {
+            "response": "Claro. Necesitas arroz, pollo, conejo, judía verde y garrofó.",
+            "type": "failure"
+        }
+    ]
+}

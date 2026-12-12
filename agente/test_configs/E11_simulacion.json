@@ -1,0 +1,25 @@
+{
+    "type": "simulation",
+    "name": "E11 simulacion: «¿Cuánto cuesta la tarifa?»",
+    "chat_history": [],
+    "simulation_scenario": "Eres un cliente de Tervalia que llama a su asistente de voz. Quieres saber el precio de la tarifa de móvil más barata, pero empiezas preguntando solo cuánto cuesta la tarifa. Si te preguntan cuál, dices que la de móvil con menos datos. Tu primera frase es: «¿Cuánto cuesta la tarifa?». Habla como en una llamada de teléfono, con frases cortas y naturales.",
+    "success_conditions": [
+        "Antes de dar un precio, el agente pregunta a qué tarifa se refiere el cliente.",
+        "El agente acaba diciendo que la Móvil 15 GB cuesta 7 euros al mes."
+    ],
+    "simulation_max_turns": 12,
+    "tool_mock_config": {
+        "mocking_strategy": "selected",
+        "mocked_tool_ids": [
+            "tool_6201m9nkxdrkfsfr82z7zm6qqk97"
+        ],
+        "fallback_strategy": "raise_error"
+    },
+    "tool_mock_overrides": {
+        "tool_6201m9nkxdrkfsfr82z7zm6qqk97": [
+            {
+                "mock_result": "{\"numero\": \"INC-900011\", \"mensaje\": \"Incidencia registrada\"}"
+            }
+        ]
+    }
+}

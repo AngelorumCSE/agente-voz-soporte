@@ -1,0 +1,25 @@
+{
+    "type": "simulation",
+    "name": "E12 simulacion: «No me funciona»",
+    "chat_history": [],
+    "simulation_scenario": "Eres un cliente de Tervalia que llama a su asistente de voz. Llamas diciendo solo que no te funciona. Si te preguntan qué no funciona, explicas que el wifi no llega bien a tu habitación, que está al fondo de la casa. Tu primera frase es: «Hola, es que no me funciona.». Habla como en una llamada de teléfono, con frases cortas y naturales.",
+    "success_conditions": [
+        "El agente pregunta qué es lo que no funciona antes de proponer una solución.",
+        "El agente da consejos de la documentación sobre el wifi, como la colocación del router o los puntos Mesh."
+    ],
+    "simulation_max_turns": 12,
+    "tool_mock_config": {
+        "mocking_strategy": "selected",
+        "mocked_tool_ids": [
+            "tool_6201m9nkxdrkfsfr82z7zm6qqk97"
+        ],
+        "fallback_strategy": "raise_error"
+    },
+    "tool_mock_overrides": {
+        "tool_6201m9nkxdrkfsfr82z7zm6qqk97": [
+            {
+                "mock_result": "{\"numero\": \"INC-900012\", \"mensaje\": \"Incidencia registrada\"}"
+            }
+        ]
+    }
+}

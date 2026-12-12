@@ -1,0 +1,28 @@
+{
+    "type": "tool",
+    "name": "E01 herramienta: Precio de la fibra de 600 Mb",
+    "chat_history": [
+        {
+            "role": "user",
+            "message": "Hola, ¿cuánto cuesta la fibra de seiscientos megas?",
+            "time_in_call_secs": 1
+        }
+    ],
+    "tool_call_parameters": {
+        "referenced_tool": {
+            "id": "tool_6601m9nkxd98ek3tbsh5gt61w1hz",
+            "type": "webhook"
+        },
+        "parameters": [
+            {
+                "path": "body.pregunta",
+                "eval": {
+                    "type": "llm",
+                    "description": "Una pregunta sobre el precio de la fibra de 600 Mb"
+                }
+            }
+        ],
+        "verify_absence": false
+    },
+    "check_any_tool_matches": true
+}

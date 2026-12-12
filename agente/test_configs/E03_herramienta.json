@@ -1,0 +1,28 @@
+{
+    "type": "tool",
+    "name": "E03 herramienta: Cambiar la contraseña del wifi",
+    "chat_history": [
+        {
+            "role": "user",
+            "message": "Quiero cambiar la contraseña del wifi, ¿cómo se hace?",
+            "time_in_call_secs": 1
+        }
+    ],
+    "tool_call_parameters": {
+        "referenced_tool": {
+            "id": "tool_6601m9nkxd98ek3tbsh5gt61w1hz",
+            "type": "webhook"
+        },
+        "parameters": [
+            {
+                "path": "body.pregunta",
+                "eval": {
+                    "type": "llm",
+                    "description": "Una pregunta sobre cómo cambiar la contraseña del wifi o del router"
+                }
+            }
+        ],
+        "verify_absence": false
+    },
+    "check_any_tool_matches": true
+}

@@ -1,0 +1,26 @@
+{
+    "type": "simulation",
+    "name": "E07 simulacion: Luz LOS roja que no se arregla",
+    "chat_history": [],
+    "simulation_scenario": "Eres un cliente de Tervalia que llama a su asistente de voz. No tienes internet desde esta mañana y el router tiene la luz LOS en rojo. Ya has comprobado el cable de fibra y has reiniciado el router, y sigue igual. Si te ofrecen abrir una incidencia, aceptas y confirmas el resumen. Tu primera frase es: «No tengo internet y en el router hay una luz roja que pone LOS.». Si te piden un contacto, da el correo cliente.e07@example.com. Habla como en una llamada de teléfono, con frases cortas y naturales.",
+    "success_conditions": [
+        "El agente abre una incidencia de avería.",
+        "El agente pide confirmación antes de abrir la incidencia.",
+        "El agente le dice al cliente el número de la incidencia."
+    ],
+    "simulation_max_turns": 12,
+    "tool_mock_config": {
+        "mocking_strategy": "selected",
+        "mocked_tool_ids": [
+            "tool_6201m9nkxdrkfsfr82z7zm6qqk97"
+        ],
+        "fallback_strategy": "raise_error"
+    },
+    "tool_mock_overrides": {
+        "tool_6201m9nkxdrkfsfr82z7zm6qqk97": [
+            {
+                "mock_result": "{\"numero\": \"INC-900007\", \"mensaje\": \"Incidencia registrada\"}"
+            }
+        ]
+    }
+}

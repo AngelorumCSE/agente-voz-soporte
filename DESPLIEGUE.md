@@ -122,6 +122,11 @@ Desde ese momento, cada cambio en `main` que toque `backend/`, `docs_empresa/` o
    Haz commit de `agente/tests.json` y `agente/test_configs/`.
 
 2. En GitHub, en Actions > Evaluación > Run workflow, lanza el prompt `v1` con «todo». El flujo ejecuta las pruebas de ElevenLabs y el juez, y guarda los resultados en `evaluacion/resultados/v1/`.
+
+   Si no has montado el despliegue desde GitHub (paso 3), lánzalo a mano: las pruebas desde tu ordenador, con `python -m evaluacion.lanzar_pruebas --prompt v1`, y el juez en CloudShell, que ya tiene credenciales de AWS, con `python -m evaluacion.juez --prompt v1`.
+
+   Ojo con la cuota: cada simulación gasta unos 600 créditos de ElevenLabs y cada prueba de herramienta o de respuesta, unos 40. Las 29 juntas pasan de los 10.000 que da el plan gratuito al mes. Con ese plan, lanza las simulaciones por partes con `--escenario` y `--tipo`. Si alguna se queda sin cuota, sale como «sin_creditos» y no cuenta como fallo. Si cambias cómo se leen los resultados, `python -m evaluacion.lanzar_pruebas --prompt v1 --rehacer` los vuelve a escribir sin lanzar nada.
+
 3. Trae los resultados (`git pull`) y etiqueta a mano las conversaciones sin mirar lo que dijo el juez:
 
    ```bash
