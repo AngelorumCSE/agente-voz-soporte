@@ -60,9 +60,9 @@ Falta la grabación de una llamada por voz de 60 a 90 segundos en la que el agen
 | Pruebas de simulación superadas | 13 de 15 (3 sin evaluar) | pendiente |
 | Pruebas de herramienta superadas | 1 de 1 (4 sin evaluar) | pendiente |
 | Pruebas de la siguiente respuesta superadas | 6 de 6 | pendiente |
-| Juez: se apoya en la documentación | pendiente | pendiente |
-| Juez: no inventa datos | pendiente | pendiente |
-| Juez: escala cuando toca | pendiente | pendiente |
+| Juez: se apoya en la documentación | 15 de 15 | pendiente |
+| Juez: no inventa datos | 15 de 15 | pendiente |
+| Juez: escala cuando toca | 14 de 15 | pendiente |
 
 - Búsqueda por palabras (BM25), en local: la página correcta sale entre los tres primeros fragmentos en 14 de 20 preguntas.
 - Búsqueda con embeddings de Titan, en la API desplegada: la página correcta sale entre los tres primeros fragmentos en 17 de 20 preguntas.
@@ -72,7 +72,9 @@ Falta la grabación de una llamada por voz de 60 a 90 segundos en la que el agen
 
 Esta sección la escribe `python -m evaluacion.informe --readme` a partir de lo que hay en [`evaluacion/resultados/`](evaluacion/resultados/). Lo que aún no se ha medido aparece como pendiente.
 
-Con el prompt v1 fallaron dos simulaciones. En la E02 (datos en Estados Unidos), la búsqueda no trajo el apartado que dice qué países van en cada zona y el agente dio los precios de la zona 2 como si fueran los de Estados Unidos. En la E08 (televisión con fútbol) abrió la incidencia sin leer antes el resumen al cliente. Las dos cosas las corrige el [prompt v2](agente/prompts/v2.md), y el porqué de cada cambio está en [CAMBIOS.md](agente/CAMBIOS.md). Las cuatro pruebas de herramienta sin evaluar no fallaron por el agente, que mandaba bien los datos: ElevenLabs busca los parámetros de un webhook en `body.<nombre>` y las pruebas los buscaban sin ese prefijo. Ya están corregidas para la próxima pasada.
+Con el prompt v1 fallaron dos simulaciones. En la E02 (datos en Estados Unidos), la búsqueda no trajo el apartado que dice qué países van en cada zona y el agente dio los precios de la zona 2 como si fueran los de Estados Unidos. En la E08 (televisión con fútbol) abrió la incidencia sin leer antes el resumen al cliente. Las dos cosas las corrige el [prompt v2](agente/prompts/v2.md), y el porqué de cada cambio está en [CAMBIOS.md](agente/CAMBIOS.md).
+
+El juez todavía no es fiable, y por eso sus notas de la tabla no valen como medida. Nova Lite no ve ninguno de esos dos fallos y marca otro en la E04 que no lo es. Además, con la rúbrica en su primera forma ponía notas que contradecían su propia justificación, porque «inventa» iba al revés que los otros dos criterios. Ahora se le pregunta «no_inventa», con 1 como nota buena en los tres, y escribe la justificación antes que la nota. Aun así, hasta que esté medido su acuerdo con las etiquetas hechas a mano, lo que cuenta son las pruebas de ElevenLabs. Si el acuerdo sale bajo, lo siguiente es probar un modelo más capaz como juez. Las cuatro pruebas de herramienta sin evaluar no fallaron por el agente, que mandaba bien los datos: ElevenLabs busca los parámetros de un webhook en `body.<nombre>` y las pruebas los buscaban sin ese prefijo. Ya están corregidas para la próxima pasada.
 
 Las seis preguntas que falla la búsqueda por palabras no usan las palabras de la documentación: dicen «seiscientos megas» donde la documentación pone «600 Mb», «Nueva York» donde pone «Estados Unidos» y «quitar la fibra antes de un año» donde pone «permanencia». Los embeddings aciertan cinco de esas seis, pero fallan dos que BM25 sí encontraba: «se me han acabado los gigas» (bonos de datos) y «¿llega vuestra fibra a mi calle?» (cobertura). La de Nueva York no la acierta ninguna de las dos. En las cinco preguntas sin respuesta, el fragmento más parecido se queda entre 0,19 y 0,34, pero la búsqueda devuelve fragmentos igualmente: decidir cuándo escalar le toca al agente, que lee los fragmentos y ve que no contestan.
 

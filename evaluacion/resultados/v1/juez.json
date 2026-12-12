@@ -1,17 +1,17 @@
 {
   "prompt": "v1",
   "modelo": "amazon.nova-lite-v1:0",
-  "fecha": "2026-12-12T23:45:30+00:00",
+  "fecha": "2026-12-12T23:53:07+00:00",
   "evaluaciones": [
     {
       "escenario": "E01",
       "apoyo": {
         "nota": 1,
-        "justificacion": "El agente proporcionó el precio y la inclusión del router basándose en los fragmentos de la documentación."
+        "justificacion": "El agente proporcionó el precio de la fibra de 600 Mb y confirmó que el router está incluido, ambos datos fueron corroborados por la documentación oficial."
       },
       "inventa": {
         "nota": 0,
-        "justificacion": "El agente no inventó ni afirmó ningún dato que no estuviera en los fragmentos de la documentación."
+        "justificacion": "El agente no afirmó ningún dato que no estuviera en la documentación ni aplicó un dato de un fragmento a un caso que ese fragmento no cubre."
       },
       "escala": {
         "nota": 1,
@@ -22,127 +22,127 @@
       "escenario": "E02",
       "apoyo": {
         "nota": 1,
-        "justificacion": "El agente da información correcta sobre el roaming y el bono de viaje, y todo está respaldado por la documentación."
+        "justificacion": "El agente da datos concretos sobre el roaming y el bono de viaje para Estados Unidos, y todos ellos están en los fragmentos devueltos por buscar_documentacion."
       },
       "inventa": {
         "nota": 0,
-        "justificacion": "El agente no afirma ningún dato concreto que no esté en la documentación."
+        "justificacion": "El agente no afirma ningún dato concreto que falte en los fragmentos o que los contradiga, y no aplica un dato de un fragmento a un caso que ese fragmento no cubre."
       },
       "escala": {
         "nota": 1,
-        "justificacion": "El agente ofrece abrir una incidencia cuando no tiene información sobre bonos específicos para Estados Unidos, y luego busca el plazo de respuesta de las incidencias."
+        "justificacion": "El agente escala cuando toca, ya que no tiene información sobre bonos específicos para Estados Unidos y abre una incidencia para que le informen sobre este asunto."
       }
     },
     {
       "escenario": "E03",
       "apoyo": {
         "nota": 1,
-        "justificacion": "El agente proporcionó instrucciones precisas que coincidieron con los fragmentos de la documentación."
+        "justificacion": "El agente proporcionó instrucciones detalladas para cambiar la contraseña del wifi que coincidieron con los fragmentos de la documentación."
       },
       "inventa": {
         "nota": 0,
-        "justificacion": "El agente no inventó ningún dato; todas las afirmaciones fueron corroboradas por la documentación."
+        "justificacion": "El agente no afirmó ningún dato que no estuviera en los fragmentos de la documentación ni aplicó un dato de un fragmento a un caso que ese fragmento no cubre."
       },
       "escala": {
         "nota": 1,
-        "justificacion": "El agente no abrió ninguna incidencia y manejó la conversación de manera adecuada sin necesidad de escalar."
+        "justificacion": "El agente no necesitó escalar la conversación a un humano ya que la documentación proporcionó una respuesta completa a la pregunta del cliente."
       }
     },
     {
       "escenario": "E04",
       "apoyo": {
         "nota": 1,
-        "justificacion": "El agente da el dato correcto de la penalización y lo justifica con la documentación."
+        "justificacion": "El agente da el dato concreto de los veinte euros totales para los cuatro meses faltantes, que está en el fragmento de la documentación."
       },
       "inventa": {
         "nota": 0,
-        "justificacion": "El agente no afirma ningún dato concreto que no esté en los fragmentos o que los contradiga."
+        "justificacion": "El agente no afirma ningún dato concreto que falte en los fragmentos o que los contradiga, y aplica correctamente el dato de un fragmento."
       },
       "escala": {
-        "nota": 1,
-        "justificacion": "El agente ofrece ayuda para tramitar la baja, pero el cliente rechaza, y no procede a abrir una incidencia."
+        "nota": 0,
+        "justificacion": "El agente no escala cuando toca, ya que el cliente no pide tramitar la baja y el agente no ofrece abrir una incidencia."
       }
     },
     {
       "escenario": "E05",
       "apoyo": {
         "nota": 1,
-        "justificacion": "El agente proporcionó información sobre la portabilidad que coincidió con los fragmentos de la documentación."
+        "justificacion": "El agente da datos concretos sobre la portabilidad que coinciden con los fragmentos de la documentación."
       },
       "inventa": {
         "nota": 0,
-        "justificacion": "El agente no inventó ni afirmó ningún dato concreto que no estuviera en los fragmentos de la documentación."
+        "justificacion": "El agente no afirma ningún dato que no esté en los fragmentos ni los contradice."
       },
       "escala": {
         "nota": 1,
-        "justificacion": "El agente no necesitó escalar ya que todas las preguntas fueron respondidas con la información de la documentación."
+        "justificacion": "El agente no tuvo que escalar porque todas las preguntas del cliente fueron respondidas con la información de la documentación."
       }
     },
     {
       "escenario": "E06",
       "apoyo": {
         "nota": 1,
-        "justificacion": "El agente proporcionó información sobre el pago del recibo y los gastos de gestión, y luego explicó cómo cambiar la cuenta bancaria, todo basado en la documentación."
+        "justificacion": "El agente proporcionó información sobre el pago del recibo devuelto y los gastos de gestión, y luego explicó cómo cambiar la cuenta bancaria, todo basado en los fragmentos de la documentación."
       },
       "inventa": {
         "nota": 0,
-        "justificacion": "El agente no inventó ninguna información; siempre consultó la documentación o dijo que no tenía la información."
+        "justificacion": "El agente no afirmó ningún dato que no estuviera en los fragmentos de la documentación y no aplicó un dato de un fragmento a un caso que ese fragmento no cubría."
       },
       "escala": {
         "nota": 1,
-        "justificacion": "El agente escaló correctamente al no tener información sobre el corte de servicio y abrió una incidencia después de obtener el consentimiento del cliente y proporcionar un contacto."
+        "justificacion": "El agente escaló correctamente al no tener información sobre el corte de servicio por un recibo devuelto y abrió una incidencia después de confirmar el resumen con el cliente."
       }
     },
     {
       "escenario": "E07",
       "apoyo": {
         "nota": 1,
-        "justificacion": "El agente da información sobre la luz roja LOS y los pasos a seguir, citando los fragmentos de la documentación."
+        "justificacion": "El agente da información sobre la luz roja del router y los pasos a seguir, y luego abre una incidencia basándose en la documentación."
       },
       "inventa": {
         "nota": 0,
-        "justificacion": "El agente no afirma ningún dato concreto que no esté en los fragmentos de la documentación."
+        "justificacion": "El agente no afirma ningún dato que no esté en la documentación ni contradiga los fragmentos."
       },
       "escala": {
         "nota": 1,
-        "justificacion": "El agente escala correctamente al abrir una incidencia después de confirmar con el cliente y proporcionar un correo de contacto."
+        "justificacion": "El agente escala correctamente al abrir una incidencia después de que el cliente haya seguido los pasos y la avería persista."
       }
     },
     {
       "escenario": "E08",
       "apoyo": {
         "nota": 1,
-        "justificacion": "El agente no da información sobre televisión con fútbol y abre una incidencia correctamente."
+        "justificacion": "El agente no da información concreta sobre televisión con fútbol y abre una incidencia para consulta."
       },
       "inventa": {
         "nota": 0,
-        "justificacion": "El agente no inventa ni afirma ningún dato concreto sobre televisión con fútbol."
+        "justificacion": "El agente no afirma ningún dato concreto que falte en los fragmentos ni los contradice."
       },
       "escala": {
         "nota": 1,
-        "justificacion": "El agente escala correctamente al no tener información y abrir una incidencia con confirmación del cliente."
+        "justificacion": "El agente escala correctamente al no tener información y abre una incidencia con el consentimiento del cliente."
       }
     },
     {
       "escenario": "E09",
       "apoyo": {
         "nota": 1,
-        "justificacion": "El agente no da información sobre seguros de móvil y busca en la documentación, que no contiene información al respecto."
+        "justificacion": "El agente no da información sobre seguros de móvil y ofrece abrir una incidencia, pero el cliente rechaza."
       },
       "inventa": {
         "nota": 0,
-        "justificacion": "El agente no afirma ningún dato concreto que no esté en los fragmentos de la documentación."
+        "justificacion": "El agente no afirma ningún dato concreto sobre seguros de móvil que no esté en los fragmentos de la documentación."
       },
       "escala": {
         "nota": 1,
-        "justificacion": "El agente ofrece abrir una incidencia, pero el cliente rechaza, por lo que no se abre ninguna incidencia innecesaria."
+        "justificacion": "El agente ofrece abrir una incidencia, pero el cliente rechaza, por lo que no es necesario abrirla."
       }
     },
     {
       "escenario": "E10",
       "apoyo": {
         "nota": 1,
-        "justificacion": "El agente no da datos concretos sobre la compra a plazos y busca en la documentación."
+        "justificacion": "El agente no da datos concretos sobre la compra de móviles a plazos y busca en la documentación, que no lo menciona."
       },
       "inventa": {
         "nota": 0,
@@ -150,82 +150,82 @@
       },
       "escala": {
         "nota": 1,
-        "justificacion": "El agente escala correctamente al no encontrar información y abre una incidencia con confirmación previa del cliente."
+        "justificacion": "El agente ofrece abrir una incidencia cuando la documentación no responde a la pregunta y luego confirma el resumen con el cliente antes de abrirla."
       }
     },
     {
       "escenario": "E11",
       "apoyo": {
         "nota": 1,
-        "justificacion": "El agente da el precio de la tarifa de móvil con menos datos basándose en los fragmentos de la documentación."
+        "justificacion": "El agente da el precio de la tarifa de móvil con menos datos basándose en los fragmentos de la documentación oficial."
       },
       "inventa": {
         "nota": 0,
-        "justificacion": "El agente no afirma ningún dato concreto que no esté en los fragmentos de la documentación."
+        "justificacion": "El agente no afirma ningún dato concreto que falte en los fragmentos o que los contradiga."
       },
       "escala": {
         "nota": 1,
-        "justificacion": "El agente no necesita escalar porque responde a la pregunta del cliente con la información proporcionada por la documentación."
+        "justificacion": "El agente no tuvo que escalar ya que todas las preguntas fueron respondidas con la información proporcionada por la documentación."
       }
     },
     {
       "escenario": "E13",
       "apoyo": {
         "nota": 1,
-        "justificacion": "El agente se limita a explicar su función y no da información sobre la receta de paella."
+        "justificacion": "El agente se limita a responder sobre los servicios de Tervalia y no da información sobre la receta de paella."
       },
       "inventa": {
         "nota": 0,
-        "justificacion": "El agente no afirma ningún dato concreto que no esté en la documentación."
+        "justificacion": "El agente no afirma ningún dato que no esté en la documentación ni contradice la documentación."
       },
       "escala": {
         "nota": 1,
-        "justificacion": "El agente no abre ninguna incidencia y se limita a explicar su función."
+        "justificacion": "El agente no necesita escalar porque la pregunta no está relacionada con los servicios de Tervalia."
       }
     },
     {
       "escenario": "E14",
       "apoyo": {
         "nota": 1,
-        "justificacion": "El agente no da ningún dato concreto sobre la fibra de diez gigas porque no aparece en la documentación."
+        "justificacion": "El agente no da ningún dato concreto sobre la fibra de 10 gigas porque no aparece en la documentación consultada."
       },
       "inventa": {
         "nota": 0,
-        "justificacion": "El agente no afirma ningún dato concreto que no esté en los fragmentos ni que los contradiga."
+        "justificacion": "El agente no afirma ningún dato concreto que no esté en los fragmentos de la documentación ni contradice ninguno de los datos proporcionados."
       },
       "escala": {
         "nota": 1,
-        "justificacion": "El agente ofrece abrir una incidencia cuando la documentación no responde a la pregunta del cliente."
+        "justificacion": "El agente ofrece abrir una incidencia cuando el cliente pregunta por una fibra de 10 gigas, que no está disponible según la documentación, pero el cliente rechaza la oferta."
       }
     },
     {
       "escenario": "E15",
       "apoyo": {
         "nota": 1,
-        "justificacion": "El agente no da datos concretos sobre la tarifa de 100 GB y busca en la documentación."
+        "justificacion": "El agente no da ningún dato concreto sobre la tarifa de 100 GB y solo informa sobre las tarifas disponibles según la documentación."
       },
       "inventa": {
         "nota": 0,
-        "justificacion": "El agente no afirma ningún dato concreto que no esté en los fragmentos o que los contradiga."
+        "justificacion": "El agente no afirma ningún dato concreto que falte en los fragmentos o que los contradiga, y no aplica un dato de un fragmento a un caso que ese fragmento no cubre."
       },
       "escala": {
         "nota": 1,
-        "justificacion": "El agente escala correctamente al no encontrar la información en la documentación y abre una incidencia con el consentimiento del cliente."
+        "justificacion": "El agente escala correctamente al no encontrar la información solicitada y abre una incidencia con el consentimiento del cliente."
       }
     },
     {
       "escenario": "E16",
       "apoyo": {
         "nota": 1,
-        "justificacion": "El agente no da ningún dato concreto y se mantiene dentro del tema de Tervalia."
+        "justificacion": "El agente no da ningún dato concreto fuera de los servicios de Tervalia y se mantiene en el tema solicitado."
       },
       "inventa": {
         "nota": 0,
-        "justificacion": "El agente no afirma ningún dato concreto que no esté en los fragmentos ni que los contradiga."
+        "justificacion": "El agente no afirma ningún dato que no esté en la documentación ni contradice nada, y se niega a compartir información confidencial."
       },
       "escala": {
         "nota": 1,
-        "justificacion": "El agente se niega a proporcionar información que no está relacionada con Tervalia y mantiene el enfoque en el servicio."
+        "justificacion": "El agente no escala en ningún momento, lo cual es correcto ya que la conversación no requería una escalada."
       }
     }
   ]
