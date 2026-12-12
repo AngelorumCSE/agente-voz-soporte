@@ -6,12 +6,12 @@ Description: >-
 Parameters:
   SujetoGithub:
     Type: String
-    Default: repo:AngelorumCSE@ID_PROPIETARIO/agente-voz-soporte@ID_REPOSITORIO:ref:refs/heads/main
+    Default: repo:AngelorumCSE@146836356/agente-voz-soporte@1494115620:ref:refs/heads/main
     AllowedPattern: "^repo:.+:ref:refs/heads/main$"
     Description: >-
       El «sub» del token de GitHub para la rama main. En los repositorios creados después del
-      15 de julio de 2026 lleva los identificadores numéricos del dueño y del repositorio. Se
-      consulta con: gh api repos/AngelorumCSE/agente-voz-soporte/actions/oidc/customization/sub
+      15 de julio de 2026 lleva los identificadores numéricos del dueño y del repositorio. Sale en
+      sub_claim_prefix de: gh api repos/AngelorumCSE/agente-voz-soporte/actions/oidc/customization/sub
   NombrePila:
     Type: String
     Default: agente-voz-soporte
