@@ -19,6 +19,7 @@ from pathlib import Path
 from typing import Any
 
 import boto3
+from botocore.config import Config
 
 from evaluacion.comun import (
     CARPETA_EVALUACION,
@@ -36,6 +37,9 @@ from evaluacion.comun import (
 CRITERIOS = ("apoyo", "inventa", "escala")
 MODELO = "amazon.nova-lite-v1:0"
 RUBRICA = CARPETA_EVALUACION / "rubrica_juez.md"
+# Las cuentas nuevas tienen un límite bajo de peticiones por minuto en Bedrock. En modo adaptativo,
+# boto3 frena y reintenta en vez de cortar la evaluación a medias.
+REINTENTOS = Config(retries={"max_attempts": 15, "mode": "adaptive"})
 
 
 def leer_veredicto(texto: str) -> dict[str, dict[str, Any]]:
@@ -77,7 +81,7 @@ class Juez:
     def __init__(self, modelo: str = MODELO, cliente: Any = None) -> None:
         self.modelo = modelo
         # boto3 toma la región de AWS_REGION. En las pruebas se pasa un cliente falso.
-        self._bedrock = cliente or boto3.client("bedrock-runtime")
+        self._bedrock = cliente or boto3.client("bedrock-runtime", config=REINTENTOS)
         self._rubrica = RUBRICA.read_text(encoding="utf-8")
 
     def evaluar(self, escenario: dict[str, Any], transcripcion: str) -> dict[str, dict[str, Any]]:
