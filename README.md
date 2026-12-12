@@ -12,7 +12,7 @@ Un asistente que atiende por voz a los clientes de Tervalia, una operadora de fi
 
 > **Tervalia no existe.** La empresa, su documentación y los datos de contacto de las pruebas son inventados. El nombre se buscó el 12 de diciembre de 2026 y no apareció ninguna empresa real que se llame así. La voz del agente está generada con [ElevenLabs](https://elevenlabs.io), en su plan gratuito y para uso no comercial.
 
-> *English summary.* A voice support agent for a fictional Spanish telecom. The agent runs on ElevenLabs (speech-to-text, LLM and text-to-speech) and calls two webhook tools on an AWS Lambda function URL: one searches the company docs with Amazon Titan Text Embeddings V2 on Bedrock, the other files a ticket in DynamoDB. Every request must carry a secret header, checked before any work is done. The repo keeps the agent and tool configuration as code (ElevenLabs CLI) with versioned prompts, runs PyTest on every push, deploys with AWS SAM through GitHub Actions and OIDC (no AWS keys stored), and evaluates the agent with ElevenLabs simulation, tool-call and next-reply tests plus an LLM judge on Bedrock whose agreement with hand labels is measured. Everything runs on free plans.
+> *English summary.* A voice support agent for a fictional Spanish telecom. The agent runs on ElevenLabs (speech-to-text, LLM and text-to-speech) and calls two webhook tools on an AWS Lambda function URL: one searches the company docs with Amazon Titan Text Embeddings V2 on Bedrock, the other files a ticket in DynamoDB. Every request must carry a secret header, checked before any work is done. The repo keeps the agent and tool configuration as code (ElevenLabs CLI) with versioned prompts, runs PyTest on every push, deploys with AWS SAM through GitHub Actions and OIDC (no AWS keys stored), and has an evaluation ready to run: ElevenLabs simulation, tool-call and next-reply tests plus an LLM judge on Bedrock, to be checked against hand labels (results still pending). Everything runs on free plans.
 
 ## Esquema
 
@@ -41,7 +41,7 @@ La persona habla con el agente, y el agente decide cuándo llamar a la API: para
 | Incidencias | DynamoDB bajo demanda, con caducidad automática a los 90 días | `backend/soporte/incidencias.py` |
 | Infraestructura | Plantilla de AWS SAM y un rol para GitHub con OIDC | `infra/` |
 | Agente | Configuración, herramientas y prompts versionados para la CLI de ElevenLabs | `agente/` |
-| Evaluación | 18 escenarios, 29 pruebas de ElevenLabs, juez en Bedrock y etiquetas hechas a mano | `evaluacion/` |
+| Evaluación | 18 escenarios que dan 29 pruebas de ElevenLabs, juez en Bedrock y una hoja para las etiquetas hechas a mano | `evaluacion/` |
 | Pruebas y CI | PyTest con un mínimo del 90 % de cobertura, ruff y cfn-lint en cada cambio | `tests/` y `.github/workflows/` |
 
 ## Una conversación
