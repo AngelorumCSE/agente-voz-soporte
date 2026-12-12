@@ -1,0 +1,3 @@
+# Para los guiones (índice, evaluación y juez). La Lambda no necesita nada: boto3 ya viene en su entorno.
+boto3>=1.35
+PyYAML>=6.0

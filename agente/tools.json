@@ -1,0 +1,12 @@
+{
+    "tools": [
+        {
+            "type": "webhook",
+            "config": "tool_configs/buscar_documentacion.json"
+        },
+        {
+            "type": "webhook",
+            "config": "tool_configs/abrir_incidencia.json"
+        }
+    ]
+}

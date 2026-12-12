@@ -1,0 +1,103 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: >-
+  Agente de voz de soporte de Tervalia, empresa ficticia. API en una función Lambda con URL
+  pública, búsqueda con Titan Text Embeddings V2 en Bedrock e incidencias en DynamoDB.
+
+Parameters:
+  CabeceraSecreta:
+    Type: String
+    NoEcho: true
+    MinLength: 32
+    Description: >-
+      Valor de la cabecera X-Clave-Agente que envían las herramientas del agente. Al menos 32
+      caracteres. Se pasa al desplegar y no se escribe en ningún archivo.
+  ModoBusqueda:
+    Type: String
+    Default: embeddings
+    AllowedValues: [embeddings, palabras]
+    Description: >-
+      «embeddings» usa Titan en Bedrock. «palabras» usa BM25 y no necesita Bedrock (plan B si la
+      región no tiene Titan).
+  ModeloEmbeddings:
+    Type: String
+    Default: amazon.titan-embed-text-v2:0
+    Description: >-
+      El modelo con el que se construyó backend/indice/indice.json. La función lo lee del propio
+      índice; aquí solo sirve para darle permiso de usarlo.
+  DiasConservacion:
+    Type: Number
+    Default: 90
+    MinValue: 1
+    MaxValue: 365
+    Description: Días que se guarda cada incidencia antes de que DynamoDB la borre.
+
+Resources:
+  TablaIncidencias:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Delete
+    UpdateReplacePolicy: Delete
+    Properties:
+      TableName: !Sub "${AWS::StackName}-incidencias"
+      # Bajo demanda: se paga por petición y no hay capacidad que calcular. Con unas pocas
+      # incidencias de prueba, el coste son céntimos que salen de los créditos.
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: numero
+          AttributeType: S
+      KeySchema:
+        - AttributeName: numero
+          KeyType: HASH
+      # Cada incidencia lleva en «caduca» la fecha en la que DynamoDB la borra sola.
+      TimeToLiveSpecification:
+        AttributeName: caduca
+        Enabled: true
+
+  RegistrosApi:
+    Type: AWS::Logs::LogGroup
+    DeletionPolicy: Delete
+    UpdateReplacePolicy: Delete
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${AWS::StackName}-api"
+      RetentionInDays: 14
+
+  FuncionApi:
+    Type: AWS::Serverless::Function
+    # El grupo de registros tiene que existir antes que la función; si no, Lambda lo crea sin
+    # caducidad y la pila no puede crearlo después.
+    DependsOn: RegistrosApi
+    Properties:
+      FunctionName: !Sub "${AWS::StackName}-api"
+      Description: Busca en la documentación de Tervalia y registra incidencias
+      CodeUri: ../backend/
+      Handler: soporte.app.lambda_handler
+      Runtime: python3.13
+      Architectures: [arm64]
+      MemorySize: 512
+      Timeout: 10
+      Environment:
+        Variables:
+          CABECERA_SECRETA: !Ref CabeceraSecreta
+          TABLA_INCIDENCIAS: !Ref TablaIncidencias
+          MODO_BUSQUEDA: !Ref ModoBusqueda
+          DIAS_CONSERVACION: !Ref DiasConservacion
+      Policies:
+        # Solo escribir: la API guarda incidencias, pero no las lee ni las borra.
+        - DynamoDBWritePolicy:
+            TableName: !Ref TablaIncidencias
+        - Statement:
+            - Effect: Allow
+              Action: bedrock:InvokeModel
+              Resource: !Sub "arn:${AWS::Partition}:bedrock:${AWS::Region}::foundation-model/${ModeloEmbeddings}"
+      # URL pública sin autenticación de IAM: ElevenLabs no puede firmar peticiones de AWS. La
+      # protección es la cabecera secreta, que la función comprueba antes de hacer nada.
+      FunctionUrlConfig:
+        AuthType: NONE
+
+Outputs:
+  UrlApi:
+    Description: Dirección pública de la API. Ponla en URL_API, en el archivo .env.
+    Value: !GetAtt FuncionApiUrl.FunctionUrl
+  TablaIncidencias:
+    Description: Tabla de DynamoDB donde quedan las incidencias.
+    Value: !Ref TablaIncidencias

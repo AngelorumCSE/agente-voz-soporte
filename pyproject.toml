@@ -1,0 +1,25 @@
+[project]
+name = "agente-voz-soporte"
+version = "1.0.0"
+description = "Agente de voz de soporte para una operadora ficticia, con ElevenLabs, AWS Lambda, Bedrock y DynamoDB, pruebas y evaluación con un juez LLM."
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [{ name = "Ángel Carlos Soler Encinas" }]
+
+[tool.pytest.ini_options]
+pythonpath = ["backend", "."]
+testpaths = ["tests"]
+addopts = "--cov=soporte --cov-report=term-missing --cov-fail-under=90"
+
+[tool.coverage.run]
+branch = true
+
+[tool.ruff]
+line-length = 110
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["soporte", "tests", "evaluacion", "agente", "construir_indice", "servidor_local"]

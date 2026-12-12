@@ -1,0 +1,220 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >-
+  Permisos para que GitHub Actions despliegue el agente de voz y lance la evaluación sin guardar
+  claves de AWS en GitHub. GitHub se identifica con OIDC y AWS le da credenciales de una hora.
+
+Parameters:
+  SujetoGithub:
+    Type: String
+    Default: repo:AngelorumCSE@ID_PROPIETARIO/agente-voz-soporte@ID_REPOSITORIO:ref:refs/heads/main
+    AllowedPattern: "^repo:.+:ref:refs/heads/main$"
+    Description: >-
+      El «sub» del token de GitHub para la rama main. En los repositorios creados después del
+      15 de julio de 2026 lleva los identificadores numéricos del dueño y del repositorio. Se
+      consulta con: gh api repos/AngelorumCSE/agente-voz-soporte/actions/oidc/customization/sub
+  NombrePila:
+    Type: String
+    Default: agente-voz-soporte
+    Description: Nombre de la pila de la aplicación, la que crea infra/template.yaml.
+  CrearProveedorOidc:
+    Type: String
+    Default: "si"
+    AllowedValues: ["si", "no"]
+    Description: Pon «no» si la cuenta ya tiene el proveedor OIDC de GitHub; solo puede haber uno.
+  ModeloEmbeddings:
+    Type: String
+    Default: amazon.titan-embed-text-v2:0
+  ModeloJuez:
+    Type: String
+    Default: amazon.nova-2-lite-v1:0
+    Description: Modelo del juez. Se llama a través de un perfil de inferencia regional.
+  PrefijoPerfil:
+    Type: String
+    Default: eu
+    AllowedValues: [eu, us, global]
+    Description: Prefijo del perfil de inferencia del juez («eu» en una región europea).
+
+Conditions:
+  CrearProveedor: !Equals [!Ref CrearProveedorOidc, "si"]
+
+Resources:
+  ProveedorGithub:
+    Type: AWS::IAM::OIDCProvider
+    Condition: CrearProveedor
+    Properties:
+      Url: https://token.actions.githubusercontent.com
+      ClientIdList: [sts.amazonaws.com]
+
+  # Aquí sube SAM el código empaquetado antes de cada despliegue.
+  CubetaArtefactos:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      LifecycleConfiguration:
+        Rules:
+          - Id: borrar-paquetes-antiguos
+            Status: Enabled
+            ExpirationInDays: 30
+
+  # El rol de servicio de CloudFormation. Es el que crea los recursos, y solo puede tocar los
+  # que empiezan por el nombre de la pila. GitHub no recibe estos permisos: solo puede
+  # pedirle a CloudFormation que use este rol.
+  RolCloudFormation:
+    Type: AWS::IAM::Role
+    Properties:
+      Description: CloudFormation lo usa para crear y actualizar los recursos de la pila del agente.
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: cloudformation.amazonaws.com
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: recursos-de-la-pila
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Sid: FuncionLambda
+                Effect: Allow
+                Action: lambda:*
+                Resource: !Sub "arn:${AWS::Partition}:lambda:${AWS::Region}:${AWS::AccountId}:function:${NombrePila}-*"
+              - Sid: RolDeLaFuncion
+                Effect: Allow
+                Action:
+                  - iam:CreateRole
+                  - iam:DeleteRole
+                  - iam:GetRole
+                  - iam:UpdateAssumeRolePolicy
+                  - iam:TagRole
+                  - iam:UntagRole
+                  - iam:ListRoleTags
+                  - iam:PutRolePolicy
+                  - iam:GetRolePolicy
+                  - iam:DeleteRolePolicy
+                  - iam:ListRolePolicies
+                  - iam:ListAttachedRolePolicies
+                  - iam:PassRole
+                Resource: !Sub "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/${NombrePila}-*"
+              # El rol de la función solo puede llevar la política básica de Lambda (escribir
+              # registros). Así, ni con una plantilla modificada se le puede dar acceso de
+              # administrador.
+              - Sid: SoloLaPoliticaBasicaDeLambda
+                Effect: Allow
+                Action:
+                  - iam:AttachRolePolicy
+                  - iam:DetachRolePolicy
+                Resource: !Sub "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/${NombrePila}-*"
+                Condition:
+                  ArnEquals:
+                    iam:PolicyARN: !Sub "arn:${AWS::Partition}:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+              - Sid: TablaIncidencias
+                Effect: Allow
+                Action: dynamodb:*
+                Resource: !Sub "arn:${AWS::Partition}:dynamodb:${AWS::Region}:${AWS::AccountId}:table/${NombrePila}-*"
+              - Sid: Registros
+                Effect: Allow
+                Action: logs:*
+                Resource:
+                  - !Sub "arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/lambda/${NombrePila}-*"
+                  - !Sub "arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/lambda/${NombrePila}-*:*"
+              - Sid: ListarGruposDeRegistros
+                Effect: Allow
+                Action: logs:DescribeLogGroups
+                Resource: "*"
+              - Sid: LeerElCodigo
+                Effect: Allow
+                Action:
+                  - s3:GetObject
+                  - s3:GetObjectVersion
+                Resource: !Sub "${CubetaArtefactos.Arn}/*"
+
+  # El rol que asume GitHub Actions, y solo desde la rama main de este repositorio.
+  RolGithub:
+    Type: AWS::IAM::Role
+    Properties:
+      Description: GitHub Actions lo asume desde la rama main para desplegar el agente y llamar a Bedrock.
+      MaxSessionDuration: 3600
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Federated: !If
+                - CrearProveedor
+                - !Ref ProveedorGithub
+                - !Sub "arn:${AWS::Partition}:iam::${AWS::AccountId}:oidc-provider/token.actions.githubusercontent.com"
+            Action: sts:AssumeRoleWithWebIdentity
+            Condition:
+              StringEquals:
+                token.actions.githubusercontent.com:aud: sts.amazonaws.com
+                token.actions.githubusercontent.com:sub: !Ref SujetoGithub
+      Policies:
+        - PolicyName: desplegar-y-evaluar
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Sid: DesplegarLaPila
+                Effect: Allow
+                Action:
+                  - cloudformation:CreateChangeSet
+                  - cloudformation:DescribeChangeSet
+                  - cloudformation:ExecuteChangeSet
+                  - cloudformation:DeleteChangeSet
+                  - cloudformation:DescribeStacks
+                  - cloudformation:DescribeStackEvents
+                Resource: !Sub "arn:${AWS::Partition}:cloudformation:${AWS::Region}:${AWS::AccountId}:stack/${NombrePila}/*"
+              - Sid: TransformacionDeSam
+                Effect: Allow
+                Action: cloudformation:CreateChangeSet
+                Resource: !Sub "arn:${AWS::Partition}:cloudformation:${AWS::Region}:aws:transform/Serverless-2016-10-31"
+              - Sid: LeerPlantillas
+                Effect: Allow
+                Action:
+                  - cloudformation:GetTemplateSummary
+                  - cloudformation:ValidateTemplate
+                Resource: "*"
+              - Sid: PasarElRolACloudFormation
+                Effect: Allow
+                Action: iam:PassRole
+                Resource: !GetAtt RolCloudFormation.Arn
+                Condition:
+                  StringEquals:
+                    iam:PassedToService: cloudformation.amazonaws.com
+              - Sid: SubirElCodigo
+                Effect: Allow
+                Action:
+                  - s3:PutObject
+                  - s3:GetObject
+                Resource: !Sub "${CubetaArtefactos.Arn}/*"
+              - Sid: ListarLaCubeta
+                Effect: Allow
+                Action: s3:ListBucket
+                Resource: !GetAtt CubetaArtefactos.Arn
+              # Embeddings para el índice y el juez de la evaluación. El juez va por un perfil de
+              # inferencia, que reparte las llamadas entre varias regiones de la UE: por eso el
+              # modelo se permite en cualquier región.
+              - Sid: Bedrock
+                Effect: Allow
+                Action: bedrock:InvokeModel
+                Resource:
+                  - !Sub "arn:${AWS::Partition}:bedrock:${AWS::Region}::foundation-model/${ModeloEmbeddings}"
+                  - !Sub "arn:${AWS::Partition}:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/${PrefijoPerfil}.${ModeloJuez}"
+                  - !Sub "arn:${AWS::Partition}:bedrock:*::foundation-model/${ModeloJuez}"
+
+Outputs:
+  RolGithub:
+    Description: Va en la variable AWS_ROL_GITHUB del repositorio.
+    Value: !GetAtt RolGithub.Arn
+  RolCloudFormation:
+    Description: Va en la variable AWS_ROL_CLOUDFORMATION del repositorio.
+    Value: !GetAtt RolCloudFormation.Arn
+  CubetaArtefactos:
+    Description: Va en la variable AWS_CUBETA_ARTEFACTOS del repositorio.
+    Value: !Ref CubetaArtefactos

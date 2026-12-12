@@ -1,0 +1,26 @@
+# Claves y configuración local
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+*.egg-info/
+
+# Índice de la documentación: se genera con backend/construir_indice.py antes de desplegar
+backend/indice/*.json
+
+# AWS SAM
+.aws-sam/
+samconfig.toml
+
+# Sistema
+.DS_Store

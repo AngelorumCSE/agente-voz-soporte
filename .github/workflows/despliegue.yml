@@ -1,0 +1,83 @@
+# Despliega la API en AWS: pasa las pruebas, construye el índice con Bedrock y actualiza la pila
+# con SAM. Mientras no exista la variable AWS_ROL_GITHUB (se crea con infra/rol-github.yaml), el
+# trabajo se salta en vez de fallar.
+name: Despliegue
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - backend/**
+      - docs_empresa/**
+      - infra/template.yaml
+      - .github/workflows/despliegue.yml
+
+permissions:
+  contents: read
+  id-token: write # para pedir el token OIDC que cambia GitHub por credenciales de AWS
+
+concurrency:
+  group: despliegue
+  cancel-in-progress: false
+
+jobs:
+  desplegar:
+    if: vars.AWS_ROL_GITHUB != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PILA: agente-voz-soporte
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version-file: .python-version
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+
+      - name: Instalar dependencias
+        run: pip install -r requirements-dev.txt
+
+      - name: Pruebas antes de desplegar
+        run: pytest
+
+      - name: Credenciales de AWS por OIDC
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ vars.AWS_ROL_GITHUB }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      - name: Índice de la documentación con Titan
+        run: python backend/construir_indice.py
+
+      - uses: aws-actions/setup-sam@v3
+        with:
+          use-installer: true
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      # El código solo usa boto3, que ya viene en Lambda, así que SAM lo empaqueta tal cual y no
+      # hace falta sam build.
+      - name: Desplegar con SAM
+        env:
+          CABECERA_SECRETA: ${{ secrets.CABECERA_SECRETA }}
+          CUBETA: ${{ vars.AWS_CUBETA_ARTEFACTOS }}
+          ROL_CLOUDFORMATION: ${{ vars.AWS_ROL_CLOUDFORMATION }}
+        run: >
+          sam deploy
+          --template-file infra/template.yaml
+          --stack-name "$PILA"
+          --s3-bucket "$CUBETA"
+          --s3-prefix "$PILA"
+          --role-arn "$ROL_CLOUDFORMATION"
+          --capabilities CAPABILITY_IAM
+          --parameter-overrides "CabeceraSecreta=$CABECERA_SECRETA"
+          --no-confirm-changeset
+          --no-fail-on-empty-changeset
+
+      - name: Comprobar que la API responde
+        run: |
+          url=$(aws cloudformation describe-stacks --stack-name "$PILA" \
+            --query "Stacks[0].Outputs[?OutputKey=='UrlApi'].OutputValue" --output text)
+          curl --fail --silent --show-error --retry 3 "${url}salud"

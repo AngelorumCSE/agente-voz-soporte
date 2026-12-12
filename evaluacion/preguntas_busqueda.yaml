@@ -1,0 +1,55 @@
+# Preguntas para medir la búsqueda.
+#
+# Están escritas como las diría un cliente por teléfono, sin copiar las palabras de la
+# documentación. En «con_respuesta», «pagina» es el archivo de docs_empresa/ que contiene la
+# respuesta. Las de «sin_respuesta» tratan temas que la documentación deja fuera a propósito:
+# ahí lo correcto es que el agente ofrezca abrir una incidencia.
+
+con_respuesta:
+  - pregunta: ¿Cuánto me cuesta al mes la fibra de seiscientos megas?
+    pagina: tarifas-fibra
+  - pregunta: Me voy una semana a Nueva York, ¿qué me sale más barato para tener internet allí?
+    pagina: roaming
+  - pregunta: ¿Cómo cambio la clave del wifi de casa?
+    pagina: router-y-wifi
+  - pregunta: Si quito la fibra antes de que pase un año, ¿me cobráis algo?
+    pagina: permanencia-y-bajas
+  - pregunta: ¿Cuánto tarda en pasarse mi número desde mi compañía de ahora?
+    pagina: portabilidad
+  - pregunta: El banco me ha devuelto el recibo de este mes, ¿qué tengo que hacer?
+    pagina: pagos-y-recibos-devueltos
+  - pregunta: Tengo una lucecita roja en el router donde pone LOS
+    pagina: averias-fibra
+  - pregunta: ¿Qué día del mes me pasáis el cargo al banco?
+    pagina: factura
+  - pregunta: Se me han acabado los gigas, ¿puedo comprar más?
+    pagina: datos-y-bonos
+  - pregunta: ¿Hasta qué hora puedo escribiros por el chat?
+    pagina: horarios-y-canales
+  - pregunta: Quiero poner el contrato a nombre de mi hija
+    pagina: cambio-de-titular
+  - pregunta: ¿Llega vuestra fibra a mi calle?
+    pagina: cobertura
+  - pregunta: Me han robado el móvil, ¿cómo bloqueo la línea?
+    pagina: sim-y-esim
+  - pregunta: Quiero subirme a una tarifa de móvil con más datos, ¿cuándo se nota el cambio?
+    pagina: cambio-de-tarifa
+  - pregunta: Me cambio de piso el mes que viene, ¿me podéis llevar internet?
+    pagina: mudanzas
+  - pregunta: No me acuerdo de la contraseña para entrar en la aplicación
+    pagina: area-de-cliente
+  - pregunta: ¿Cuánto cuesta llamar a Marruecos desde aquí?
+    pagina: llamadas-internacionales
+  - pregunta: ¿Cuántos días tarda el técnico en venir a ponerme la fibra?
+    pagina: instalacion-fibra
+  - pregunta: ¿Me hacéis algún descuento si tengo con vosotros la fibra y el móvil?
+    pagina: tarifas-movil
+  - pregunta: El móvil me pide el PUK y no sé dónde está
+    pagina: sim-y-esim
+
+sin_respuesta:
+  - ¿Tenéis paquetes de televisión con el fútbol?
+  - ¿Me podéis asegurar el móvil por si se me rompe la pantalla?
+  - Quiero comprarme un móvil nuevo y pagarlo a plazos
+  - ¿Tenéis tarifas especiales para mi negocio?
+  - ¿Vendéis tarjetas de prepago para mi abuela?

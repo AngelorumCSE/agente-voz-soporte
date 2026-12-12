@@ -1,0 +1,48 @@
+{
+    "type": "webhook",
+    "name": "abrir_incidencia",
+    "description": "Registra una incidencia para que el equipo de soporte de Tervalia la revise y conteste al cliente. Úsala solo en estos casos: la documentación no responde a la pregunta, una avería sigue después de los pasos de la documentación, el cliente quiere reclamar o quiere hacer una gestión como una baja, un cambio de tarifa, un traslado o un cambio de titular. Antes de llamarla necesitas un contacto del cliente y que el cliente haya confirmado el resumen. Devuelve el número de la incidencia, que tienes que leer al cliente cifra a cifra.",
+    "api_schema": {
+        "url": "https://URL_DE_LA_API/incidencias",
+        "method": "POST",
+        "request_headers": {
+            "X-Clave-Agente": {
+                "secret_id": "ID_DEL_SECRETO"
+            }
+        },
+        "request_body_schema": {
+            "type": "object",
+            "description": "Los datos de la incidencia.",
+            "required": [
+                "resumen",
+                "categoria",
+                "contacto"
+            ],
+            "properties": {
+                "resumen": {
+                    "type": "string",
+                    "description": "Qué le pasa al cliente, en una o dos frases y en tercera persona, con los datos útiles que ha dado: qué falla, desde cuándo y qué ha probado ya. Entre 10 y 1000 caracteres. Sin DNI, cuentas bancarias ni contraseñas."
+                },
+                "categoria": {
+                    "type": "string",
+                    "enum": [
+                        "averia",
+                        "factura",
+                        "contrato",
+                        "consulta",
+                        "reclamacion",
+                        "otro"
+                    ],
+                    "description": "averia: algo no funciona. factura: cobros y facturas. contrato: altas, bajas y cambios de tarifa, de titular o de domicilio. consulta: una pregunta que la documentación no responde. reclamacion: una queja sobre el servicio. otro: lo que no encaja en las demás."
+                },
+                "contacto": {
+                    "type": "string",
+                    "description": "El correo electrónico o el teléfono que ha dado el cliente para que le respondan. Escribe el correo en su forma normal, como nombre@dominio.com, sin la palabra «arroba», y el teléfono solo con cifras."
+                }
+            }
+        }
+    },
+    "response_timeout_secs": 10,
+    "force_pre_tool_speech": false,
+    "disable_interruptions": true
+}
