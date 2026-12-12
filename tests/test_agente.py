@@ -98,9 +98,9 @@ def test_poner_prompt_cambia_el_texto_y_la_etiqueta():
 def test_poner_conexion_no_duplica_barras_ni_escribe_la_clave():
     config = json.loads(json.dumps(CONFIGS["abrir_incidencia"]))
 
-    preparar.poner_conexion(config, "https://abc.lambda-url.eu-central-1.on.aws/", "sec_123")
+    preparar.poner_conexion(config, "https://abc.lambda-url.eu-north-1.on.aws/", "sec_123")
 
-    assert config["api_schema"]["url"] == "https://abc.lambda-url.eu-central-1.on.aws/incidencias"
+    assert config["api_schema"]["url"] == "https://abc.lambda-url.eu-north-1.on.aws/incidencias"
     assert config["api_schema"]["request_headers"] == {"X-Clave-Agente": {"secret_id": "sec_123"}}
 
 

@@ -3,7 +3,7 @@
     python -m evaluacion.juez --prompt v1
 
 Lee evaluacion/resultados/v1/conversaciones/*_simulacion.json y escribe resultados/v1/juez.json.
-Usa Nova 2 Lite a través del perfil de inferencia de la UE (se cambia con MODELO_JUEZ). Cada
+Usa Nova Lite en la misma región que el resto del proyecto (se cambia con MODELO_JUEZ). Cada
 conversación cuesta una fracción de céntimo, que sale de los créditos de AWS.
 
 El juez solo vale si coincide con las etiquetas hechas a mano, y eso lo mide evaluacion/acuerdo.py.
@@ -33,7 +33,7 @@ from evaluacion.comun import (
 
 # Los tres criterios de la rúbrica. En apoyo y escala, 1 es bueno; en inventa, 1 es malo.
 CRITERIOS = ("apoyo", "inventa", "escala")
-MODELO = "eu.amazon.nova-2-lite-v1:0"
+MODELO = "amazon.nova-lite-v1:0"
 RUBRICA = CARPETA_EVALUACION / "rubrica_juez.md"
 
 

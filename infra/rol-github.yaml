@@ -26,13 +26,8 @@ Parameters:
     Default: amazon.titan-embed-text-v2:0
   ModeloJuez:
     Type: String
-    Default: amazon.nova-2-lite-v1:0
-    Description: Modelo del juez. Se llama a través de un perfil de inferencia regional.
-  PrefijoPerfil:
-    Type: String
-    Default: eu
-    AllowedValues: [eu, us, global]
-    Description: Prefijo del perfil de inferencia del juez («eu» en una región europea).
+    Default: amazon.nova-lite-v1:0
+    Description: Modelo del juez, en la misma región que el resto.
 
 Conditions:
   CrearProveedor: !Equals [!Ref CrearProveedorOidc, "si"]
@@ -197,16 +192,14 @@ Resources:
                 Effect: Allow
                 Action: s3:ListBucket
                 Resource: !GetAtt CubetaArtefactos.Arn
-              # Embeddings para el índice y el juez de la evaluación. El juez va por un perfil de
-              # inferencia, que reparte las llamadas entre varias regiones de la UE: por eso el
-              # modelo se permite en cualquier región.
+              # Embeddings para el índice y el juez de la evaluación, los dos en la región de la
+              # cuenta: las cuentas creadas con el registro nuevo de AWS no pueden llamar a otras.
               - Sid: Bedrock
                 Effect: Allow
                 Action: bedrock:InvokeModel
                 Resource:
                   - !Sub "arn:${AWS::Partition}:bedrock:${AWS::Region}::foundation-model/${ModeloEmbeddings}"
-                  - !Sub "arn:${AWS::Partition}:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/${PrefijoPerfil}.${ModeloJuez}"
-                  - !Sub "arn:${AWS::Partition}:bedrock:*::foundation-model/${ModeloJuez}"
+                  - !Sub "arn:${AWS::Partition}:bedrock:${AWS::Region}::foundation-model/${ModeloJuez}"
 
 Outputs:
   RolGithub:

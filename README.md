@@ -28,7 +28,7 @@ flowchart LR
   L -- "guarda la incidencia" --> D[("DynamoDB")]
   G["GitHub Actions"] -. "despliegue con OIDC" .-> L
   G -. "pruebas del agente" .-> A
-  G -. "juez Nova 2 Lite" .-> B
+  G -. "juez Nova Lite" .-> B
 ```
 
 La persona habla con el agente, y el agente decide cuándo llamar a la API: para buscar en la documentación o para guardar la incidencia.
@@ -104,7 +104,7 @@ El despliegue en AWS, la configuración del agente en ElevenLabs y la evaluació
 
 **El prompt se prueba sin publicarlo.** Las pruebas de ElevenLabs se lanzan con la versión del prompt sustituida solo para esa ejecución, así que el agente publicado no cambia mientras se compara la versión 1 con la 2. En las simulaciones, `abrir_incidencia` devuelve una respuesta simulada para no llenar la tabla. `buscar_documentacion` llama a la API de verdad.
 
-**Un juez propio además de las pruebas de ElevenLabs.** Las pruebas de ElevenLabs dicen si la conversación acaba bien; el juez, Nova 2 Lite en Bedrock, mira otra cosa: si cada dato que da el agente está en los fragmentos que devolvió la búsqueda. Puntúa tres criterios con 0 o 1 y justifica cada nota con una frase. Antes de fiarse de él, se compara con etiquetas hechas a mano y se calcula la kappa de Cohen, que descuenta los aciertos por azar.
+**Un juez propio además de las pruebas de ElevenLabs.** Las pruebas de ElevenLabs dicen si la conversación acaba bien; el juez, Nova Lite en Bedrock, mira otra cosa: si cada dato que da el agente está en los fragmentos que devolvió la búsqueda. Puntúa tres criterios con 0 o 1 y justifica cada nota con una frase. Antes de fiarse de él, se compara con etiquetas hechas a mano y se calcula la kappa de Cohen, que descuenta los aciertos por azar.
 
 **Permisos mínimos para GitHub.** El rol que asume GitHub Actions solo puede subir el código a una cubeta, crear conjuntos de cambios en la pila de este proyecto y llamar a dos modelos de Bedrock. Los recursos los crea un rol de servicio de CloudFormation que solo toca lo que empieza por el nombre de la pila, y al rol de la función solo se le puede asociar la política básica de Lambda. GitHub no guarda ninguna clave de AWS: se identifica con OIDC y recibe credenciales de una hora.
 
