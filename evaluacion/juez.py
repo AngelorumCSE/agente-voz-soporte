@@ -33,8 +33,12 @@ from evaluacion.comun import (
     leer_json,
 )
 
-# Los tres criterios de la rúbrica. En apoyo y escala, 1 es bueno; en inventa, 1 es malo.
+# Los tres criterios de la rúbrica, tal como se guardan. En apoyo y escala, 1 es bueno; en inventa, 1 es malo.
 CRITERIOS = ("apoyo", "inventa", "escala")
+# Al juez se le pregunta con los tres en el mismo sentido, 1 es lo bueno. Con uno al revés, Nova Lite
+# se liaba y ponía notas que contradecían su propia justificación. Su «no_inventa» se guarda como
+# «inventa» con la nota al revés.
+PREGUNTA = {"apoyo": "apoyo", "inventa": "no_inventa", "escala": "escala"}
 MODELO = "amazon.nova-lite-v1:0"
 RUBRICA = CARPETA_EVALUACION / "rubrica_juez.md"
 # Las cuentas nuevas tienen un límite bajo de peticiones por minuto en Bedrock. En modo adaptativo,
@@ -58,13 +62,18 @@ def leer_veredicto(texto: str) -> dict[str, dict[str, Any]]:
 
     veredicto = {}
     for criterio in CRITERIOS:
-        valor = datos.get(criterio)
+        clave = PREGUNTA[criterio]
+        valor = datos.get(clave)
         if not isinstance(valor, dict) or valor.get("nota") not in (0, 1):
-            raise ValueError(f"Falta una nota 0 o 1 para «{criterio}»")
+            raise ValueError(f"Falta una nota 0 o 1 para «{clave}»")
         justificacion = str(valor.get("justificacion", "")).strip()
         if not justificacion:
-            raise ValueError(f"Falta la justificación de «{criterio}»")
-        veredicto[criterio] = {"nota": int(valor["nota"]), "justificacion": justificacion}
+            raise ValueError(f"Falta la justificación de «{clave}»")
+        nota = int(valor["nota"])
+        veredicto[criterio] = {
+            "nota": nota if clave == criterio else 1 - nota,
+            "justificacion": justificacion,
+        }
     return veredicto
 
 

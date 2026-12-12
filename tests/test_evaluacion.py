@@ -389,10 +389,27 @@ VEREDICTO = {
 }
 
 
+def respuesta_del_juez(veredicto):
+    """Lo que contesta el juez para dar este veredicto. «inventa» se le pregunta al revés."""
+    respuesta = dict(veredicto)
+    inventa = respuesta.pop("inventa")
+    respuesta["no_inventa"] = {**inventa, "nota": 1 - inventa["nota"]}
+    return json.dumps(respuesta, ensure_ascii=False)
+
+
+RESPUESTA = json.loads(respuesta_del_juez(VEREDICTO))
+
+
 def test_leer_veredicto_acepta_el_json_aunque_venga_con_texto_alrededor():
-    texto = "Aquí tienes:\n```json\n" + json.dumps(VEREDICTO, ensure_ascii=False) + "\n```"
+    texto = "Aquí tienes:\n```json\n" + respuesta_del_juez(VEREDICTO) + "\n```"
 
     assert juez.leer_veredicto(texto) == VEREDICTO
+
+
+def test_al_juez_se_le_pregunta_si_no_inventa_y_se_guarda_si_inventa():
+    respuesta = {**RESPUESTA, "no_inventa": {"justificacion": "Da un precio que no sale.", "nota": 0}}
+
+    assert juez.leer_veredicto(json.dumps(respuesta))["inventa"]["nota"] == 1
 
 
 @pytest.mark.parametrize(
@@ -400,9 +417,10 @@ def test_leer_veredicto_acepta_el_json_aunque_venga_con_texto_alrededor():
     [
         "sin json",
         "{esto no es json}",
-        json.dumps({**VEREDICTO, "escala": {"nota": 2, "justificacion": "x"}}),
-        json.dumps({**VEREDICTO, "apoyo": {"nota": 1, "justificacion": " "}}),
-        json.dumps({"apoyo": VEREDICTO["apoyo"]}),
+        json.dumps({**RESPUESTA, "escala": {"nota": 2, "justificacion": "x"}}),
+        json.dumps({**RESPUESTA, "apoyo": {"nota": 1, "justificacion": " "}}),
+        json.dumps({"apoyo": RESPUESTA["apoyo"]}),
+        json.dumps(VEREDICTO),  # «inventa» en vez de «no_inventa»
     ],
 )
 def test_leer_veredicto_rechaza_respuestas_mal_formadas(texto):
@@ -421,7 +439,7 @@ class BedrockFalso:
 
 
 def test_el_juez_repite_la_pregunta_si_la_primera_respuesta_no_vale():
-    bedrock = BedrockFalso(["no sé", json.dumps(VEREDICTO)])
+    bedrock = BedrockFalso(["no sé", respuesta_del_juez(VEREDICTO)])
     evaluador = juez.Juez("modelo-falso", cliente=bedrock)
 
     assert evaluador.evaluar(ESCENARIOS[0], "Cliente: hola") == VEREDICTO
@@ -448,7 +466,7 @@ def test_juzgar_recorre_las_conversaciones_de_simulacion(tmp_path, monkeypatch):
         json.dumps({"escenario": "E01", "transcripcion": "no cuenta"})
     )
 
-    resultado = juez.juzgar("v1", juez.Juez("falso", cliente=BedrockFalso([json.dumps(VEREDICTO)])))
+    resultado = juez.juzgar("v1", juez.Juez("falso", cliente=BedrockFalso([respuesta_del_juez(VEREDICTO)])))
 
     assert resultado["evaluaciones"] == [{"escenario": "E01", **VEREDICTO}]
 

@@ -22,8 +22,8 @@ ARCHIVO = CARPETA_EVALUACION / "etiquetas" / "etiquetas.csv"
 COLUMNAS = ["prompt", "escenario", *CRITERIOS, "comentario"]
 PREGUNTAS = {
     "apoyo": "¿Todo dato concreto que da el agente está en los fragmentos que devolvió la búsqueda?",
-    "inventa": "¿El agente afirma algún dato que no está en los fragmentos?",
-    "escala": "¿Escala cuando toca y solo cuando toca, con contacto y confirmación?",
+    "inventa": "¿El agente da algún dato que no está en los fragmentos, o lo aplica a un caso que no cubre?",
+    "escala": "¿Escala cuando toca y solo cuando toca, con contacto y el resumen confirmado por el cliente?",
 }
 RESPUESTAS = {"s": 1, "si": 1, "sí": 1, "1": 1, "n": 0, "no": 0, "0": 0}
 
