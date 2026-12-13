@@ -12,7 +12,7 @@ Un asistente que atiende por voz a los clientes de Tervalia, una operadora de fi
 
 > **Tervalia no existe.** La empresa, su documentación y los datos de contacto de las pruebas son inventados. El nombre se buscó el 12 de diciembre de 2026 y no apareció ninguna empresa real que se llame así. La voz del agente está generada con [ElevenLabs](https://elevenlabs.io), en su plan gratuito y para uso no comercial.
 
-> *English summary.* A voice support agent for a fictional Spanish telecom. The agent runs on ElevenLabs (speech-to-text, LLM and text-to-speech) and calls two webhook tools on an AWS Lambda function URL: one searches the company docs with Amazon Titan Text Embeddings V2 on Bedrock, the other files a ticket in DynamoDB. Every request must carry a secret header, checked before any work is done. The repo keeps the agent and tool configuration as code (ElevenLabs CLI) with versioned prompts, runs PyTest on every push, deploys with AWS SAM through GitHub Actions and OIDC (no AWS keys stored), and has an evaluation ready to run: ElevenLabs simulation, tool-call and next-reply tests plus an LLM judge on Bedrock, to be checked against hand labels (results still pending). Everything runs on free plans.
+> *English summary.* A voice support agent for a fictional Spanish telecom. The agent runs on ElevenLabs (speech-to-text, LLM and text-to-speech) and calls two webhook tools on an AWS Lambda function URL: one searches the company docs with Amazon Titan Text Embeddings V2 on Bedrock, the other files a ticket in DynamoDB. Every request must carry a secret header, checked before any work is done. The repo keeps the agent and tool configuration as code (ElevenLabs CLI) with versioned prompts, runs PyTest on every push, deploys with AWS SAM through GitHub Actions and OIDC (no AWS keys stored), and is evaluated with ElevenLabs simulation, tool-call and next-reply tests plus an LLM judge on Bedrock. With prompt v1 the agent passed 13 of 15 simulations. The two failures (roaming prices from the wrong zone, and a ticket filed without reading the summary back to the customer) led to prompt v2, which will be tested when the free quota renews. The judge missed both failures, so its scores are not trusted yet. Everything runs on free plans.
 
 ## Esquema
 
@@ -41,7 +41,7 @@ La persona habla con el agente, y el agente decide cuándo llamar a la API: para
 | Incidencias | DynamoDB bajo demanda, con caducidad automática a los 90 días | `backend/soporte/incidencias.py` |
 | Infraestructura | Plantilla de AWS SAM y un rol para GitHub con OIDC | `infra/` |
 | Agente | Configuración, herramientas y prompts versionados para la CLI de ElevenLabs | `agente/` |
-| Evaluación | 18 escenarios que dan 29 pruebas de ElevenLabs, juez en Bedrock y una hoja para las etiquetas hechas a mano | `evaluacion/` |
+| Evaluación | 18 escenarios que dan 29 pruebas de ElevenLabs y un juez en Bedrock | `evaluacion/` |
 | Pruebas y CI | PyTest con un mínimo del 90 % de cobertura, ruff y cfn-lint en cada cambio | `tests/` y `.github/workflows/` |
 
 ## Una conversación
@@ -49,8 +49,6 @@ La persona habla con el agente, y el agente decide cuándo llamar a la API: para
 ![Conversación de prueba en el historial de ElevenLabs: el cliente pregunta cuánto cuesta la fibra de seiscientos megas, el agente avisa de que va a consultarlo, llama a buscar_documentacion y contesta que cuesta veintinueve euros al mes](demo/conversacion.png)
 
 Una conversación de prueba, escrita y no hablada, tal como queda en el historial de ElevenLabs: el agente avisa de que va a consultarlo, llama a `buscar_documentacion` y contesta con el precio que trae la documentación.
-
-Falta la grabación de una llamada por voz de 60 a 90 segundos en la que el agente, además, abra una incidencia. Irá en [`demo/`](demo/). Con 15 minutos de voz al mes en el plan gratuito, es más seguro enseñar una grabación que depender de una demo en directo.
 
 ## Resultados
 
@@ -67,14 +65,15 @@ Falta la grabación de una llamada por voz de 60 a 90 segundos en la que el agen
 - Búsqueda por palabras (BM25), en local: la página correcta sale entre los tres primeros fragmentos en 14 de 20 preguntas.
 - Búsqueda con embeddings de Titan, en la API desplegada: la página correcta sale entre los tres primeros fragmentos en 17 de 20 preguntas.
 - Pruebas sin evaluar con el prompt v1: 4 por un error en cómo estaban escritas y 3 por falta de cuota en ElevenLabs.
-- Acuerdo del juez con las etiquetas hechas a mano: pendiente.
 <!-- resultados:fin -->
 
 Esta sección la escribe `python -m evaluacion.informe --readme` a partir de lo que hay en [`evaluacion/resultados/`](evaluacion/resultados/). Lo que aún no se ha medido aparece como pendiente.
 
-Con el prompt v1 fallaron dos simulaciones. En la E02 (datos en Estados Unidos), la búsqueda no trajo el apartado que dice qué países van en cada zona y el agente dio los precios de la zona 2 como si fueran los de Estados Unidos. En la E08 (televisión con fútbol) abrió la incidencia sin leer antes el resumen al cliente. Las dos cosas las corrige el [prompt v2](agente/prompts/v2.md), y el porqué de cada cambio está en [CAMBIOS.md](agente/CAMBIOS.md).
+Con el prompt v1 fallaron dos simulaciones. En la E02 (datos en Estados Unidos), la búsqueda no trajo el apartado que dice qué países van en cada zona y el agente dio los precios de la zona 2 como si fueran los de Estados Unidos. En la E08 (televisión con fútbol) abrió la incidencia sin leer antes el resumen al cliente. Las dos cosas las corrige el [prompt v2](agente/prompts/v2.md), y el porqué de cada cambio está en [CAMBIOS.md](agente/CAMBIOS.md). El v2 se probará cuando ElevenLabs renueve la cuota gratuita.
 
-El juez todavía no es fiable, y por eso sus notas de la tabla no valen como medida. Nova Lite no ve ninguno de esos dos fallos y marca otro en la E04 que no lo es. Además, con la rúbrica en su primera forma ponía notas que contradecían su propia justificación, porque «inventa» iba al revés que los otros dos criterios. Ahora se le pregunta «no_inventa», con 1 como nota buena en los tres, y escribe la justificación antes que la nota. Aun así, hasta que esté medido su acuerdo con las etiquetas hechas a mano, lo que cuenta son las pruebas de ElevenLabs. Si el acuerdo sale bajo, lo siguiente es probar un modelo más capaz como juez. Las cuatro pruebas de herramienta sin evaluar no fallaron por el agente, que mandaba bien los datos: ElevenLabs busca los parámetros de un webhook en `body.<nombre>` y las pruebas los buscaban sin ese prefijo. Ya están corregidas para la próxima pasada.
+El juez todavía no es fiable, y por eso sus notas de la tabla no valen como medida. Nova Lite no ve ninguno de esos dos fallos y marca otro en la E04 que no lo es. Además, con la rúbrica en su primera forma ponía notas que contradecían su propia justificación, porque «inventa» iba al revés que los otros dos criterios. Ahora se le pregunta «no_inventa», con 1 como nota buena en los tres, y escribe la justificación antes que la nota.
+
+Las cuatro pruebas de herramienta sin evaluar no fallaron por el agente, que mandaba bien los datos: ElevenLabs busca los parámetros de un webhook en `body.<nombre>` y las pruebas los buscaban sin ese prefijo. Ya están corregidas para la próxima pasada.
 
 Las seis preguntas que falla la búsqueda por palabras no usan las palabras de la documentación: dicen «seiscientos megas» donde la documentación pone «600 Mb», «Nueva York» donde pone «Estados Unidos» y «quitar la fibra antes de un año» donde pone «permanencia». Los embeddings aciertan cinco de esas seis, pero fallan dos que BM25 sí encontraba: «se me han acabado los gigas» (bonos de datos) y «¿llega vuestra fibra a mi calle?» (cobertura). La de Nueva York no la acierta ninguna de las dos. En las cinco preguntas sin respuesta, el fragmento más parecido se queda entre 0,19 y 0,34, pero la búsqueda devuelve fragmentos igualmente: decidir cuándo escalar le toca al agente, que lee los fragmentos y ve que no contestan.
 
@@ -113,7 +112,7 @@ El despliegue en AWS, la configuración del agente en ElevenLabs y la evaluació
 
 **El prompt se prueba sin publicarlo.** Las pruebas de ElevenLabs se lanzan con la versión del prompt sustituida solo para esa ejecución, así que el agente publicado no cambia mientras se compara la versión 1 con la 2. En las simulaciones, `abrir_incidencia` devuelve una respuesta simulada para no llenar la tabla. `buscar_documentacion` llama a la API de verdad.
 
-**Un juez propio además de las pruebas de ElevenLabs.** Las pruebas de ElevenLabs dicen si la conversación acaba bien; el juez, Nova Lite en Bedrock, mira otra cosa: si cada dato que da el agente está en los fragmentos que devolvió la búsqueda. Puntúa tres criterios con 0 o 1 y justifica cada nota con una frase. Antes de fiarse de él, se compara con etiquetas hechas a mano y se calcula la kappa de Cohen, que descuenta los aciertos por azar.
+**Un juez propio además de las pruebas de ElevenLabs.** Las pruebas de ElevenLabs dicen si la conversación acaba bien; el juez, Nova Lite en Bedrock, mira otra cosa: si cada dato que da el agente está en los fragmentos que devolvió la búsqueda. Puntúa tres criterios con 0 o 1 y justifica cada nota con una frase. Antes de fiarse de él hay que comprobar que acierta, y con el prompt v1 no lo hizo, como se cuenta en [Resultados](#resultados).
 
 **Permisos mínimos para GitHub.** El rol que asume GitHub Actions solo puede subir el código a una cubeta, crear conjuntos de cambios en la pila de este proyecto y llamar a dos modelos de Bedrock. Los recursos los crea un rol de servicio de CloudFormation que solo toca lo que empieza por el nombre de la pila, y al rol de la función solo se le puede asociar la política básica de Lambda. GitHub no guarda ninguna clave de AWS: se identifica con OIDC y recibe credenciales de una hora.
 
@@ -123,10 +122,10 @@ El despliegue en AWS, la configuración del agente en ElevenLabs y la evaluació
 
 - La empresa es ficticia y la documentación tiene 19 páginas escritas a propósito para el proyecto, con cinco temas que se dejan fuera (televisión, seguros, financiación de móviles, tarifas para empresas y prepago) para comprobar que el agente escala en vez de inventar.
 - No hay telefonía: las llamadas se hacen desde el navegador. Tampoco está conectado a una centralita como Genesys Cloud.
-- La evaluación tiene 18 escenarios y las etiquetas a mano son de una sola persona. Es una muestra pequeña: sirve para comparar dos versiones del prompt, no para dar una tasa de error fiable.
-- El juez también es un LLM y se equivoca. Por eso se mide su acuerdo con las etiquetas.
+- La evaluación tiene 18 escenarios. Es una muestra pequeña: sirve para comparar dos versiones del prompt, no para dar una tasa de error fiable.
+- El juez también es un LLM y se equivoca. Para usar sus notas habría que medir antes su acuerdo con unas etiquetas hechas a mano o cambiar Nova Lite por un modelo más capaz. Para lo primero, el repositorio ya trae [`etiquetar.py`](evaluacion/etiquetar.py) y la kappa de Cohen en [`acuerdo.py`](evaluacion/acuerdo.py).
 - La cabecera secreta va en una variable de entorno de la Lambda. En producción iría en Secrets Manager y se rotaría cada cierto tiempo.
-- Todo depende de planes gratuitos: 15 minutos de voz al mes en ElevenLabs y unos créditos de AWS que duran seis meses. Cuando se acaben, la API se apaga; la grabación y los resultados se quedan en el repositorio.
+- Todo depende de planes gratuitos: 15 minutos de voz al mes en ElevenLabs y unos créditos de AWS que duran seis meses. Cuando se acaben, la API se apaga; la conversación de ejemplo y los resultados se quedan en el repositorio.
 - Una pasada completa de las 29 pruebas gastó unos 11.400 créditos de ElevenLabs: unos 600 cada simulación y unos 40 cada prueba de herramienta o de respuesta. Es más de lo que da el plan gratuito en un mes (10.000), así que tres simulaciones se quedaron sin ejecutar. Con el plan gratuito, las simulaciones hay que repartirlas entre meses.
 
 ## Coste

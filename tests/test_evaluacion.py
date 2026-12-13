@@ -575,7 +575,8 @@ def test_el_informe_sin_resultados_dice_pendiente(tmp_path):
     # Sin pruebas ni notas no hay tabla, solo una línea que dice que faltan
     assert "| Prompt v1" not in texto
     assert "notas del juez, con el prompt v1 y el v2: pendiente" in texto
-    assert "Acuerdo del juez con las etiquetas hechas a mano: pendiente" in texto
+    # Las etiquetas a mano son opcionales: sin ellas no sale la línea del acuerdo
+    assert "Acuerdo del juez" not in texto
 
 
 def test_el_informe_pone_primero_lo_medido(tmp_path):

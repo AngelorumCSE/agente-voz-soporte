@@ -4,7 +4,8 @@
     python -m evaluacion.informe --readme   # y además actualiza el apartado de resultados del README
 
 Solo usa lo que hay en evaluacion/resultados. Lo que todavía no se ha medido sale como
-«pendiente», nunca como una cifra.
+«pendiente», nunca como una cifra. El acuerdo del juez con las etiquetas hechas a mano solo
+sale cuando hay etiquetas, porque ese paso es opcional.
 """
 
 from __future__ import annotations
@@ -131,18 +132,19 @@ def lineas_sin_evaluar(carpeta: Path) -> list[str]:
     return lineas
 
 
-def linea_acuerdo(carpeta: Path) -> str:
+def lineas_acuerdo(carpeta: Path) -> list[str]:
+    """La línea del acuerdo del juez con las etiquetas hechas a mano, o ninguna si no las hay."""
     datos = _leer(carpeta / "acuerdo.json")
     if not datos or datos.get("acuerdo") is None:
-        return f"- Acuerdo del juez con las etiquetas hechas a mano: {PENDIENTE}."
+        return []
     kappas = []
     for criterio in CRITERIOS:
         kappa = datos["por_criterio"][criterio]["kappa"]
         kappas.append(f"{criterio} {'sin definir' if kappa is None else f'{kappa:.2f}'}")
-    return (
+    return [
         f"- Acuerdo del juez con las etiquetas hechas a mano: {porcentaje(datos['acuerdo'])} en "
         f"{datos['conversaciones']} conversaciones (kappa de Cohen: {', '.join(kappas)})."
-    )
+    ]
 
 
 def construir(carpeta: Path = CARPETA_RESULTADOS) -> str:
@@ -150,8 +152,8 @@ def construir(carpeta: Path = CARPETA_RESULTADOS) -> str:
     if not hay_resultados(carpeta):
         # Una tabla en la que todo dice «pendiente» no aporta nada: basta una línea, y lo que
         # ya está medido va primero.
-        return "\n".join([*busqueda, LINEA_PRUEBAS_PENDIENTES, linea_acuerdo(carpeta)])
-    return "\n".join([tabla(carpeta), "", *busqueda, *lineas_sin_evaluar(carpeta), linea_acuerdo(carpeta)])
+        return "\n".join([*busqueda, LINEA_PRUEBAS_PENDIENTES, *lineas_acuerdo(carpeta)])
+    return "\n".join([tabla(carpeta), "", *busqueda, *lineas_sin_evaluar(carpeta), *lineas_acuerdo(carpeta)])
 
 
 def actualizar_readme(contenido: str, ruta: Path = RAIZ / "README.md") -> None:
