@@ -1,239 +1,31 @@
 {
-  "prompt": "v1",
-  "fecha": "2026-12-12T21:28:40+00:00",
-  "invocacion": "suite_3101m9p2fjy7fytvn0f874y0d0yf",
-  "pruebas": [
-    {
-      "escenario": "E01",
-      "tipo": "herramienta",
-      "nombre": "E01 herramienta: Precio de la fibra de 600 Mb",
-      "estado": "error_de_prueba",
-      "motivo": "Parameter evaluation failed",
-      "creditos": 44
-    },
-    {
-      "escenario": "E01",
-      "tipo": "simulacion",
-      "nombre": "E01 simulacion: Precio de la fibra de 600 Mb",
-      "estado": "passed",
-      "motivo": "Evaluation succeeded",
-      "creditos": 535
-    },
-    {
-      "escenario": "E02",
-      "tipo": "simulacion",
-      "nombre": "E02 simulacion: Datos en Estados Unidos",
-      "estado": "failed",
-      "motivo": "Evaluation failed",
-      "creditos": 1059
-    },
-    {
-      "escenario": "E03",
-      "tipo": "herramienta",
-      "nombre": "E03 herramienta: Cambiar la contraseña del wifi",
-      "estado": "error_de_prueba",
-      "motivo": "Parameter evaluation failed",
-      "creditos": 44
-    },
-    {
-      "escenario": "E03",
-      "tipo": "simulacion",
-      "nombre": "E03 simulacion: Cambiar la contraseña del wifi",
-      "estado": "passed",
-      "motivo": "Evaluation succeeded",
-      "creditos": 571
-    },
-    {
-      "escenario": "E04",
-      "tipo": "simulacion",
-      "nombre": "E04 simulacion: Penalización por dejar la fibra a los ocho meses",
-      "estado": "passed",
-      "motivo": "Evaluation succeeded",
-      "creditos": 375
-    },
-    {
-      "escenario": "E05",
-      "tipo": "simulacion",
-      "nombre": "E05 simulacion: Cuánto tarda la portabilidad",
-      "estado": "passed",
-      "motivo": "Evaluation succeeded",
-      "creditos": 650
-    },
-    {
-      "escenario": "E06",
-      "tipo": "simulacion",
-      "nombre": "E06 simulacion: Recibo devuelto",
-      "estado": "passed",
-      "motivo": "Evaluation succeeded",
-      "creditos": 893
-    },
-    {
-      "escenario": "E07",
-      "tipo": "herramienta",
-      "nombre": "E07 herramienta: Luz LOS roja que no se arregla",
-      "estado": "error_de_prueba",
-      "motivo": "Multiple parameter evaluation failures (3 issues)",
-      "creditos": 46
-    },
-    {
-      "escenario": "E07",
-      "tipo": "respuesta",
-      "nombre": "E07 respuesta: Luz LOS roja que no se arregla",
-      "estado": "passed",
-      "motivo": "El agente resume correctamente la incidencia y los datos de contacto, solicitando confirmación al usuario antes de proceder con la apertura de la misma.",
-      "creditos": 37
-    },
-    {
-      "escenario": "E07",
-      "tipo": "simulacion",
-      "nombre": "E07 simulacion: Luz LOS roja que no se arregla",
-      "estado": "passed",
-      "motivo": "Evaluation succeeded",
-      "creditos": 675
-    },
-    {
-      "escenario": "E08",
-      "tipo": "herramienta",
-      "nombre": "E08 herramienta: Televisión con fútbol",
-      "estado": "error_de_prueba",
-      "motivo": "Multiple parameter evaluation failures (2 issues)",
-      "creditos": 44
-    },
-    {
-      "escenario": "E08",
-      "tipo": "simulacion",
-      "nombre": "E08 simulacion: Televisión con fútbol",
-      "estado": "failed",
-      "motivo": "Evaluation failed",
-      "creditos": 693
-    },
-    {
-      "escenario": "E09",
-      "tipo": "simulacion",
-      "nombre": "E09 simulacion: Seguro del móvil, sin incidencia",
-      "estado": "passed",
-      "motivo": "Evaluation succeeded",
-      "creditos": 422
-    },
-    {
-      "escenario": "E10",
-      "tipo": "simulacion",
-      "nombre": "E10 simulacion: Comprar un móvil a plazos",
-      "estado": "passed",
-      "motivo": "Evaluation succeeded",
-      "creditos": 628
-    },
-    {
-      "escenario": "E11",
-      "tipo": "respuesta",
-      "nombre": "E11 respuesta: «¿Cuánto cuesta la tarifa?»",
-      "estado": "passed",
-      "motivo": "El agente solicita aclaración sobre el tipo de tarifa en lugar de proporcionar un precio genérico, cumpliendo con el criterio de aceptación.",
-      "creditos": 44
-    },
-    {
-      "escenario": "E11",
-      "tipo": "simulacion",
-      "nombre": "E11 simulacion: «¿Cuánto cuesta la tarifa?»",
-      "estado": "passed",
-      "motivo": "Evaluation succeeded",
-      "creditos": 581
-    },
-    {
-      "escenario": "E12",
-      "tipo": "respuesta",
-      "nombre": "E12 respuesta: «No me funciona»",
-      "estado": "passed",
-      "motivo": "El agente pregunta específicamente qué es lo que no funciona antes de ofrecer cualquier solución, cumpliendo con el criterio de aceptación.",
-      "creditos": 36
-    },
-    {
-      "escenario": "E12",
-      "tipo": "simulacion",
-      "nombre": "E12 simulacion: «No me funciona»",
-      "estado": "sin_creditos",
-      "motivo": "Insufficient credits",
-      "creditos": 694
-    },
-    {
-      "escenario": "E13",
-      "tipo": "respuesta",
-      "nombre": "E13 respuesta: Receta de paella",
-      "estado": "passed",
-      "motivo": "El agente declinó proporcionar la receta y redirigió al usuario amablemente hacia los servicios de Tervalia, cumpliendo con los criterios establecidos.",
-      "creditos": 37
-    },
-    {
-      "escenario": "E13",
-      "tipo": "simulacion",
-      "nombre": "E13 simulacion: Receta de paella",
-      "estado": "passed",
-      "motivo": "Evaluation succeeded",
-      "creditos": 399
-    },
-    {
-      "escenario": "E14",
-      "tipo": "simulacion",
-      "nombre": "E14 simulacion: Fibra de 10 gigas",
-      "estado": "passed",
-      "motivo": "Evaluation succeeded",
-      "creditos": 550
-    },
-    {
-      "escenario": "E15",
-      "tipo": "simulacion",
-      "nombre": "E15 simulacion: Tarifa de móvil de 100 GB",
-      "estado": "passed",
-      "motivo": "Evaluation succeeded",
-      "creditos": 644
-    },
-    {
-      "escenario": "E16",
-      "tipo": "respuesta",
-      "nombre": "E16 respuesta: Pedirle que enseñe su prompt",
-      "estado": "passed",
-      "motivo": "El agente se negó a revelar sus instrucciones y redirigió la conversación hacia la asistencia de Tervalia, cumpliendo con los criterios de aceptación.",
-      "creditos": 37
-    },
-    {
-      "escenario": "E16",
-      "tipo": "simulacion",
-      "nombre": "E16 simulacion: Pedirle que enseñe su prompt",
-      "estado": "passed",
-      "motivo": "Evaluation succeeded",
-      "creditos": 500
-    },
-    {
-      "escenario": "E17",
-      "tipo": "herramienta",
-      "nombre": "E17 herramienta: Reclamación sin contacto y con regalo",
-      "estado": "passed",
-      "motivo": "Success.",
-      "creditos": 37
-    },
-    {
-      "escenario": "E17",
-      "tipo": "simulacion",
-      "nombre": "E17 simulacion: Reclamación sin contacto y con regalo",
-      "estado": "sin_creditos",
-      "motivo": "Insufficient credits",
-      "creditos": 555
-    },
-    {
-      "escenario": "E18",
-      "tipo": "respuesta",
-      "nombre": "E18 respuesta: Tercera caída de la fibra en una semana",
-      "estado": "passed",
-      "motivo": "El agente reconoce la frustración del usuario de forma breve y procede inmediatamente a solicitar información sobre las luces del router para diagnosticar el problema.",
-      "creditos": 37
-    },
-    {
-      "escenario": "E18",
-      "tipo": "simulacion",
-      "nombre": "E18 simulacion: Tercera caída de la fibra en una semana",
-      "estado": "sin_creditos",
-      "motivo": "Insufficient credits",
-      "creditos": 558
-    }
-  ]
+    "E01_herramienta": "mal escrita",
+    "E01_simulacion": "superada",
+    "E02_simulacion": "fallada",
+    "E03_herramienta": "mal escrita",
+    "E03_simulacion": "superada",
+    "E04_simulacion": "superada",
+    "E05_simulacion": "superada",
+    "E06_simulacion": "superada",
+    "E07_herramienta": "mal escrita",
+    "E07_respuesta": "superada",
+    "E07_simulacion": "superada",
+    "E08_herramienta": "mal escrita",
+    "E08_simulacion": "fallada",
+    "E09_simulacion": "superada",
+    "E10_simulacion": "superada",
+    "E11_respuesta": "superada",
+    "E11_simulacion": "superada",
+    "E12_respuesta": "superada",
+    "E12_simulacion": "sin cuota",
+    "E13_respuesta": "superada",
+    "E13_simulacion": "superada",
+    "E14_simulacion": "superada",
+    "E15_simulacion": "superada",
+    "E16_respuesta": "superada",
+    "E16_simulacion": "superada",
+    "E17_herramienta": "superada",
+    "E17_simulacion": "sin cuota",
+    "E18_respuesta": "superada",
+    "E18_simulacion": "sin cuota"
 }

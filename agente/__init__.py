@@ -1,1 +1,1 @@
-"""Configuración del agente de ElevenLabs. Las carpetas *_configs y los .json son los de su CLI."""
+"""La configuración del agente de ElevenLabs y el programa que la publica."""

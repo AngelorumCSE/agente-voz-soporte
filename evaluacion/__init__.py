@@ -1,1 +1,1 @@
-"""Evaluación del agente: pruebas de ElevenLabs, juez LLM en Bedrock y medidas de la búsqueda."""
+"""Cómo se comprueba que el agente contesta bien. Está explicado en docs/detalles.md."""

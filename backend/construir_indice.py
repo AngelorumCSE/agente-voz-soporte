@@ -1,53 +1,32 @@
-"""Construye el índice de la documentación que usa la API.
+"""Prepara la documentación para la búsqueda. Se ejecuta una vez, antes de desplegar la API.
 
-    python backend/construir_indice.py                   # con embeddings de Titan (necesita AWS)
-    python backend/construir_indice.py --sin-embeddings  # solo el texto, para buscar por palabras
+    python backend/construir_indice.py      # necesita credenciales de AWS
 
-Trocea cada página de docs_empresa/ por apartados, pide a Bedrock un embedding para cada
-fragmento y lo guarda todo en backend/indice/indice.json, que se despliega junto al código.
-Con 19 páginas salen algo más de 100 fragmentos y tarda menos de un minuto.
+Parte las páginas de docs_empresa/ en fragmentos, pide a Titan el embedding de cada uno y lo guarda
+todo en backend/indice/indice.json, que sube a Lambda junto al código. Tarda menos de un minuto.
 """
 
-from __future__ import annotations
-
-import argparse
+import json
+from dataclasses import asdict
 from pathlib import Path
 
-from soporte.embeddings import EmbeddingsBedrock
-from soporte.indice import Indice, guardar_indice
+from soporte.busqueda import INDICE, calcular_embedding
 from soporte.troceado import trocear_carpeta
 
-RAIZ = Path(__file__).resolve().parent.parent
-SALIDA = RAIZ / "backend" / "indice" / "indice.json"
+DOCUMENTACION = Path(__file__).resolve().parents[1] / "docs_empresa"
 
 
-def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Construye backend/indice/indice.json")
-    parser.add_argument("--sin-embeddings", action="store_true", help="guarda solo el texto")
-    parser.add_argument("--salida", type=Path, default=SALIDA)
-    args = parser.parse_args(argv)
+def main() -> None:
+    indice = []
+    for fragmento in trocear_carpeta(DOCUMENTACION):
+        vector = calcular_embedding(fragmento.texto_para_buscar())
+        # Con seis decimales basta, y el archivo ocupa la mitad
+        indice.append({**asdict(fragmento), "vector": [round(numero, 6) for numero in vector]})
 
-    # 1. Trocear la documentación.
-    fragmentos = trocear_carpeta(RAIZ / "docs_empresa")
-    print(f"{len(fragmentos)} fragmentos de {len({f.archivo for f in fragmentos})} páginas")
-
-    # 2. Calcular un embedding por fragmento, salvo con --sin-embeddings.
-    if args.sin_embeddings:
-        indice = Indice(fragmentos)
-    else:
-        titan = EmbeddingsBedrock()
-        vectores = []
-        for numero, fragmento in enumerate(fragmentos, start=1):
-            vectores.append(titan.calcular(fragmento.texto_para_buscar()))
-            if numero % 25 == 0:
-                print(f"  {numero} de {len(fragmentos)}")
-        indice = Indice(fragmentos, vectores, titan.modelo, titan.dimensiones)
-
-    # 3. Guardarlo.
-    guardar_indice(args.salida, indice)
-    print(f"Índice guardado en {args.salida}")
-    return 0
+    INDICE.parent.mkdir(exist_ok=True)
+    INDICE.write_text(json.dumps(indice, ensure_ascii=False), encoding="utf-8")
+    print(f"{len(indice)} fragmentos guardados en {INDICE}")
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    main()

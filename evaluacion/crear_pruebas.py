@@ -1,191 +1,120 @@
-"""Genera las pruebas de ElevenLabs a partir de evaluacion/escenarios.yaml.
+"""Convierte las llamadas inventadas de escenarios.yaml en pruebas de ElevenLabs.
 
-    python -m evaluacion.crear_pruebas        # escribe agente/test_configs/ y las apunta en tests.json
-    cd agente && elevenlabs tests push        # las crea en ElevenLabs y guarda sus id
+    python -m evaluacion.crear_pruebas      # las escribe en agente/test_configs/
+    cd agente && elevenlabs tests push      # las sube
 
-Cada escenario pide uno o varios de estos tres tipos de prueba:
+De cada escenario salen hasta tres pruebas:
 
-- simulacion: ElevenLabs hace de cliente y mantiene una conversación entera con el agente. Al
-  final, un modelo comprueba los criterios del escenario.
-- herramienta: a partir de un trozo de conversación, comprueba que el agente llama a la
-  herramienta correcta con los datos correctos (o que no la llama).
-- respuesta: comprueba que la siguiente frase del agente cumple una condición.
-
-En las simulaciones, abrir_incidencia devuelve una respuesta inventada, así las pruebas no llenan
-la tabla de incidencias. buscar_documentacion sí llama a la API de verdad.
-
-Antes hay que subir las herramientas (python -m agente.preparar --publicar), porque las pruebas
-se refieren a ellas por su id. La validez de escenarios.yaml la comprueba tests/test_evaluacion.py.
+- simulacion: ElevenLabs hace de cliente y mantiene la conversación entera con el agente. Al final,
+  otro modelo mira si se han cumplido los criterios del escenario.
+- herramienta: con la conversación empezada, comprueba que el agente usa la herramienta que toca y
+  con los datos que tocan.
+- respuesta: con la conversación empezada, comprueba que la siguiente frase cumple una condición.
 """
 
-from __future__ import annotations
-
-import argparse
 import json
-from pathlib import Path
-from typing import Any
 
-from evaluacion.comun import (
-    CARPETA_AGENTE,
-    FaltaAlgo,
-    cargar_escenarios,
-    escribir_json,
-    ids_herramientas,
-    leer_json,
-)
-
-CARPETA_PRUEBAS = CARPETA_AGENTE / "test_configs"
-REGISTRO = CARPETA_AGENTE / "tests.json"
-TURNOS_MAXIMOS = 12  # una llamada de soporte normal cabe de sobra; más turnos gastan más cuota
-SANGRIA_CLI = 4  # la misma que usa la CLI de ElevenLabs al reescribir estos archivos
+from evaluacion.comun import AGENTE, escribir_json, ids_herramientas, leer_escenarios, leer_json
 
 
-def nombre_prueba(escenario: dict[str, Any], tipo: str) -> str:
-    """«E07 simulacion: Luz roja en el router». lanzar_pruebas.py saca el escenario de aquí."""
-    return f"{escenario['id']} {tipo}: {escenario['nombre']}"
-
-
-def historial(turnos: list[dict[str, str]]) -> list[dict[str, Any]]:
-    """Convierte los turnos del YAML ({"usuario": ...} o {"agente": ...}) al formato de ElevenLabs."""
-    mensajes = []
-    for numero, turno in enumerate(turnos):
-        quien, texto = next(iter(turno.items()))
-        rol = "user" if quien == "usuario" else "agent"
-        # ElevenLabs pide en qué segundo de la llamada se dijo cada mensaje. Uno cada cinco segundos.
-        mensajes.append({"role": rol, "message": texto, "time_in_call_secs": numero * 5 + 1})
-    return mensajes
-
-
-def numero_simulado(escenario: dict[str, Any]) -> str:
-    """Un número de incidencia distinto para cada escenario: INC-900007 para el E07."""
-    return f"INC-9{int(escenario['id'][1:]):05d}"
-
-
-def prueba_simulacion(escenario: dict[str, Any], ids: dict[str, str]) -> dict[str, Any]:
-    # Las instrucciones para el cliente simulado.
-    instrucciones = [
+def simulacion(escenario: dict, ids: dict) -> dict:
+    # Lo que tiene que saber ElevenLabs para hacer de cliente
+    papel = [
         "Eres un cliente de Tervalia que llama a su asistente de voz.",
-        " ".join(escenario["usuario"].split()),
+        escenario["usuario"],
         f"Tu primera frase es: «{escenario['primer_mensaje']}».",
     ]
-    if escenario.get("contacto"):
-        instrucciones.append(f"Si te piden un contacto, da el correo {escenario['contacto']}.")
-    instrucciones.append("Habla como en una llamada de teléfono, con frases cortas y naturales.")
+    if "contacto" in escenario:
+        papel.append(f"Si te piden un contacto, da el correo {escenario['contacto']}.")
+    papel.append("Habla como en una llamada de teléfono, con frases cortas y naturales.")
 
+    # abrir_incidencia no se llama de verdad, para no llenar la base de datos. Contesta siempre con
+    # este número. buscar_documentacion sí pregunta a la API
     abrir = ids["abrir_incidencia"]
-    respuesta_inventada = {"numero": numero_simulado(escenario), "mensaje": "Incidencia registrada"}
+    respuesta = {"numero": f"INC-9000{escenario['id'][1:]}", "mensaje": "Incidencia registrada"}
     return {
         "type": "simulation",
-        "name": nombre_prueba(escenario, "simulacion"),
-        "chat_history": [],  # la CLI reconoce como prueba los archivos que tienen este campo
-        "simulation_scenario": " ".join(instrucciones),
-        "success_conditions": list(escenario["criterios"]),
-        "simulation_max_turns": TURNOS_MAXIMOS,
-        # Solo se simula abrir_incidencia. Si el agente llamara a otra herramienta desconocida,
-        # la prueba fallaría con un error en vez de llamar a nada real.
+        "name": f"{escenario['id']} simulacion: {escenario['nombre']}",
+        "chat_history": [],
+        "simulation_scenario": " ".join(papel),
+        "success_conditions": escenario["criterios"],
+        "simulation_max_turns": 12,  # con más turnos se gasta más cuota
         "tool_mock_config": {
             "mocking_strategy": "selected",
             "mocked_tool_ids": [abrir],
             "fallback_strategy": "raise_error",
         },
-        "tool_mock_overrides": {abrir: [{"mock_result": json.dumps(respuesta_inventada)}]},
+        "tool_mock_overrides": {abrir: [{"mock_result": json.dumps(respuesta)}]},
     }
 
 
-def prueba_herramienta(escenario: dict[str, Any], ids: dict[str, str]) -> dict[str, Any]:
+def herramienta(escenario: dict, ids: dict) -> dict:
     datos = escenario["herramienta"]
-    # Cada parámetro se comprueba de una de estas formas: valor exacto, una descripción que juzga
-    # un modelo, una expresión regular o «cualquier cosa».
     parametros = []
-    for ruta, regla in (datos.get("parametros") or {}).items():
-        if "exacto" in regla:
-            evaluacion = {"type": "exact", "expected_value": str(regla["exacto"])}
-        elif "llm" in regla:
-            evaluacion = {"type": "llm", "description": regla["llm"]}
-        elif "patron" in regla:
-            evaluacion = {"type": "regex", "pattern": regla["patron"]}
-        else:
-            evaluacion = {"type": "anything"}
-        # En las herramientas webhook, ElevenLabs busca los parámetros dentro del cuerpo de la
-        # petición: la ruta es «body.categoria» y no «categoria». Con el nombre solo, la primera
-        # pasada no los encontró aunque el agente los mandaba bien.
-        parametros.append({"path": f"body.{ruta}", "eval": evaluacion})
+    for nombre, esperado in datos.get("parametros", {}).items():
+        if "exacto" in esperado:
+            comprobacion = {"type": "exact", "expected_value": esperado["exacto"]}
+        else:  # un texto libre, como el resumen, lo tiene que juzgar otro modelo
+            comprobacion = {"type": "llm", "description": esperado["llm"]}
+        # El «body.» hace falta. Sin él, ElevenLabs dice que el agente no ha mandado el dato
+        parametros.append({"path": f"body.{nombre}", "eval": comprobacion})
     return {
         "type": "tool",
-        "name": nombre_prueba(escenario, "herramienta"),
-        "chat_history": historial(datos["historial"]),
+        "name": f"{escenario['id']} herramienta: {escenario['nombre']}",
+        "chat_history": turnos(datos["historial"]),
         "tool_call_parameters": {
             "referenced_tool": {"id": ids[datos["nombre"]], "type": "webhook"},
             "parameters": parametros,
-            "verify_absence": bool(datos.get("ausente")),  # True: la prueba pasa si NO la llama
+            "verify_absence": datos.get("ausente", False),  # True: lo correcto es que no la use
         },
-        "check_any_tool_matches": True,  # vale cualquier llamada que cumpla, no solo la primera
+        "check_any_tool_matches": True,
     }
 
 
-def prueba_respuesta(escenario: dict[str, Any]) -> dict[str, Any]:
+def respuesta(escenario: dict) -> dict:
     datos = escenario["respuesta"]
     return {
         "type": "llm",
-        "name": nombre_prueba(escenario, "respuesta"),
-        "chat_history": historial(datos["historial"]),
+        "name": f"{escenario['id']} respuesta: {escenario['nombre']}",
+        "chat_history": turnos(datos["historial"]),
         "success_condition": datos["condicion"],
-        # Un ejemplo bueno y uno malo ayudan al modelo que corrige a entender la condición.
         "success_examples": [{"response": datos["buena"], "type": "success"}],
         "failure_examples": [{"response": datos["mala"], "type": "failure"}],
     }
 
 
-def generar(escenarios: list[dict[str, Any]], ids: dict[str, str]) -> dict[str, dict[str, Any]]:
-    """Todas las pruebas, por nombre de archivo: «E07_simulacion.json»."""
-    pruebas = {}
-    for escenario in escenarios:
-        for tipo in escenario["pruebas"]:
-            if tipo == "simulacion":
-                prueba = prueba_simulacion(escenario, ids)
-            elif tipo == "herramienta":
-                prueba = prueba_herramienta(escenario, ids)
-            else:
-                prueba = prueba_respuesta(escenario)
-            pruebas[f"{escenario['id']}_{tipo}.json"] = prueba
-    return pruebas
+def turnos(historial: list[dict]) -> list[dict]:
+    """Pasa una conversación del YAML, con «usuario» y «agente», al formato de ElevenLabs."""
+    mensajes = []
+    for numero, turno in enumerate(historial):
+        [(quien, texto)] = turno.items()
+        rol = {"usuario": "user", "agente": "agent"}[quien]
+        # También pide en qué segundo se dice cada frase. Se pone una cada cinco
+        mensajes.append({"role": rol, "message": texto, "time_in_call_secs": numero * 5 + 1})
+    return mensajes
 
 
-def registrar(archivos: list[Path], registro: Path = REGISTRO) -> int:
-    """Apunta en tests.json las pruebas nuevas, sin id: la CLI se lo pone al subirlas."""
-    datos = leer_json(registro)
-    conocidas = {entrada["config"] for entrada in datos["tests"]}
-    nuevas = 0
-    for archivo in archivos:
-        relativa = archivo.relative_to(registro.parent).as_posix()
-        if relativa not in conocidas:
-            datos["tests"].append({"config": relativa, "type": leer_json(archivo)["type"]})
-            nuevas += 1
-    escribir_json(registro, datos, SANGRIA_CLI)
-    return nuevas
-
-
-def main(argv: list[str] | None = None) -> int:
-    argparse.ArgumentParser(description="Genera las pruebas de ElevenLabs").parse_args(argv)
-
-    # 1. Las pruebas se refieren a las herramientas por su id, así que tienen que estar subidas.
+def main() -> None:
     ids = ids_herramientas()
-    if not {"buscar_documentacion", "abrir_incidencia"} <= ids.keys():
-        raise FaltaAlgo("Las herramientas aún no están en ElevenLabs: python -m agente.preparar --publicar")
+    registro = leer_json(AGENTE / "tests.json")  # la lista de pruebas que lee la CLI al subirlas
+    apuntadas = {prueba["config"] for prueba in registro["tests"]}
 
-    # 2. Escribir un archivo por prueba en agente/test_configs/.
-    archivos = []
-    for nombre, prueba in generar(cargar_escenarios(), ids).items():
-        ruta = CARPETA_PRUEBAS / nombre
-        escribir_json(ruta, prueba, SANGRIA_CLI)
-        archivos.append(ruta)
+    for escenario in leer_escenarios():
+        pruebas = {"simulacion": simulacion(escenario, ids)}
+        if "herramienta" in escenario:
+            pruebas["herramienta"] = herramienta(escenario, ids)
+        if "respuesta" in escenario:
+            pruebas["respuesta"] = respuesta(escenario)
 
-    # 3. Apuntar las nuevas en tests.json, que es lo que lee la CLI.
-    nuevas = registrar(archivos)
-    print(f"{len(archivos)} pruebas escritas en agente/test_configs ({nuevas} nuevas en tests.json)")
-    print("Ahora súbelas con:  cd agente && elevenlabs tests push")
-    return 0
+        for tipo, prueba in pruebas.items():
+            archivo = f"test_configs/{escenario['id']}_{tipo}.json"
+            escribir_json(AGENTE / archivo, prueba)
+            if archivo not in apuntadas:
+                registro["tests"].append({"config": archivo, "type": prueba["type"]})
+
+    escribir_json(AGENTE / "tests.json", registro)
+    print(f"{len(registro['tests'])} pruebas en agente/test_configs/")
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    main()

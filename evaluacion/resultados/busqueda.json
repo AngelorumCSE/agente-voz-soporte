@@ -1,0 +1,447 @@
+{
+    "palabras": {
+        "preguntas": 60,
+        "entre_las_tres_primeras": 30,
+        "la_primera": 18,
+        "fallos": [
+            {
+                "pregunta": "Contraté un giga y me llegan cien megas, ¿qué hago?",
+                "encontrados": [
+                    "Router y wifi › Puntos de wifi Mesh",
+                    "Área de cliente y app › Verificación en dos pasos",
+                    "Datos móviles y bonos › Los datos que no gastas"
+                ]
+            },
+            {
+                "pregunta": "¿Me cobráis si tiene que venir alguien a mirar por qué no funciona?",
+                "encontrados": [
+                    "Cobertura › Llamadas por wifi",
+                    "Permanencia y bajas › Qué servicios tienen permanencia",
+                    "Instalación de la fibra › Permisos de la comunidad de vecinos"
+                ]
+            },
+            {
+                "pregunta": "¿Tengo que pagar algo por pasarme a otra tarifa?",
+                "encontrados": [
+                    "Pagos y recibos devueltos › Si el recibo sigue sin pagar",
+                    "Pagos y recibos devueltos › Si el banco devuelve un recibo",
+                    "Pagos y recibos devueltos › Cómo se pagan las facturas"
+                ]
+            },
+            {
+                "pregunta": "Si bajo la velocidad de la fibra, ¿me empieza a contar otra vez el año?",
+                "encontrados": [
+                    "Roaming › Cómo comprar un Bono Viaje",
+                    "Tarifas de fibra › General",
+                    "Averías de fibra › La fibra va lenta"
+                ]
+            },
+            {
+                "pregunta": "Quiero poner el contrato a nombre de mi hija",
+                "encontrados": [
+                    "Router y wifi › Bandas de 2,4 GHz y 5 GHz",
+                    "Router y wifi › Cambiar el nombre o la contraseña del wifi",
+                    "Router y wifi › Reiniciar el router"
+                ]
+            },
+            {
+                "pregunta": "Mi padre ha muerto y la línea está a su nombre, ¿qué tenemos que hacer?",
+                "encontrados": [
+                    "Tarifas de móvil › Varias líneas",
+                    "Router y wifi › Cambiar el nombre o la contraseña del wifi",
+                    "Portabilidad: traer tu número a Tervalia › Qué necesitas"
+                ]
+            },
+            {
+                "pregunta": "¿Puedo darle internet al portátil con el móvil?",
+                "encontrados": [
+                    "Tarifas de fibra › Qué incluye la fibra",
+                    "Tarifas de móvil › Precios de las tarifas de móvil",
+                    "Tarifas de móvil › 5G"
+                ]
+            },
+            {
+                "pregunta": "Me habéis cobrado de más este mes y no estoy de acuerdo",
+                "encontrados": [
+                    "Cambio de tarifa › Cuándo se aplica el cambio",
+                    "Cambio de titular › Requisitos",
+                    "Cambio de tarifa › Cambio de tarifa y permanencia"
+                ]
+            },
+            {
+                "pregunta": "Necesito los recibos del año pasado para mi gestor",
+                "encontrados": [
+                    "Pagos y recibos devueltos › Cómo se pagan las facturas",
+                    "Router y wifi › Wifi para invitados",
+                    "Pagos y recibos devueltos › Si el banco devuelve un recibo"
+                ]
+            },
+            {
+                "pregunta": "¿Hasta qué hora puedo escribiros por el chat?",
+                "encontrados": [
+                    "Instalación de la fibra › Cambiar la cita",
+                    "Horarios y canales de atención › Averías a cualquier hora",
+                    "Pagos y recibos devueltos › Seguridad en los pagos"
+                ]
+            },
+            {
+                "pregunta": "¿Tenéis alguna tienda en Málaga donde me atienda una persona?",
+                "encontrados": [
+                    "Factura › Dónde ver las facturas",
+                    "Instalación de la fibra › Qué hace el técnico",
+                    "Pagos y recibos devueltos › Cambiar la cuenta bancaria"
+                ]
+            },
+            {
+                "pregunta": "La semana pasada abrí una incidencia, ¿cómo va?",
+                "encontrados": [
+                    "Averías de fibra › La fibra va lenta",
+                    "Factura › Reclamar una factura",
+                    "Instalación de la fibra › Cambiar la cita"
+                ]
+            },
+            {
+                "pregunta": "El jueves no voy a estar en casa cuando venga el instalador, ¿puede venir otro día?",
+                "encontrados": [
+                    "Mudanzas: llevar la fibra a otra casa › El router en la casa nueva",
+                    "Cobertura › Si no tienes cobertura móvil en casa",
+                    "Datos móviles y bonos › Cuándo se acaban los datos"
+                ]
+            },
+            {
+                "pregunta": "Me cambio de piso el mes que viene, ¿me podéis llevar internet?",
+                "encontrados": [
+                    "Cambio de tarifa › Cuándo se aplica el cambio",
+                    "Mudanzas: llevar la fibra a otra casa › Si no hay cobertura en la nueva dirección",
+                    "Cobertura › Cobertura de fibra"
+                ]
+            },
+            {
+                "pregunta": "¿Cuánto me cuesta llevarme la fibra al piso nuevo?",
+                "encontrados": [
+                    "Cobertura › Cobertura de fibra",
+                    "Permanencia y bajas › Cuánto cuesta darse de baja antes de tiempo",
+                    "Roaming › Cómo comprar un Bono Viaje"
+                ]
+            },
+            {
+                "pregunta": "Ya no quiero seguir con vosotros, ¿qué tengo que hacer?",
+                "encontrados": [
+                    "Horarios y canales de atención › Estado de una incidencia",
+                    "Pagos y recibos devueltos › Cambiar la cuenta bancaria",
+                    "Cambio de tarifa › Cómo cambiar de tarifa"
+                ]
+            },
+            {
+                "pregunta": "¿Qué hago con el aparato de internet cuando me vaya?",
+                "encontrados": [
+                    "Tarifas de fibra › Qué incluye la fibra",
+                    "Averías de fibra › Qué pasa al abrir una incidencia de avería",
+                    "Cobertura › Si no tienes cobertura móvil en casa"
+                ]
+            },
+            {
+                "pregunta": "Me he arrepentido y me quedo con la compañía que tenía, ¿estoy a tiempo?",
+                "encontrados": [
+                    "Portabilidad: traer tu número a Tervalia › Llevarte tu número a otra compañía",
+                    "Portabilidad: traer tu número a Tervalia › Si la portabilidad se rechaza",
+                    "Permanencia y bajas › Cuánto cuesta darse de baja antes de tiempo"
+                ]
+            },
+            {
+                "pregunta": "Me dicen que no se puede pasar mi número porque la línea está a nombre de mi mujer",
+                "encontrados": [
+                    "Portabilidad: traer tu número a Tervalia › Qué necesitas",
+                    "Router y wifi › Cambiar el nombre o la contraseña del wifi",
+                    "Router y wifi › Bandas de 2,4 GHz y 5 GHz"
+                ]
+            },
+            {
+                "pregunta": "Me voy una semana a Nueva York, ¿qué me sale más barato para tener internet allí?",
+                "encontrados": [
+                    "Mudanzas: llevar la fibra a otra casa › El router en la casa nueva",
+                    "Cambio de tarifa › Cuándo se aplica el cambio",
+                    "Averías de fibra › Pasos para solucionar una avería"
+                ]
+            },
+            {
+                "pregunta": "Me voy de vacaciones a Italia, ¿me cobráis algo por usar el móvil?",
+                "encontrados": [
+                    "Cobertura › Cobertura móvil",
+                    "Tarifas de fibra › Descuento por tener también móvil",
+                    "Cobertura › Si no tienes cobertura móvil en casa"
+                ]
+            },
+            {
+                "pregunta": "Acabo de llegar a Japón y no tengo datos",
+                "encontrados": [
+                    "Tarifas de fibra › Velocidad real",
+                    "Datos móviles y bonos › Los datos que no gastas",
+                    "Roaming › Cómo comprar un Bono Viaje"
+                ]
+            },
+            {
+                "pregunta": "¿Cuánto vale llamar desde un crucero?",
+                "encontrados": [
+                    "Llamadas internacionales y números especiales › Llamar desde España a otros países",
+                    "Área de cliente y app › Si has olvidado la contraseña",
+                    "Portabilidad: traer tu número a Tervalia › Cuánto tarda la portabilidad"
+                ]
+            },
+            {
+                "pregunta": "Vienen amigos a casa y no quiero darles mi clave",
+                "encontrados": [
+                    "Router y wifi › Puntos de wifi Mesh",
+                    "Router y wifi › Restablecer el router de fábrica",
+                    "Router y wifi › Reiniciar el router"
+                ]
+            },
+            {
+                "pregunta": "¿Puedo usar mi propio router en lugar del vuestro?",
+                "encontrados": [
+                    "Router y wifi › Reiniciar el router",
+                    "Router y wifi › Wifi para invitados",
+                    "Router y wifi › Bandas de 2,4 GHz y 5 GHz"
+                ]
+            },
+            {
+                "pregunta": "Se me ha roto la tarjeta del móvil, ¿me mandáis otra?",
+                "encontrados": [
+                    "Tarjeta SIM y eSIM › eSIM",
+                    "Tarjeta SIM y eSIM › Pérdida o robo del móvil",
+                    "Tarjeta SIM y eSIM › Recibir la SIM"
+                ]
+            },
+            {
+                "pregunta": "¿Cuánto me cuesta al mes la fibra de seiscientos megas?",
+                "encontrados": [
+                    "Permanencia y bajas › Cuánto cuesta darse de baja antes de tiempo",
+                    "Instalación de la fibra › Coste de la instalación",
+                    "Tarifas de fibra › Descuento por tener también móvil"
+                ]
+            },
+            {
+                "pregunta": "¿Con la fibra me ponéis también un teléfono fijo?",
+                "encontrados": [
+                    "Horarios y canales de atención › Teléfono y tiendas",
+                    "Tarifas de fibra › Descuento por tener también móvil",
+                    "Averías de fibra › Las luces del router"
+                ]
+            },
+            {
+                "pregunta": "Con el portátil en el salón no me llega el giga entero, ¿es normal?",
+                "encontrados": [
+                    "Tarjeta SIM y eSIM › Duplicado de SIM",
+                    "Router y wifi › Bandas de 2,4 GHz y 5 GHz",
+                    "Instalación de la fibra › Si no se puede instalar"
+                ]
+            },
+            {
+                "pregunta": "¿Puedo meter los móviles de mis hijos en mi contrato?",
+                "encontrados": [
+                    "Tarifas de móvil › General",
+                    "Cambio de tarifa › Cómo cambiar de tarifa",
+                    "Mudanzas: llevar la fibra a otra casa › Cómo pedir el traslado"
+                ]
+            }
+        ]
+    },
+    "titan": {
+        "preguntas": 60,
+        "entre_las_tres_primeras": 45,
+        "la_primera": 31,
+        "fallos": [
+            {
+                "pregunta": "Contraté un giga y me llegan cien megas, ¿qué hago?",
+                "encontrados": [
+                    "Instalación de la fibra › Si no se puede instalar",
+                    "Instalación de la fibra › Cambiar la cita",
+                    "Tarifas de fibra › Velocidad real"
+                ]
+            },
+            {
+                "pregunta": "Llevo cuatro días sin internet, ¿me vais a devolver algo de dinero?",
+                "encontrados": [
+                    "Permanencia y bajas › Devolver el router",
+                    "Instalación de la fibra › Si no se puede instalar",
+                    "Pagos y recibos devueltos › Si el recibo sigue sin pagar"
+                ]
+            },
+            {
+                "pregunta": "Quiero poner el contrato a nombre de mi hija",
+                "encontrados": [
+                    "Cambio de titular › Cambio de titular por fallecimiento",
+                    "Factura › Reclamar una factura",
+                    "Instalación de la fibra › Cambiar la cita"
+                ]
+            },
+            {
+                "pregunta": "Si mi compañero de piso se queda con la fibra, ¿quién paga las facturas de antes?",
+                "encontrados": [
+                    "Factura › Primera factura",
+                    "Instalación de la fibra › Cambiar la cita",
+                    "Mudanzas: llevar la fibra a otra casa › La permanencia en una mudanza"
+                ]
+            },
+            {
+                "pregunta": "¿Llega vuestra fibra a mi calle?",
+                "encontrados": [
+                    "Instalación de la fibra › Si no se puede instalar",
+                    "Instalación de la fibra › Cita con el técnico",
+                    "Mudanzas: llevar la fibra a otra casa › Antes de pedir el traslado"
+                ]
+            },
+            {
+                "pregunta": "Se me han acabado los gigas, ¿puedo comprar más?",
+                "encontrados": [
+                    "Instalación de la fibra › Si no se puede instalar",
+                    "Tarjeta SIM y eSIM › Pérdida o robo del móvil",
+                    "Instalación de la fibra › Cambiar la cita"
+                ]
+            },
+            {
+                "pregunta": "¿Vais a tener que hacer agujeros en la pared?",
+                "encontrados": [
+                    "Instalación de la fibra › Permisos de la comunidad de vecinos",
+                    "Cobertura › Llamadas por wifi",
+                    "Cambio de titular › Qué pasa con la permanencia y el router"
+                ]
+            },
+            {
+                "pregunta": "Ya no quiero seguir con vosotros, ¿qué tengo que hacer?",
+                "encontrados": [
+                    "Portabilidad: traer tu número a Tervalia › Permanencia con tu compañía actual",
+                    "Portabilidad: traer tu número a Tervalia › Llevarte tu número a otra compañía",
+                    "Portabilidad: traer tu número a Tervalia › Si la portabilidad se rechaza"
+                ]
+            },
+            {
+                "pregunta": "Me he arrepentido y me quedo con la compañía que tenía, ¿estoy a tiempo?",
+                "encontrados": [
+                    "Portabilidad: traer tu número a Tervalia › Permanencia con tu compañía actual",
+                    "Portabilidad: traer tu número a Tervalia › Si la portabilidad se rechaza",
+                    "Portabilidad: traer tu número a Tervalia › Llevarte tu número a otra compañía"
+                ]
+            },
+            {
+                "pregunta": "Me voy una semana a Nueva York, ¿qué me sale más barato para tener internet allí?",
+                "encontrados": [
+                    "Tarifas de fibra › Velocidad real",
+                    "Cambio de tarifa › Cambio de tarifa y permanencia",
+                    "Router y wifi › Puntos de wifi Mesh"
+                ]
+            },
+            {
+                "pregunta": "Acabo de llegar a Japón y no tengo datos",
+                "encontrados": [
+                    "Portabilidad: traer tu número a Tervalia › Permanencia con tu compañía actual",
+                    "Datos móviles y bonos › Los datos que no gastas",
+                    "Portabilidad: traer tu número a Tervalia › Si la portabilidad se rechaza"
+                ]
+            },
+            {
+                "pregunta": "¿Puedo usar mi propio router en lugar del vuestro?",
+                "encontrados": [
+                    "Router y wifi › Dónde colocar el router",
+                    "Router y wifi › Wifi para invitados",
+                    "Mudanzas: llevar la fibra a otra casa › El router en la casa nueva"
+                ]
+            },
+            {
+                "pregunta": "Se me ha roto la tarjeta del móvil, ¿me mandáis otra?",
+                "encontrados": [
+                    "Tarjeta SIM y eSIM › Pérdida o robo del móvil",
+                    "Tarjeta SIM y eSIM › eSIM",
+                    "Área de cliente y app › Si has olvidado la contraseña"
+                ]
+            },
+            {
+                "pregunta": "Con el portátil en el salón no me llega el giga entero, ¿es normal?",
+                "encontrados": [
+                    "Tarjeta SIM y eSIM › Pérdida o robo del móvil",
+                    "Factura › Reclamar una factura",
+                    "Pagos y recibos devueltos › Si el recibo sigue sin pagar"
+                ]
+            },
+            {
+                "pregunta": "¿Puedo meter los móviles de mis hijos en mi contrato?",
+                "encontrados": [
+                    "Datos móviles y bonos › Compartir datos",
+                    "Datos móviles y bonos › Tarifa Ilimitada",
+                    "Tarjeta SIM y eSIM › Pérdida o robo del móvil"
+                ]
+            }
+        ]
+    },
+    "bge-m3": {
+        "preguntas": 60,
+        "entre_las_tres_primeras": 52,
+        "la_primera": 38,
+        "fallos": [
+            {
+                "pregunta": "Si bajo la velocidad de la fibra, ¿me empieza a contar otra vez el año?",
+                "encontrados": [
+                    "Averías de fibra › La fibra va lenta",
+                    "Mudanzas: llevar la fibra a otra casa › Coste del traslado",
+                    "Mudanzas: llevar la fibra a otra casa › La permanencia en una mudanza"
+                ]
+            },
+            {
+                "pregunta": "Si mi compañero de piso se queda con la fibra, ¿quién paga las facturas de antes?",
+                "encontrados": [
+                    "Factura › Primera factura",
+                    "Mudanzas: llevar la fibra a otra casa › Coste del traslado",
+                    "Tarifas de fibra › Alta e instalación"
+                ]
+            },
+            {
+                "pregunta": "¿Llega vuestra fibra a mi calle?",
+                "encontrados": [
+                    "Instalación de la fibra › Permisos de la comunidad de vecinos",
+                    "Instalación de la fibra › Si no se puede instalar",
+                    "Mudanzas: llevar la fibra a otra casa › Antes de pedir el traslado"
+                ]
+            },
+            {
+                "pregunta": "Este mes me han sobrado gigas, ¿los tengo el mes que viene?",
+                "encontrados": [
+                    "Datos móviles y bonos › Bonos de datos",
+                    "Router y wifi › Puntos de wifi Mesh",
+                    "Datos móviles y bonos › Cuándo se acaban los datos"
+                ]
+            },
+            {
+                "pregunta": "¿Qué día del mes me pasáis el cargo al banco?",
+                "encontrados": [
+                    "Pagos y recibos devueltos › Cambiar la cuenta bancaria",
+                    "Pagos y recibos devueltos › Si el banco devuelve un recibo",
+                    "Cambio de tarifa › Cuándo se aplica el cambio"
+                ]
+            },
+            {
+                "pregunta": "Me he arrepentido y me quedo con la compañía que tenía, ¿estoy a tiempo?",
+                "encontrados": [
+                    "Portabilidad: traer tu número a Tervalia › Permanencia con tu compañía actual",
+                    "Factura › Reclamar una factura",
+                    "Permanencia y bajas › Devolver el router"
+                ]
+            },
+            {
+                "pregunta": "Acabo de llegar a Japón y no tengo datos",
+                "encontrados": [
+                    "Roaming › Barcos y aviones",
+                    "Cobertura › Si no tienes cobertura móvil en casa",
+                    "Datos móviles y bonos › Tarifa Ilimitada"
+                ]
+            },
+            {
+                "pregunta": "¿Puedo usar mi propio router en lugar del vuestro?",
+                "encontrados": [
+                    "Mudanzas: llevar la fibra a otra casa › El router en la casa nueva",
+                    "Router y wifi › Wifi para invitados",
+                    "Router y wifi › Dónde colocar el router"
+                ]
+            }
+        ]
+    }
+}

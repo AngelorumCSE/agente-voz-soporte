@@ -1,55 +1,168 @@
-# Preguntas para medir la búsqueda.
+# Preguntas para medir la búsqueda: lo que diría un cliente, sin copiar las palabras de la documentación.
 #
-# Están escritas como las diría un cliente por teléfono, sin copiar las palabras de la
-# documentación. En «con_respuesta», «pagina» es el archivo de docs_empresa/ que contiene la
-# respuesta. Las de «sin_respuesta» tratan temas que la documentación deja fuera a propósito:
-# ahí lo correcto es que el agente ofrezca abrir una incidencia.
+# «respuesta» es el apartado de docs_empresa/ que la contesta, con el título de la página delante. Si lo
+# dicen dos apartados, están los dos y vale cualquiera.
 
-con_respuesta:
-  - pregunta: ¿Cuánto me cuesta al mes la fibra de seiscientos megas?
-    pagina: tarifas-fibra
-  - pregunta: Me voy una semana a Nueva York, ¿qué me sale más barato para tener internet allí?
-    pagina: roaming
-  - pregunta: ¿Cómo cambio la clave del wifi de casa?
-    pagina: router-y-wifi
-  - pregunta: Si quito la fibra antes de que pase un año, ¿me cobráis algo?
-    pagina: permanencia-y-bajas
-  - pregunta: ¿Cuánto tarda en pasarse mi número desde mi compañía de ahora?
-    pagina: portabilidad
-  - pregunta: El banco me ha devuelto el recibo de este mes, ¿qué tengo que hacer?
-    pagina: pagos-y-recibos-devueltos
-  - pregunta: Tengo una lucecita roja en el router donde pone LOS
-    pagina: averias-fibra
-  - pregunta: ¿Qué día del mes me pasáis el cargo al banco?
-    pagina: factura
-  - pregunta: Se me han acabado los gigas, ¿puedo comprar más?
-    pagina: datos-y-bonos
-  - pregunta: ¿Hasta qué hora puedo escribiros por el chat?
-    pagina: horarios-y-canales
-  - pregunta: Quiero poner el contrato a nombre de mi hija
-    pagina: cambio-de-titular
-  - pregunta: ¿Llega vuestra fibra a mi calle?
-    pagina: cobertura
-  - pregunta: Me han robado el móvil, ¿cómo bloqueo la línea?
-    pagina: sim-y-esim
-  - pregunta: Quiero subirme a una tarifa de móvil con más datos, ¿cuándo se nota el cambio?
-    pagina: cambio-de-tarifa
-  - pregunta: Me cambio de piso el mes que viene, ¿me podéis llevar internet?
-    pagina: mudanzas
-  - pregunta: No me acuerdo de la contraseña para entrar en la aplicación
-    pagina: area-de-cliente
-  - pregunta: ¿Cuánto cuesta llamar a Marruecos desde aquí?
-    pagina: llamadas-internacionales
-  - pregunta: ¿Cuántos días tarda el técnico en venir a ponerme la fibra?
-    pagina: instalacion-fibra
-  - pregunta: ¿Me hacéis algún descuento si tengo con vosotros la fibra y el móvil?
-    pagina: tarifas-movil
-  - pregunta: El móvil me pide el PUK y no sé dónde está
-    pagina: sim-y-esim
+# Área de cliente y app
+- pregunta: No me acuerdo de la contraseña para entrar en la aplicación
+  respuesta: [Área de cliente y app › Si has olvidado la contraseña]
+- pregunta: He estrenado móvil y al entrar en la aplicación me pide un código, ¿por qué?
+  respuesta: [Área de cliente y app › Verificación en dos pasos]
+- pregunta: Me ha escrito uno que dice que es de Tervalia y me pide la contraseña, ¿sois vosotros?
+  respuesta: [Área de cliente y app › Seguridad de la cuenta]
 
-sin_respuesta:
-  - ¿Tenéis paquetes de televisión con el fútbol?
-  - ¿Me podéis asegurar el móvil por si se me rompe la pantalla?
-  - Quiero comprarme un móvil nuevo y pagarlo a plazos
-  - ¿Tenéis tarifas especiales para mi negocio?
-  - ¿Vendéis tarjetas de prepago para mi abuela?
+# Averías de fibra
+- pregunta: Tengo una lucecita roja en el router donde pone LOS
+  respuesta: [Averías de fibra › Las luces del router, Averías de fibra › Pasos para solucionar una avería]
+- pregunta: Contraté un giga y me llegan cien megas, ¿qué hago?
+  respuesta: [Averías de fibra › La fibra va lenta]
+- pregunta: Llevo cuatro días sin internet, ¿me vais a devolver algo de dinero?
+  respuesta: [Averías de fibra › Compensación por averías largas]
+- pregunta: ¿Me cobráis si tiene que venir alguien a mirar por qué no funciona?
+  respuesta: [Averías de fibra › Qué pasa al abrir una incidencia de avería]
+
+# Cambio de tarifa
+- pregunta: Quiero subirme a una tarifa de móvil con más datos, ¿cuándo se nota el cambio?
+  respuesta: [Cambio de tarifa › Cuándo se aplica el cambio]
+- pregunta: ¿Tengo que pagar algo por pasarme a otra tarifa?
+  respuesta: [Cambio de tarifa › Cómo cambiar de tarifa]
+- pregunta: Si bajo la velocidad de la fibra, ¿me empieza a contar otra vez el año?
+  respuesta: [Cambio de tarifa › Cambio de tarifa y permanencia]
+
+# Cambio de titular
+- pregunta: Quiero poner el contrato a nombre de mi hija
+  respuesta: [Cambio de titular › Requisitos, Cambio de titular › Pasos para cambiar el titular]
+- pregunta: Mi padre ha muerto y la línea está a su nombre, ¿qué tenemos que hacer?
+  respuesta: [Cambio de titular › Cambio de titular por fallecimiento]
+- pregunta: Si mi compañero de piso se queda con la fibra, ¿quién paga las facturas de antes?
+  respuesta: [Cambio de titular › Qué pasa con la permanencia y el router]
+
+# Cobertura
+- pregunta: ¿Llega vuestra fibra a mi calle?
+  respuesta: [Cobertura › Cobertura de fibra]
+- pregunta: En mi casa casi no hay señal y se me cortan las llamadas
+  respuesta: [Cobertura › Si no tienes cobertura móvil en casa, Cobertura › Llamadas por wifi]
+- pregunta: ¿Dónde miro si hay 5G en mi pueblo?
+  respuesta: [Cobertura › Cobertura móvil]
+
+# Datos móviles y bonos
+- pregunta: Se me han acabado los gigas, ¿puedo comprar más?
+  respuesta: [Datos móviles y bonos › Bonos de datos, Datos móviles y bonos › Cómo comprar un bono]
+- pregunta: Este mes me han sobrado gigas, ¿los tengo el mes que viene?
+  respuesta: [Datos móviles y bonos › Los datos que no gastas]
+- pregunta: ¿Puedo darle internet al portátil con el móvil?
+  respuesta: [Datos móviles y bonos › Compartir datos]
+
+# Factura
+- pregunta: ¿Qué día del mes me pasáis el cargo al banco?
+  respuesta: [Factura › Cuándo se emite y se cobra la factura]
+- pregunta: Me habéis cobrado de más este mes y no estoy de acuerdo
+  respuesta: [Factura › Reclamar una factura]
+- pregunta: Necesito los recibos del año pasado para mi gestor
+  respuesta: [Factura › Dónde ver las facturas]
+
+# Horarios y canales de atención
+- pregunta: ¿Hasta qué hora puedo escribiros por el chat?
+  respuesta: [Horarios y canales de atención › Canales de atención]
+- pregunta: ¿Tenéis alguna tienda en Málaga donde me atienda una persona?
+  respuesta: [Horarios y canales de atención › Teléfono y tiendas]
+- pregunta: La semana pasada abrí una incidencia, ¿cómo va?
+  respuesta: [Horarios y canales de atención › Estado de una incidencia]
+
+# Instalación de la fibra
+- pregunta: ¿Cuántos días tarda el técnico en venir a ponerme la fibra?
+  respuesta: [Instalación de la fibra › Cita con el técnico]
+- pregunta: El jueves no voy a estar en casa cuando venga el instalador, ¿puede venir otro día?
+  respuesta: [Instalación de la fibra › Cambiar la cita]
+- pregunta: ¿Vais a tener que hacer agujeros en la pared?
+  respuesta: [Instalación de la fibra › Qué hace el técnico]
+
+# Llamadas internacionales y números especiales
+- pregunta: ¿Cuánto cuesta llamar a Marruecos desde aquí?
+  respuesta: [Llamadas internacionales y números especiales › Llamar desde España a otros países]
+- pregunta: ¿Me cobran si llamo a un 902?
+  respuesta: [Llamadas internacionales y números especiales › Números 901 y 902]
+- pregunta: Quiero llamar a un 905 para votar en un concurso y no me deja
+  respuesta: [Llamadas internacionales y números especiales › Números de tarificación adicional]
+
+# Mudanzas
+- pregunta: Me cambio de piso el mes que viene, ¿me podéis llevar internet?
+  respuesta:
+    - "Mudanzas: llevar la fibra a otra casa › Cómo pedir el traslado"
+    - "Mudanzas: llevar la fibra a otra casa › Antes de pedir el traslado"
+- pregunta: ¿Cuánto me cuesta llevarme la fibra al piso nuevo?
+  respuesta: ["Mudanzas: llevar la fibra a otra casa › Coste del traslado"]
+- pregunta: Me voy a vivir a un pueblo donde no llegáis, ¿tengo que pagar por darme de baja?
+  respuesta:
+    - "Mudanzas: llevar la fibra a otra casa › Si no hay cobertura en la nueva dirección"
+    - Permanencia y bajas › Cuándo no se paga penalización
+
+# Pagos y recibos devueltos
+- pregunta: El banco me ha devuelto el recibo de este mes, ¿qué tengo que hacer?
+  respuesta: [Pagos y recibos devueltos › Si el banco devuelve un recibo]
+- pregunta: He cambiado de banco, ¿cómo os doy el número de cuenta nuevo?
+  respuesta: [Pagos y recibos devueltos › Cambiar la cuenta bancaria]
+- pregunta: Se me pasó pagar y me he quedado sin línea
+  respuesta: [Pagos y recibos devueltos › Si el recibo sigue sin pagar]
+
+# Permanencia y bajas
+- pregunta: Si quito la fibra antes de que pase un año, ¿me cobráis algo?
+  respuesta: [Permanencia y bajas › Cuánto cuesta darse de baja antes de tiempo]
+- pregunta: Ya no quiero seguir con vosotros, ¿qué tengo que hacer?
+  respuesta: [Permanencia y bajas › Cómo darse de baja]
+- pregunta: ¿Qué hago con el aparato de internet cuando me vaya?
+  respuesta: [Permanencia y bajas › Devolver el router]
+
+# Portabilidad
+- pregunta: ¿Cuánto tarda en pasarse mi número desde mi compañía de ahora?
+  respuesta: ["Portabilidad: traer tu número a Tervalia › Cuánto tarda la portabilidad"]
+- pregunta: Me he arrepentido y me quedo con la compañía que tenía, ¿estoy a tiempo?
+  respuesta: ["Portabilidad: traer tu número a Tervalia › Cancelar la portabilidad"]
+- pregunta: Me dicen que no se puede pasar mi número porque la línea está a nombre de mi mujer
+  respuesta: ["Portabilidad: traer tu número a Tervalia › Si la portabilidad se rechaza"]
+
+# Roaming
+- pregunta: Me voy una semana a Nueva York, ¿qué me sale más barato para tener internet allí?
+  respuesta: ["Roaming › Zona 1: Reino Unido, Suiza, Andorra, Estados Unidos y Canadá"]
+- pregunta: Me voy de vacaciones a Italia, ¿me cobráis algo por usar el móvil?
+  respuesta: [Roaming › Roaming en la Unión Europea]
+- pregunta: Acabo de llegar a Japón y no tengo datos
+  respuesta: [Roaming › Roaming fuera de la Unión Europea]
+- pregunta: ¿Cuánto vale llamar desde un crucero?
+  respuesta: [Roaming › Barcos y aviones]
+
+# Router y wifi
+- pregunta: ¿Cómo cambio la clave del wifi de casa?
+  respuesta: [Router y wifi › Cambiar el nombre o la contraseña del wifi]
+- pregunta: En la habitación del fondo no llega el wifi
+  respuesta: [Router y wifi › Puntos de wifi Mesh, Router y wifi › Dónde colocar el router]
+- pregunta: Vienen amigos a casa y no quiero darles mi clave
+  respuesta: [Router y wifi › Wifi para invitados]
+- pregunta: ¿Puedo usar mi propio router en lugar del vuestro?
+  respuesta: [Router y wifi › El router de Tervalia]
+
+# Tarjeta SIM y eSIM
+- pregunta: Me han robado el móvil, ¿cómo bloqueo la línea?
+  respuesta: [Tarjeta SIM y eSIM › Pérdida o robo del móvil]
+- pregunta: El móvil me pide el PUK y no sé dónde está
+  respuesta: [Tarjeta SIM y eSIM › PIN y PUK]
+- pregunta: Se me ha roto la tarjeta del móvil, ¿me mandáis otra?
+  respuesta: [Tarjeta SIM y eSIM › Duplicado de SIM]
+
+# Tarifas de fibra
+- pregunta: ¿Cuánto me cuesta al mes la fibra de seiscientos megas?
+  respuesta: [Tarifas de fibra › Precios de la fibra]
+- pregunta: ¿Con la fibra me ponéis también un teléfono fijo?
+  respuesta: [Tarifas de fibra › Qué incluye la fibra]
+- pregunta: Con el portátil en el salón no me llega el giga entero, ¿es normal?
+  respuesta: [Tarifas de fibra › Velocidad real]
+
+# Tarifas de móvil
+- pregunta: ¿Me hacéis algún descuento si tengo con vosotros la fibra y el móvil?
+  respuesta:
+    - Tarifas de móvil › Descuento por tener fibra y móvil
+    - Tarifas de fibra › Descuento por tener también móvil
+- pregunta: ¿Qué tarifa de móvil tenéis con muchos gigas?
+  respuesta: [Tarifas de móvil › Precios de las tarifas de móvil]
+- pregunta: ¿Puedo meter los móviles de mis hijos en mi contrato?
+  respuesta: [Tarifas de móvil › Varias líneas]

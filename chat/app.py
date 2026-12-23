@@ -2,7 +2,7 @@
 
     GET  /        la página (carpeta pagina/)
     GET  /salud   para saber si está en marcha
-    POST /chat    la conversación hasta ahora; responde con el siguiente mensaje
+    POST /chat    recibe la conversación hasta ahora y contesta con el siguiente mensaje
 
 El servidor no guarda nada. El navegador manda la conversación entera cada vez, y al cerrar la
 página se pierde.
@@ -19,7 +19,7 @@ from langgraph.errors import GraphRecursionError
 from openai import OpenAIError, RateLimitError
 from pydantic import BaseModel, Field
 
-from asistente import cargar_documentacion, crear_asistente, crear_modelo
+from asistente import crear_asistente, crear_modelo
 
 
 class Mensaje(BaseModel):
@@ -34,20 +34,14 @@ class Conversacion(BaseModel):
 
 class Respuesta(BaseModel):
     texto: str
-    fuentes: list[str]  # los apartados de la documentación que ha leído para contestar
+    fuentes: list[str]  # los apartados de la documentación que ha encontrado
     incidencia: str | None  # el número, si ha abierto una
 
 
 @cache
 def preparar_asistente():
     """Se crea en la primera petición y se reutiliza en las demás."""
-    return crear_asistente(crear_modelo(), cargar_documentacion())
-
-
-def limpiar(texto: str) -> str:
-    """Quita lo que no es para el cliente: los asteriscos de las negritas, porque la página enseña
-    texto normal, y unas marcas como «<|channel>thought» que a veces se le escapan al modelo."""
-    return re.sub(r"<\|?channel\|?>(thought)?|\*\*", "", texto).strip()
+    return crear_asistente(crear_modelo())
 
 
 app = FastAPI(title="Chat de soporte de Tervalia", version="1.0.0")
@@ -59,16 +53,20 @@ def salud() -> dict:
 
 
 @app.post("/chat")
-def chat(conversacion: Conversacion, asistente: Annotated[object, Depends(preparar_asistente)]) -> Respuesta:
+def chat(
+    conversacion: Conversacion, asistente: Annotated[object, Depends(preparar_asistente)]
+) -> Respuesta:
     """Contesta al último mensaje del cliente."""
     enviados = [mensaje.model_dump() for mensaje in conversacion.mensajes]
     try:
         # recursion_limit corta al agente si se queda dando vueltas entre herramientas
         resultado = asistente.invoke({"messages": enviados}, {"recursion_limit": 12})
     except RateLimitError as error:
-        raise HTTPException(429, "Se ha acabado la cuota gratuita de hoy. Vuelve mañana.") from error
+        raise HTTPException(
+            429, "Se ha acabado la cuota gratuita de hoy. Vuelve mañana."
+        ) from error
     except (OpenAIError, GraphRecursionError) as error:
-        raise HTTPException(503, "El asistente no responde ahora mismo. Prueba otra vez.") from error
+        raise HTTPException(503, "El asistente no responde. Prueba otra vez.") from error
 
     # LangChain devuelve la conversación entera. Lo nuevo es lo que va detrás de lo que se envió
     nuevos = resultado["messages"][len(enviados) :]
@@ -81,8 +79,14 @@ def chat(conversacion: Conversacion, asistente: Annotated[object, Depends(prepar
             incidencia = mensaje.artifact or incidencia
     texto = limpiar(nuevos[-1].text)
     if not texto:  # el modelo ha terminado sin decir nada
-        raise HTTPException(503, "El asistente no responde ahora mismo. Prueba otra vez.")
+        raise HTTPException(503, "El asistente no responde. Prueba otra vez.")
     return Respuesta(texto=texto, fuentes=fuentes, incidencia=incidencia)
+
+
+def limpiar(texto: str) -> str:
+    """Quita lo que no es para el cliente: los asteriscos de las negritas, porque la página enseña
+    texto normal, y unas marcas como «<|channel>thought» que a veces se le escapan al modelo."""
+    return re.sub(r"<\|?channel\|?>(thought)?|\*\*", "", texto).strip()
 
 
 app.frontend("/", directory=Path(__file__).parent / "pagina")

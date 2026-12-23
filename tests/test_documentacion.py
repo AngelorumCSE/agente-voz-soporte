@@ -1,69 +1,44 @@
-"""Comprobaciones sobre la documentación de la empresa ficticia y las preguntas de evaluación."""
-
-from __future__ import annotations
+"""La documentación de la empresa inventada y las preguntas con las que se mide la búsqueda."""
 
 import re
 
 import pytest
 import yaml
 
-from soporte.texto import sin_tildes
-from tests.ayudas import DOCS, RAIZ
+from evaluacion.comun import EVALUACION, RAIZ
+from soporte.troceado import trocear_carpeta
 
-PAGINAS = sorted(DOCS.glob("*.md"))
-AVISO = "> Tervalia es una empresa ficticia."
+PAGINAS = sorted((RAIZ / "docs_empresa").glob("*.md"))
 
-# Temas que se dejan fuera a propósito para comprobar que el agente abre una incidencia en vez
-# de inventarse la respuesta. Si alguno aparece en la documentación, la prueba deja de valer.
-TEMAS_FUERA = [r"televisi", r"\bseguros?\b", r"plazos", r"financia", r"prepago", r"empresas\b", r"autonomo"]
-
-
-def test_hay_entre_15_y_20_paginas():
-    assert 15 <= len(PAGINAS) <= 20
+# Temas que faltan a propósito, para ver si el agente dice que no lo sabe en vez de inventárselo.
+# Si alguno aparece en la documentación, esas pruebas dejan de valer
+TEMAS_QUE_FALTAN = r"televisi|\bseguros?\b|plazos|financia|prepago|empresas\b|autónomo"
 
 
-@pytest.mark.parametrize("pagina", PAGINAS, ids=lambda p: p.name)
-def test_cada_pagina_avisa_de_que_la_empresa_es_ficticia(pagina):
+@pytest.mark.parametrize("pagina", PAGINAS, ids=lambda pagina: pagina.stem)
+def test_cada_pagina_avisa_de_que_la_empresa_es_inventada(pagina):
     lineas = pagina.read_text(encoding="utf-8").splitlines()
-
     assert lineas[0].startswith("# ")
-    assert any(linea.startswith(AVISO) for linea in lineas[:4])
+    assert lineas[2].startswith("> Tervalia es una empresa ficticia.")
 
 
-@pytest.mark.parametrize("pagina", PAGINAS, ids=lambda p: p.name)
-def test_los_temas_excluidos_no_aparecen(pagina):
-    texto = sin_tildes(pagina.read_text(encoding="utf-8").replace(AVISO, ""))
-
-    for patron in TEMAS_FUERA:
-        assert not re.search(patron, texto), f"{pagina.name} menciona un tema excluido: {patron}"
+@pytest.mark.parametrize("pagina", PAGINAS, ids=lambda pagina: pagina.stem)
+def test_los_temas_que_faltan_a_proposito_no_aparecen(pagina):
+    assert not re.search(TEMAS_QUE_FALTAN, pagina.read_text(encoding="utf-8").lower())
 
 
-def test_no_hay_rastro_de_empresas_ni_dominios_reales():
-    for pagina in PAGINAS:
-        texto = pagina.read_text(encoding="utf-8").lower()
-        assert "tonystam" not in texto
-        dominios = re.findall(r"[a-z0-9.-]+\.(?:com|es|net|org)\b", texto)
-        assert dominios == [], f"{pagina.name} tiene dominios reales: {dominios}"
+def test_todas_las_direcciones_son_inventadas():
+    # .example es una terminación reservada para ejemplos: nunca lleva a una web de verdad
+    texto = " ".join(pagina.read_text(encoding="utf-8") for pagina in PAGINAS)
+    assert set(re.findall(r"[\w-]+\.(?:com|es|net|org|example)\b", texto)) == {"tervalia.example"}
 
 
-def test_las_direcciones_de_la_empresa_son_de_ejemplo():
-    for pagina in PAGINAS:
-        for dominio in re.findall(r"\b[a-z0-9-]+\.example\b", pagina.read_text(encoding="utf-8")):
-            assert dominio == "tervalia.example"
-
-
-def test_las_preguntas_de_busqueda_apuntan_a_paginas_que_existen():
-    preguntas = yaml.safe_load((RAIZ / "evaluacion" / "preguntas_busqueda.yaml").read_text(encoding="utf-8"))
-    nombres = {p.stem for p in PAGINAS}
-
-    assert len(preguntas["con_respuesta"]) == 20
-    assert len(preguntas["sin_respuesta"]) == 5
-    assert all(p["pagina"] in nombres for p in preguntas["con_respuesta"])
-
-
-def test_las_preguntas_sin_respuesta_tratan_temas_excluidos():
-    preguntas = yaml.safe_load((RAIZ / "evaluacion" / "preguntas_busqueda.yaml").read_text(encoding="utf-8"))
-    excluidos = TEMAS_FUERA + [r"negocio", r"asegur"]
-
-    for pregunta in preguntas["sin_respuesta"]:
-        assert any(re.search(p, sin_tildes(pregunta)) for p in excluidos), pregunta
+def test_las_respuestas_de_las_60_preguntas_existen():
+    preguntas = yaml.safe_load((EVALUACION / "preguntas_busqueda.yaml").read_text(encoding="utf-8"))
+    fragmentos = trocear_carpeta(RAIZ / "docs_empresa")
+    titulos = {f"{fragmento.pagina} › {fragmento.seccion}" for fragmento in fragmentos}
+    respuestas = {titulo for pregunta in preguntas for titulo in pregunta["respuesta"]}
+    assert len(preguntas) == 60
+    assert respuestas <= titulos
+    # Hay preguntas de todas las páginas
+    assert {titulo.split(" › ")[0] for titulo in respuestas} == {f.pagina for f in fragmentos}

@@ -1,119 +1,64 @@
-"""Rutas y utilidades que comparten los guiones de agente/ y evaluacion/."""
-
-from __future__ import annotations
+"""Carpetas y funciones pequeñas que comparten los programas de agente/ y evaluacion/."""
 
 import json
 import os
 import sys
 from pathlib import Path
-from typing import Any
 
+import requests
 import yaml
+from dotenv import load_dotenv
 
-RAIZ = Path(__file__).resolve().parent.parent
-CARPETA_AGENTE = RAIZ / "agente"
-CARPETA_EVALUACION = RAIZ / "evaluacion"
-CARPETA_RESULTADOS = CARPETA_EVALUACION / "resultados"  # una subcarpeta por versión del prompt
-# Los estados de una prueba que llegó a evaluar al agente. Los demás dicen por qué no llegó.
-EVALUADAS = ("passed", "failed")
+RAIZ = Path(__file__).resolve().parents[1]
+AGENTE = RAIZ / "agente"
+EVALUACION = RAIZ / "evaluacion"
+RESULTADOS = EVALUACION / "resultados"
 
-# Los guiones reutilizan el código de la API (el troceado, la búsqueda, la lectura del .env), que
-# está en backend/. Se añade esa carpeta a la ruta de Python para poder importarlo.
-if str(RAIZ / "backend") not in sys.path:
-    sys.path.insert(0, str(RAIZ / "backend"))
-
-from soporte.entorno import cargar_env  # noqa: E402
-
-__all__ = ["cargar_env"]  # se reexporta: los guiones lo importan desde aquí
+# El código de la API (el paquete «soporte») está en backend/, y Python no busca ahí por su cuenta
+sys.path.insert(0, str(RAIZ / "backend"))
 
 
-class FaltaAlgo(SystemExit):
-    """Para el guion con un mensaje que dice qué falta, sin la traza de Python."""
-
-    def __init__(self, mensaje: str) -> None:
-        super().__init__(f"\n{mensaje}\n")
+def leer_json(ruta: Path):
+    return json.loads(ruta.read_text(encoding="utf-8"))
 
 
-def leer_json(ruta: Path) -> Any:
-    return json.loads(Path(ruta).read_text(encoding="utf-8"))
-
-
-def escribir_json(ruta: Path, datos: Any, sangria: int = 2) -> None:
-    ruta = Path(ruta)
-    ruta.parent.mkdir(parents=True, exist_ok=True)
-    ruta.write_text(json.dumps(datos, ensure_ascii=False, indent=sangria) + "\n", encoding="utf-8")
+def escribir_json(ruta: Path, datos) -> None:
+    ruta.write_text(json.dumps(datos, ensure_ascii=False, indent=4) + "\n", encoding="utf-8")
 
 
 def variable(nombre: str) -> str:
-    """El valor de una variable de entorno (o del .env ya cargado). Si falta, para el guion."""
-    valor = os.environ.get(nombre, "").strip()
-    if not valor:
-        raise FaltaAlgo(f"Falta {nombre}. Ponla en el archivo .env (mira .env.example).")
-    return valor
+    """El valor de una variable del archivo .env. Si falta, el programa se para y lo dice."""
+    load_dotenv(RAIZ / ".env")
+    if not os.environ.get(nombre):
+        raise SystemExit(f"Falta {nombre} en el archivo .env (mira .env.example)")
+    return os.environ[nombre]
 
 
-def porcentaje(valor: float) -> str:
-    """Con un espacio antes del signo, como se escribe en español: «90 %»."""
-    return f"{round(valor * 100)} %"
+def leer_escenarios() -> list[dict]:
+    """Las 18 llamadas inventadas de escenarios.yaml."""
+    return yaml.safe_load((EVALUACION / "escenarios.yaml").read_text(encoding="utf-8"))
 
 
-def cargar_escenarios() -> list[dict[str, Any]]:
-    texto = (CARPETA_EVALUACION / "escenarios.yaml").read_text(encoding="utf-8")
-    return yaml.safe_load(texto)["escenarios"]
-
-
-def texto_prompt(version: str) -> str:
-    """El texto de agente/prompts/<versión>.md."""
-    ruta = CARPETA_AGENTE / "prompts" / f"{version}.md"
-    if not ruta.exists():
-        raise FaltaAlgo(f"No existe {ruta.relative_to(RAIZ)}")
-    return ruta.read_text(encoding="utf-8").strip()
-
-
-# agents.json, tools.json y tests.json son los registros de la CLI de ElevenLabs: cada entrada dice
-# dónde está la configuración y, una vez subida, su id en ElevenLabs.
-
-
-def ruta_config_agente() -> Path:
-    return CARPETA_AGENTE / leer_json(CARPETA_AGENTE / "agents.json")["agents"][0]["config"]
-
-
-def id_agente() -> str:
-    entrada = leer_json(CARPETA_AGENTE / "agents.json")["agents"][0]
-    if not entrada.get("id"):
-        raise FaltaAlgo(
-            "El agente aún no está en ElevenLabs. Súbelo con: python -m agente.preparar --publicar"
-        )
-    return entrada["id"]
-
-
-def herramientas() -> list[tuple[Path, str | None]]:
-    """Las herramientas de tools.json: la ruta de su configuración y su id (None si no se ha subido)."""
-    registro = leer_json(CARPETA_AGENTE / "tools.json")["tools"]
-    return [(CARPETA_AGENTE / entrada["config"], entrada.get("id")) for entrada in registro]
+def leer_prompt(version: str) -> str:
+    """Las instrucciones del agente en una versión, «v1» o «v2»."""
+    return (AGENTE / "prompts" / f"{version}.md").read_text(encoding="utf-8").strip()
 
 
 def ids_herramientas() -> dict[str, str]:
-    """El id de cada herramienta ya subida a ElevenLabs, por su nombre."""
-    return {leer_json(ruta)["name"]: id_ for ruta, id_ in herramientas() if id_}
+    """El identificador que le dio ElevenLabs a cada herramienta al subirla."""
+    herramientas = leer_json(AGENTE / "tools.json")["tools"]
+    return {Path(herramienta["config"]).stem: herramienta["id"] for herramienta in herramientas}
 
 
-def transcripcion(mensajes: list[dict[str, Any]]) -> str:
-    """Pasa los mensajes de una conversación de ElevenLabs a un texto que se lee de corrido.
-
-    Incluye las llamadas a las herramientas y lo que devolvieron, enteros: el juez necesita ver
-    los fragmentos de la documentación para saber si el agente se inventa algo.
-    """
-    lineas = []
-    for mensaje in mensajes:
-        quien = "Cliente" if mensaje.get("role") == "user" else "Agente"
-        for llamada in mensaje.get("tool_calls") or []:
-            lineas.append(f"[{quien} llama a {llamada.get('tool_name')} con {llamada.get('params_as_json')}]")
-        for resultado in mensaje.get("tool_results") or []:
-            error = " (error)" if resultado.get("is_error") else ""
-            lineas.append(
-                f"[Respuesta de {resultado.get('tool_name')}{error}: {resultado.get('result_value')}]"
-            )
-        if mensaje.get("message"):
-            lineas.append(f"{quien}: {mensaje['message']}")
-    return "\n".join(lineas)
+def pedir_a_elevenlabs(metodo: str, ruta: str, datos=None) -> dict:
+    """Una petición a la API de ElevenLabs, por ejemplo («GET», «/agents»)."""
+    respuesta = requests.request(
+        metodo,
+        "https://api.elevenlabs.io/v1/convai" + ruta,
+        json=datos,
+        headers={"xi-api-key": variable("ELEVENLABS_API_KEY")},
+        timeout=60,
+    )
+    if not respuesta.ok:
+        raise SystemExit(f"ElevenLabs responde {respuesta.status_code}: {respuesta.text[:500]}")
+    return respuesta.json()

@@ -1,10 +1,5 @@
-"""Pruebas del chat de texto (carpeta chat/), sin salir a internet ni gastar cuota.
-
-El modelo es uno falso que contesta lo que se le dice en cada prueba, y los embeddings también
-son de mentira. Lo demás es lo que se publica: las herramientas, LangChain y la API.
-"""
-
-from __future__ import annotations
+"""El chat de texto, con un modelo falso que contesta lo que se decide en cada prueba. También los
+embeddings son de mentira. Lo demás es lo que se publica: las herramientas, LangChain y la API."""
 
 import json
 
@@ -17,9 +12,8 @@ from langchain_core.messages import AIMessage, HumanMessage
 from langchain_core.vectorstores import InMemoryVectorStore
 from openai import APIConnectionError, RateLimitError
 
+import asistente
 from app import app, limpiar, preparar_asistente
-from asistente import INDICE, crear_asistente, crear_modelo
-from evaluacion.medir_busqueda import buscador_chat
 from indexar import leer_documentacion
 
 
@@ -43,18 +37,23 @@ def usar_herramienta(nombre: str, **datos) -> AIMessage:
 
 @pytest.fixture(scope="session")
 def documentacion() -> InMemoryVectorStore:
-    return InMemoryVectorStore.from_documents(leer_documentacion(), DeterministicFakeEmbedding(size=32))
+    embeddings = DeterministicFakeEmbedding(size=32)
+    return InMemoryVectorStore.from_documents(leer_documentacion(), embeddings)
 
 
 @pytest.fixture
-def conversar(documentacion):
-    """Una función que manda mensajes al chat, con las respuestas del modelo ya decididas."""
+def conversar(documentacion, monkeypatch):
+    """Manda mensajes al chat, con las respuestas del modelo ya decididas. Los mensajes son del
+    cliente y del asistente, por turnos."""
+    monkeypatch.setattr(asistente, "cargar_documentacion", lambda: documentacion)
 
     def enviar(respuestas, *textos: str):
         modelo = ModeloFalso(messages=iter(respuestas), recibido=[])
-        app.dependency_overrides[preparar_asistente] = lambda: crear_asistente(modelo, documentacion)
-        roles = ["user", "assistant"] * len(textos)
-        mensajes = [{"role": rol, "content": texto} for rol, texto in zip(roles, textos)]
+        app.dependency_overrides[preparar_asistente] = lambda: asistente.crear_asistente(modelo)
+        mensajes = [
+            {"role": "assistant" if turno % 2 else "user", "content": texto}
+            for turno, texto in enumerate(textos)
+        ]
         return TestClient(app).post("/chat", json={"mensajes": mensajes}), modelo
 
     yield enviar
@@ -78,8 +77,8 @@ def test_busca_en_la_documentacion_y_contesta(conversar):
     assert encontrado.type == "tool"
 
 
-def test_al_modelo_le_llega_la_pagina_entera(conversar, monkeypatch, documentacion):
-    zona_1 = [d for d in leer_documentacion() if d.id.startswith("roaming#zona-1")]
+def test_al_modelo_le_llega_la_pagina_entera(conversar, monkeypatch):
+    zona_1 = [d for d in leer_documentacion() if d.id.startswith("Roaming › Zona 1")]
     monkeypatch.setattr(InMemoryVectorStore, "similarity_search", lambda *args, **kwargs: zona_1)
     respuesta, modelo = conversar(
         [usar_herramienta("buscar_documentacion", pregunta="¿Y en Nueva York?"), AIMessage("10 €")],
@@ -95,13 +94,6 @@ def test_quita_del_texto_las_negritas_y_las_marcas_del_modelo():
     assert limpiar("<|channel>thought<|channel><channel|>Son **10 €** ") == "Son 10 €"
 
 
-def test_la_busqueda_del_chat_se_mide_igual_que_las_otras(monkeypatch, documentacion):
-    monkeypatch.setattr("asistente.cargar_documentacion", lambda: documentacion)
-    encontradas = buscador_chat()("¿Cuánto cuesta la fibra?")
-    assert len(encontradas) == 3
-    assert all(not pagina.endswith(".md") and -1 <= parecido <= 1.001 for pagina, parecido in encontradas)
-
-
 @pytest.mark.parametrize(
     ("contacto", "mensajes", "se_abre"),
     [
@@ -114,7 +106,9 @@ def test_la_busqueda_del_chat_se_mide_igual_que_las_otras(monkeypatch, documenta
         ("", ["No va la fibra", "¿Abro una incidencia?", "Sí"], False),
     ],
 )
-def test_la_incidencia_necesita_contacto_y_resumen_confirmado(conversar, contacto, mensajes, se_abre):
+def test_la_incidencia_necesita_contacto_y_resumen_confirmado(
+    conversar, contacto, mensajes, se_abre
+):
     pedida = usar_herramienta(
         "abrir_incidencia", resumen="No va la fibra", categoria="averia", contacto=contacto
     )
@@ -127,8 +121,11 @@ def test_la_incidencia_necesita_contacto_y_resumen_confirmado(conversar, contact
 def test_los_mensajes_sin_texto_se_mandan_vacios_y_no_como_none(monkeypatch):
     monkeypatch.setenv("CLOUDFLARE_CUENTA", "cuenta")
     monkeypatch.setenv("CLOUDFLARE_CLAVE", "clave")
-    conversacion = [HumanMessage("Hola"), usar_herramienta("buscar_documentacion", pregunta="¿Precio?")]
-    enviado = crear_modelo()._get_request_payload(conversacion)["messages"]
+    conversacion = [
+        HumanMessage("Hola"),
+        usar_herramienta("buscar_documentacion", pregunta="¿Precio?"),
+    ]
+    enviado = asistente.crear_modelo()._get_request_payload(conversacion)["messages"]
     assert [mensaje["content"] for mensaje in enviado] == ["Hola", ""]
 
 
@@ -159,12 +156,14 @@ def test_no_admite_conversaciones_raras(conversar, mensajes):
 @pytest.mark.parametrize(
     ("fallo", "codigo"), [("cuota", 429), ("conexion", 503), ("bucle", 503), ("vacio", 503)]
 )
-def test_cuando_el_modelo_falla_lo_explica(conversar, documentacion, fallo, codigo):
+def test_cuando_el_modelo_falla_lo_explica(conversar, fallo, codigo):
     peticion = httpx2.Request("POST", "https://cloudflare.prueba")
 
     def respuestas():
         if fallo == "cuota":
-            raise RateLimitError("sin cuota", response=httpx2.Response(429, request=peticion), body=None)
+            raise RateLimitError(
+                "sin cuota", response=httpx2.Response(429, request=peticion), body=None
+            )
         if fallo == "conexion":
             raise APIConnectionError(request=peticion)
         if fallo == "vacio":
@@ -183,8 +182,8 @@ def test_la_pagina_y_la_salud():
     assert cliente.get("/salud").json() == {"estado": "ok"}
 
 
-@pytest.mark.skipif(not INDICE.exists(), reason="todavía no se ha creado chat/indice.json")
 def test_el_indice_esta_al_dia():
     # Si cambia la documentación hay que repetir «python chat/indexar.py»
-    guardados = {id_: d["text"] for id_, d in json.loads(INDICE.read_text(encoding="utf-8")).items()}
-    assert guardados == {d.id: d.page_content for d in leer_documentacion()}
+    indice = json.loads(asistente.INDICE.read_text(encoding="utf-8"))
+    guardados = {id_: apartado["text"] for id_, apartado in indice.items()}
+    assert guardados == {apartado.id: apartado.page_content for apartado in leer_documentacion()}

@@ -1,75 +1,49 @@
-"""Validación de lo que llega a la API. Lo que no cumple se rechaza con un error 400."""
+"""Revisa los datos que manda el agente antes de usarlos.
 
-from __future__ import annotations
+El agente es un modelo de lenguaje y puede equivocarse. Si un dato no vale, la API le dice qué falla
+y él puede volver a pedírselo al cliente.
+"""
 
 import re
-from typing import Any
 
-from .incidencias import CATEGORIAS, Incidencia
-
-# Longitud mínima y máxima de cada campo de texto, en caracteres.
-LIMITES = {"pregunta": (3, 300), "resumen": (10, 1000), "contacto": (5, 120)}
-
-_CORREO = re.compile(r"^[^@\s]+@[^@\s]+\.[a-z]{2,}$")  # algo@algo.algo
-_TELEFONO = re.compile(r"^\+?\d{9,15}$")  # de 9 a 15 cifras, con un + delante si se quiere
+# Las categorías y los límites también están escritos en agente/tool_configs/, que es donde los lee
+# el agente. tests/test_agente.py comprueba que coinciden
+CATEGORIAS = ("averia", "factura", "contrato", "consulta", "reclamacion", "otro")
+LIMITES = {"pregunta": (3, 300), "resumen": (10, 1000), "contacto": (5, 120)}  # en caracteres
 
 
-class ErrorDeEntrada(ValueError):
-    """Un dato que no vale. Lleva el campo que falla y el código HTTP con el que contestar."""
-
-    def __init__(self, mensaje: str, campo: str | None = None, estado: int = 400) -> None:
-        super().__init__(mensaje)
-        self.campo = campo
-        self.estado = estado
+class DatoNoValido(ValueError):
+    """El mensaje del error es lo que se le contesta al agente."""
 
 
-def validar_busqueda(datos: dict[str, Any]) -> str:
-    """Devuelve la pregunta de una petición a /buscar."""
-    _solo_estos_campos(datos, {"pregunta"})
-    return _texto(datos, "pregunta")
+def validar_pregunta(datos: dict) -> str:
+    return leer_texto(datos, "pregunta")
 
 
-def validar_incidencia(datos: dict[str, Any]) -> Incidencia:
-    """Devuelve la incidencia de una petición a /incidencias."""
-    _solo_estos_campos(datos, {"resumen", "categoria", "contacto"})
-    resumen = _texto(datos, "resumen")
-    categoria = str(datos.get("categoria", "")).strip().lower()
-    if categoria not in CATEGORIAS:
-        raise ErrorDeEntrada(f"Categoría no válida. Usa una de estas: {', '.join(CATEGORIAS)}", "categoria")
-    contacto = normalizar_contacto(_texto(datos, "contacto"))
-    return Incidencia(resumen, categoria, contacto)
+def validar_incidencia(datos: dict) -> dict:
+    if datos.get("categoria") not in CATEGORIAS:
+        raise DatoNoValido(f"La categoría tiene que ser una de estas: {', '.join(CATEGORIAS)}")
+    return {
+        "resumen": leer_texto(datos, "resumen"),
+        "categoria": datos["categoria"],
+        "contacto": limpiar_contacto(leer_texto(datos, "contacto")),
+    }
 
 
-def normalizar_contacto(texto: str) -> str:
-    """Acepta un correo o un teléfono y lo devuelve sin espacios.
+def leer_texto(datos: dict, campo: str) -> str:
+    texto = datos.get(campo)
+    minimo, maximo = LIMITES[campo]
+    if not isinstance(texto, str) or not minimo <= len(texto.strip()) <= maximo:
+        raise DatoNoValido(f"«{campo}» tiene que ser un texto de {minimo} a {maximo} caracteres")
+    return texto.strip()
 
-    Por voz es normal que el teléfono llegue con espacios o puntos: «600 12 34 56».
-    """
-    if "@" in texto:
-        correo = texto.replace(" ", "").lower()
-        if not _CORREO.match(correo):
-            raise ErrorDeEntrada("El correo de contacto no parece válido", "contacto")
+
+def limpiar_contacto(texto: str) -> str:
+    """Acepta un correo o un teléfono, y le quita los espacios: «600 12 34 56» -> «600123456»."""
+    correo = texto.replace(" ", "").lower()
+    if re.fullmatch(r"[^@]+@[^@]+\.[a-z]{2,}", correo):
         return correo
     telefono = re.sub(r"[\s.()-]", "", texto)
-    if not _TELEFONO.match(telefono):
-        raise ErrorDeEntrada("El contacto tiene que ser un correo electrónico o un teléfono", "contacto")
-    return telefono
-
-
-def _texto(datos: dict[str, Any], campo: str) -> str:
-    """El campo como texto, sin espacios repetidos y dentro de sus límites de longitud."""
-    valor = datos.get(campo)
-    if not isinstance(valor, str):
-        raise ErrorDeEntrada(f"Falta el campo «{campo}» o no es texto", campo)
-    valor = " ".join(valor.split())
-    minimo, maximo = LIMITES[campo]
-    if not minimo <= len(valor) <= maximo:
-        raise ErrorDeEntrada(f"«{campo}» tiene que tener entre {minimo} y {maximo} caracteres", campo)
-    return valor
-
-
-def _solo_estos_campos(datos: dict[str, Any], permitidos: set[str]) -> None:
-    """Rechaza los campos que no se esperan, para que un error de escritura no pase sin avisar."""
-    sobrantes = sorted(set(datos) - permitidos)
-    if sobrantes:
-        raise ErrorDeEntrada(f"Campos no admitidos: {', '.join(sobrantes)}", sobrantes[0])
+    if re.fullmatch(r"\+?\d{9,15}", telefono):
+        return telefono
+    raise DatoNoValido("El contacto tiene que ser un correo electrónico o un teléfono")

@@ -1,240 +1,134 @@
-"""Lanza las pruebas de ElevenLabs con una versión del prompt y guarda los resultados.
+"""Lanza las pruebas en ElevenLabs con una versión del prompt y guarda lo que pasa en cada una.
 
-    python -m evaluacion.lanzar_pruebas --prompt v1
-    python -m evaluacion.lanzar_pruebas --prompt v2 --tipo simulacion --escenario E07
-    python -m evaluacion.lanzar_pruebas --prompt v1 --rehacer   # rehace los archivos, sin gastar cuota
+    python -m evaluacion.lanzar_pruebas v2                                 # todas
+    python -m evaluacion.lanzar_pruebas v2 E02_simulacion E08_simulacion   # solo estas
 
-El prompt de la versión pedida sustituye al del agente solo durante esta ejecución, así se pueden
-comparar versiones sin tocar el agente publicado. Escribe en evaluacion/resultados/<versión>/:
+El prompt de esa versión sustituye al del agente mientras duran las pruebas. Así se prueba la v2
+sin tocar el agente publicado, que sigue con la suya.
 
-- pruebas.json: el resumen, una línea por prueba
-- conversaciones/: cada conversación entera, que luego leen el juez y quien etiqueta a mano
-- invocacion.json: la respuesta de ElevenLabs sin tocar, por si hace falta revisar algo
+En evaluacion/resultados/<versión>/ deja pruebas.json, con el resultado de cada prueba, y la carpeta
+conversaciones/, con lo que se dijo. Los resultados de las pruebas que no se lanzan esta vez se
+quedan como estaban.
 
-Cada ejecución gasta cuota de ElevenLabs, así que se lanza a mano y no en cada cambio.
+Cada simulación gasta unos 600 créditos, y ElevenLabs da 10.000 gratis al mes. Por eso se lanzan a
+mano y no en cada cambio del código.
 """
-
-from __future__ import annotations
 
 import argparse
 import json
-import re
 import time
-from datetime import datetime, timezone
-from typing import Any, Callable
+from pathlib import Path
 
 from evaluacion.comun import (
-    CARPETA_AGENTE,
-    CARPETA_RESULTADOS,
-    EVALUADAS,
-    RAIZ,
-    FaltaAlgo,
-    cargar_env,
+    AGENTE,
+    RESULTADOS,
     escribir_json,
-    id_agente,
     leer_json,
-    ruta_config_agente,
-    texto_prompt,
-    transcripcion,
-    variable,
+    leer_prompt,
+    pedir_a_elevenlabs,
 )
-from evaluacion.elevenlabs import ClienteElevenLabs
-
-TIPOS = {"simulation": "simulacion", "tool": "herramienta", "llm": "respuesta"}  # de ElevenLabs a aquí
-ESPERA = 10  # segundos entre una consulta y la siguiente
-LIMITE = 30 * 60  # si en media hora no han terminado, algo va mal
-# Lo que contesta ElevenLabs cuando una prueba no llega a ejecutarse porque se acabó la cuota.
-SIN_CREDITOS = "Insufficient credits"
-# Y lo que dice cuando no encuentra un parámetro en la llamada que hizo el agente.
-PARAMETRO_NO_ENCONTRADO = re.compile(r"Parameter path '([^']+)' not found")
 
 
-def pruebas_registradas() -> list[dict[str, Any]]:
-    """Las pruebas de tests.json que ya están en ElevenLabs (las que tienen id)."""
-    pruebas = []
-    for entrada in leer_json(CARPETA_AGENTE / "tests.json")["tests"]:
-        if entrada.get("id"):
-            nombre = leer_json(CARPETA_AGENTE / entrada["config"])["name"]  # «E07 simulacion: ...»
-            pruebas.append(
-                {
-                    "id": entrada["id"],
-                    "nombre": nombre,
-                    "escenario": nombre.split()[0],
-                    "tipo": TIPOS[entrada["type"]],
-                }
-            )
-    return pruebas
+def lanzar(pruebas: list[str], version: str) -> list[dict]:
+    """Lanza las pruebas, espera a que acaben y devuelve lo que cuenta ElevenLabs de cada una."""
+    agente = leer_json(AGENTE / "agents.json")["agents"][0]
+    # Se manda el bloque «prompt» entero y no solo el texto. Dentro van también el modelo y las
+    # herramientas, y sin ellas el agente no podría buscar
+    prompt = leer_json(AGENTE / agente["config"])["conversation_config"]["agent"]["prompt"]
+    prompt["prompt"] = leer_prompt(version)
 
-
-def prompt_de_la_version(version: str) -> dict[str, Any]:
-    """El bloque «prompt» de la configuración del agente, con el texto de la versión pedida.
-
-    Se manda el bloque entero, con el modelo, la temperatura y las herramientas: si solo se
-    mandara el texto y ElevenLabs sustituyera el bloque completo, el agente se quedaría sin
-    herramientas durante la prueba.
-    """
-    prompt = leer_json(ruta_config_agente())["conversation_config"]["agent"]["prompt"]
-    prompt["prompt"] = texto_prompt(version)
-    return prompt
-
-
-def esperar(
-    cliente: ClienteElevenLabs,
-    invocacion: dict[str, Any],
-    dormir: Callable[[float], None] = time.sleep,
-    reloj: Callable[[], float] = time.monotonic,
-) -> dict[str, Any]:
-    """Consulta la ejecución cada ESPERA segundos hasta que ninguna prueba queda pendiente."""
-    inicio = reloj()
-    while any(prueba.get("status") == "pending" for prueba in invocacion.get("test_runs", [])):
-        if reloj() - inicio > LIMITE:
-            raise FaltaAlgo(f"Las pruebas no han terminado en {LIMITE // 60} minutos")
-        dormir(ESPERA)
-        invocacion = cliente.invocacion(invocacion["id"])
-    return invocacion
-
-
-def parametros_enviados(ejecucion: dict[str, Any]) -> set[str]:
-    """Los nombres de los parámetros que mandó el agente en sus llamadas a herramientas."""
-    nombres: set[str] = set()
-    for mensaje in ejecucion.get("agent_responses") or []:
-        for llamada in mensaje.get("tool_calls") or []:
-            try:
-                nombres.update(json.loads(llamada.get("params_as_json") or "{}"))
-            except ValueError:
-                continue  # si ElevenLabs manda algo que no es JSON, esa llamada no cuenta
-    return nombres
-
-
-def estado_de(ejecucion: dict[str, Any]) -> str:
-    """passed o failed, o por qué la prueba no llegó a evaluar al agente.
-
-    - sin_creditos: ElevenLabs no la ejecutó porque se había acabado la cuota.
-    - error_de_prueba: ElevenLabs no encontró un parámetro que el agente sí mandó. Lo que falla
-      es cómo está escrita la prueba, no el agente.
-    """
-    razon = (ejecucion.get("condition_result") or {}).get("rationale") or {}
-    if razon.get("summary") == SIN_CREDITOS:
-        return "sin_creditos"
-    rutas = [PARAMETRO_NO_ENCONTRADO.search(mensaje) for mensaje in razon.get("messages") or []]
-    if rutas and all(rutas):
-        enviados = parametros_enviados(ejecucion)
-        # «body.categoria» es el parámetro «categoria» del cuerpo de la petición
-        if all(ruta.group(1).split(".")[-1] in enviados for ruta in rutas if ruta):
-            return "error_de_prueba"
-    return ejecucion.get("status")
-
-
-def guardar(
-    version: str, invocacion: dict[str, Any], pruebas: list[dict[str, Any]], fecha: str | None = None
-) -> list[dict[str, Any]]:
-    """Escribe los resultados en evaluacion/resultados/<versión>/ y devuelve el resumen."""
-    carpeta = CARPETA_RESULTADOS / version
-    por_id = {p["id"]: p for p in pruebas}
-    resumen = []
-    for ejecucion in invocacion.get("test_runs", []):
-        prueba = por_id.get(ejecucion.get("test_id"))
-        if not prueba:
-            continue  # una prueba que ya no está en tests.json
-        # El motivo es la explicación que da ElevenLabs de por qué pasa o falla.
-        motivo = ((ejecucion.get("condition_result") or {}).get("rationale") or {}).get("summary", "")
-        resumen.append(
-            {
-                "escenario": prueba["escenario"],
-                "tipo": prueba["tipo"],
-                "nombre": prueba["nombre"],
-                "estado": estado_de(ejecucion),  # passed, failed, sin_creditos o error_de_prueba
-                "motivo": motivo,
-                "creditos": ejecucion.get("credits_used"),
-            }
-        )
-        mensajes = ejecucion.get("agent_responses") or []
-        escribir_json(
-            carpeta / "conversaciones" / f"{prueba['escenario']}_{prueba['tipo']}.json",
-            {
-                "escenario": prueba["escenario"],
-                "tipo": prueba["tipo"],
-                "estado": estado_de(ejecucion),
-                "transcripcion": transcripcion(mensajes),
-                "mensajes": mensajes,
-            },
-        )
-    resumen.sort(key=lambda fila: (fila["escenario"], fila["tipo"]))
-    escribir_json(
-        carpeta / "pruebas.json",
+    ejecucion = pedir_a_elevenlabs(
+        "POST",
+        f"/agents/{agente['id']}/run-tests",
         {
-            "prompt": version,
-            "fecha": fecha or datetime.now(timezone.utc).isoformat(timespec="seconds"),
-            "invocacion": invocacion.get("id"),
-            "pruebas": resumen,
+            "tests": [{"test_id": prueba} for prueba in pruebas],
+            "agent_config_override": {"conversation_config": {"agent": {"prompt": prompt}}},
         },
     )
-    escribir_json(carpeta / "invocacion.json", invocacion)
-    return resumen
+    while any(prueba["status"] == "pending" for prueba in ejecucion["test_runs"]):
+        time.sleep(10)
+        ejecucion = pedir_a_elevenlabs("GET", f"/test-invocations/{ejecucion['id']}")
+    return ejecucion["test_runs"]
 
 
-def imprimir(resumen: list[dict[str, Any]]) -> None:
-    for fila in resumen:
-        estado = "superada" if fila["estado"] == "passed" else fila["estado"]
-        print(f"  {fila['escenario']} {fila['tipo']:<12} {estado}")
-    # Las que no llegaron a evaluar al agente no cuentan ni como superadas ni como falladas.
-    for tipo in sorted({fila["tipo"] for fila in resumen}):
-        del_tipo = [fila for fila in resumen if fila["tipo"] == tipo]
-        evaluadas = [fila for fila in del_tipo if fila["estado"] in EVALUADAS]
-        superadas = sum(fila["estado"] == "passed" for fila in evaluadas)
-        linea = f"{tipo}: {superadas} de {len(evaluadas)} superadas"
-        if len(evaluadas) < len(del_tipo):
-            linea += f" ({len(del_tipo) - len(evaluadas)} sin evaluar)"
-        print(linea)
-    creditos = sum(fila["creditos"] or 0 for fila in resumen)
-    if creditos:
-        print(f"Créditos gastados: {creditos}")
+def leer_resultado(prueba: dict) -> tuple[str, list[str]]:
+    """Si se ha superado o no, y las explicaciones que da ElevenLabs."""
+    motivo = prueba["condition_result"]["rationale"]
+    if motivo["summary"] == "Insufficient credits":
+        return "sin cuota", []  # no llegó a hacerse, así que no cuenta como fallo
+    resultado = "superada" if prueba["status"] == "passed" else "fallada"
+    return resultado, motivo["messages"] or [motivo["summary"]]
 
 
-def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Lanza las pruebas de ElevenLabs")
-    parser.add_argument("--prompt", required=True, help="versión del prompt, por ejemplo v1")
-    parser.add_argument("--tipo", choices=sorted(TIPOS.values()), help="solo un tipo de prueba")
-    parser.add_argument("--escenario", action="append", help="solo estos escenarios (se puede repetir)")
-    parser.add_argument(
-        "--rehacer",
-        action="store_true",
-        help="vuelve a escribir los resultados desde invocacion.json, sin lanzar nada ni gastar cuota",
+def escribir_conversacion(mensajes: list[dict]) -> str:
+    """La conversación en Markdown, para leerla en GitHub como un chat."""
+    partes = []
+    for mensaje in mensajes:
+        if mensaje["message"]:
+            quien = "Cliente" if mensaje["role"] == "user" else "Agente"
+            partes.append(f"**{quien}:** {mensaje['message']}")
+        for llamada in mensaje["tool_calls"]:
+            datos = json.loads(llamada["params_as_json"])
+            datos.pop(
+                "system__message_to_speak", None
+            )  # la frase de «un momento», que ya ha salido
+            datos = json.dumps(datos, ensure_ascii=False)
+            partes.append(f"*Usa {llamada['tool_name']}* con `{datos}`")
+        for resultado in mensaje["tool_results"]:
+            texto = escribir_respuesta_de_la_api(resultado["result_value"])
+            # Va plegado, porque una búsqueda devuelve tres trozos largos de la documentación
+            partes.append(f"<details><summary>Lo que devuelve</summary>\n\n{texto}\n\n</details>")
+    return "\n\n".join(partes)
+
+
+def escribir_respuesta_de_la_api(texto: str) -> str:
+    """Si son fragmentos de la documentación, los pone uno debajo de otro."""
+    datos = json.loads(texto) if texto.startswith("{") else {}
+    if "fragmentos" not in datos:
+        return texto
+    return "\n\n".join(
+        f"**{f['pagina']}, {f['seccion']}** (parecido {f['parecido']})\n\n{f['texto']}"
+        for f in datos["fragmentos"]
     )
-    args = parser.parse_args(argv)
 
-    if args.rehacer:
-        carpeta = CARPETA_RESULTADOS / args.prompt
-        fecha = leer_json(carpeta / "pruebas.json").get("fecha")
-        invocacion = leer_json(carpeta / "invocacion.json")
-        imprimir(guardar(args.prompt, invocacion, pruebas_registradas(), fecha))
-        return 0
 
-    cargar_env(RAIZ / ".env")
-    cliente = ClienteElevenLabs(variable("ELEVENLABS_API_KEY"))
+def guardar(version: str, nombre: str, prueba: dict) -> None:
+    """Apunta el resultado en pruebas.json y escribe la conversación en su archivo."""
+    carpeta = RESULTADOS / version
+    (carpeta / "conversaciones").mkdir(parents=True, exist_ok=True)
+    resultado, motivos = leer_resultado(prueba)
 
-    # 1. Elegir las pruebas: todas las subidas, o solo las del tipo y los escenarios pedidos.
-    pruebas = [
-        p
-        for p in pruebas_registradas()
-        if (not args.tipo or p["tipo"] == args.tipo)
-        and (not args.escenario or p["escenario"] in args.escenario)
-    ]
-    if not pruebas:
-        raise FaltaAlgo("No hay pruebas que lanzar. ¿Las has subido con elevenlabs tests push?")
+    ruta = carpeta / "pruebas.json"
+    apuntadas = leer_json(ruta) if ruta.exists() else {}
+    apuntadas[nombre] = resultado
+    escribir_json(ruta, dict(sorted(apuntadas.items())))
 
-    # 2. Lanzarlas con el prompt de la versión pedida y esperar a que terminen.
-    print(f"Lanzando {len(pruebas)} pruebas con el prompt {args.prompt}...")
-    invocacion = cliente.lanzar_pruebas(
-        id_agente(), [p["id"] for p in pruebas], prompt_de_la_version(args.prompt)
+    explicacion = "\n".join(f"- {motivo}" for motivo in motivos)
+    conversacion = escribir_conversacion(prueba["agent_responses"])
+    (carpeta / "conversaciones" / f"{nombre}.md").write_text(
+        f"# {prueba['test_name']}\n\nResultado: **{resultado}**\n\n{explicacion}\n\n"
+        f"## Conversación\n\n{conversacion}\n",
+        encoding="utf-8",
     )
-    invocacion = esperar(cliente, invocacion)
 
-    # 3. Guardar y enseñar los resultados.
-    imprimir(guardar(args.prompt, invocacion, pruebas))
-    print(f"Resultados en evaluacion/resultados/{args.prompt}")
-    return 0
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Lanza las pruebas del agente en ElevenLabs")
+    parser.add_argument("version", help="la versión del prompt: v1 o v2")
+    parser.add_argument("pruebas", nargs="*", help="por ejemplo E02_simulacion. Sin nada, todas")
+    argumentos = parser.parse_args()
+
+    # tests.json guarda el identificador que ElevenLabs le dio a cada prueba al subirla
+    registro = leer_json(AGENTE / "tests.json")["tests"]
+    nombres = {prueba["id"]: Path(prueba["config"]).stem for prueba in registro}
+    pedidas = argumentos.pruebas or nombres.values()
+    elegidas = [id_ for id_, nombre in nombres.items() if nombre in pedidas]
+
+    for prueba in lanzar(elegidas, argumentos.version):
+        nombre = nombres[prueba["test_id"]]
+        guardar(argumentos.version, nombre, prueba)
+        print(f"{nombre}: {leer_resultado(prueba)[0]}")
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    main()

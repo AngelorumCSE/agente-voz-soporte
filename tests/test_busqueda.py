@@ -1,149 +1,81 @@
-from __future__ import annotations
+"""Cómo se trocea la documentación, cómo se piden los embeddings y cómo se guarda una incidencia."""
 
+import io
 import json
+import time
 
-import pytest
+import construir_indice
+from soporte import busqueda, incidencias
+from soporte.troceado import trocear_pagina
+from tests.conftest import embedding_falso
 
-from soporte import embeddings as modulo_embeddings
-from soporte.busqueda import BuscadorPalabras, BuscadorSemantico, coseno
-from soporte.embeddings import EmbeddingsBedrock
-from soporte.indice import Indice, cargar_indice, crear_buscador, guardar_indice
-from soporte.texto import palabras, raiz, sin_tildes, slug
-from tests.falsos import BedrockFalso, EmbeddingsFalsos
+PAGINA = """# Roaming
 
-# Normalización del texto
+> Tervalia es una empresa ficticia.
 
+Texto de presentación.
 
-def test_normalizar_quita_tildes_mayusculas_y_palabras_vacias():
-    assert sin_tildes("Línea Móvil") == "linea movil"
-    assert palabras("¿Cuánto cuestan las FACTURAS de la línea?") == ["cuanto", "cuestan", "factura", "linea"]
+## En la Unión Europea
 
+Usas tu tarifa igual que en España.
 
-@pytest.mark.parametrize(
-    ("palabra", "esperada"),
-    [("condiciones", "condicion"), ("meses", "mes"), ("moviles", "movil"), ("datos", "dato"), ("mes", "mes")],
-)
-def test_raiz_quita_los_plurales_comunes(palabra, esperada):
-    assert raiz(palabra) == esperada
+## Fuera de la Unión Europea
+
+Hay que activarlo en la app.
+"""
 
 
-def test_slug():
-    assert slug("Fuera de la Unión Europea") == "fuera-de-la-union-europea"
+def test_cada_apartado_es_un_fragmento():
+    fragmentos = trocear_pagina(PAGINA, "roaming.md")
+    assert [(f.pagina, f.seccion, f.texto) for f in fragmentos] == [
+        ("Roaming", "General", "Texto de presentación."),
+        ("Roaming", "En la Unión Europea", "Usas tu tarifa igual que en España."),
+        ("Roaming", "Fuera de la Unión Europea", "Hay que activarlo en la app."),
+    ]
 
 
-# Búsqueda con embeddings
+def test_al_texto_que_se_busca_se_le_ponen_los_titulos_delante():
+    ultimo = trocear_pagina(PAGINA, "roaming.md")[-1]
+    assert ultimo.texto_para_buscar() == (
+        "Roaming. Fuera de la Unión Europea.\nHay que activarlo en la app."
+    )
 
 
-def test_coseno():
-    assert coseno([1, 0], [2, 0]) == pytest.approx(1.0)
-    assert coseno([1, 0], [0, 3]) == pytest.approx(0.0)
-    assert coseno([0, 0], [1, 1]) == 0.0
+def test_a_titan_se_le_pide_un_embedding_de_512_numeros(monkeypatch):
+    class BedrockFalso:
+        def invoke_model(self, modelId, body):
+            assert modelId == "amazon.titan-embed-text-v2:0"
+            assert json.loads(body) == {"inputText": "hola", "dimensions": 512, "normalize": True}
+            return {"body": io.BytesIO(b'{"embedding": [0.6, 0.8]}')}
+
+    monkeypatch.setattr(busqueda, "abrir_bedrock", BedrockFalso)
+    assert busqueda.calcular_embedding("hola") == [0.6, 0.8]
 
 
-def test_la_busqueda_semantica_pone_primero_el_fragmento_mas_parecido(fragmentos):
-    embeddings = EmbeddingsFalsos()
-    vectores = [embeddings.calcular(f.texto_para_buscar()) for f in fragmentos]
-    buscador = BuscadorSemantico(fragmentos, vectores, embeddings)
-
-    resultados = buscador.buscar("¿cuánto cuesta la fibra de 600?", cuantos=3)
-
-    assert len(resultados) == 3
-    assert resultados[0].fragmento.id == "a#precios"
-    assert resultados[0].puntuacion > resultados[1].puntuacion
-
-
-def test_embeddings_bedrock_manda_la_peticion_de_titan_v2():
-    bedrock = BedrockFalso([0.1, 0.2, 0.3])
-    titan = EmbeddingsBedrock("amazon.titan-embed-text-v2:0", 3, cliente=bedrock)
-
-    assert titan.calcular("hola") == [0.1, 0.2, 0.3]
-    llamada = bedrock.llamadas[0]
-    assert llamada["modelId"] == "amazon.titan-embed-text-v2:0"
-    assert json.loads(llamada["body"]) == {"inputText": "hola", "dimensions": 3, "normalize": True}
-
-
-def test_embeddings_bedrock_crea_su_cliente_si_no_se_le_pasa(monkeypatch):
-    creados = []
-    monkeypatch.setattr(modulo_embeddings.boto3, "client", lambda servicio: creados.append(servicio))
-
-    EmbeddingsBedrock()
-
-    assert creados == ["bedrock-runtime"]
-
-
-# Búsqueda por palabras (BM25)
-
-
-def test_bm25_encuentra_el_fragmento_por_sus_palabras(fragmentos):
-    resultados = BuscadorPalabras(fragmentos).buscar("cambiar la contraseña del wifi")
-
-    assert resultados[0].fragmento.id == "c#router"
-
-
-def test_bm25_no_devuelve_nada_si_no_hay_palabras_en_comun(fragmentos):
-    assert BuscadorPalabras(fragmentos).buscar("paella valenciana") == []
-
-
-def test_bm25_devuelve_como_mucho_los_que_se_piden(fragmentos_reales):
-    assert len(BuscadorPalabras(fragmentos_reales).buscar("fibra router factura móvil", cuantos=3)) == 3
-
-
-@pytest.mark.parametrize(
-    ("pregunta", "archivo"),
-    [
-        ("Tengo una luz roja que pone LOS en el router", "averias-fibra.md"),
-        ("¿Cuánto cuesta el Bono Viaje para Estados Unidos?", "roaming.md"),
-        ("¿Dónde encuentro el PUK de la SIM?", "sim-y-esim.md"),
-    ],
-)
-def test_bm25_sobre_la_documentacion_real(fragmentos_reales, pregunta, archivo):
-    archivos = [r.fragmento.archivo for r in BuscadorPalabras(fragmentos_reales).buscar(pregunta)]
-
-    assert archivo in archivos
-
-
-# El índice
-
-
-def test_el_indice_se_guarda_y_se_carga_igual(tmp_path, fragmentos):
-    embeddings = EmbeddingsFalsos(dimensiones=8)
-    vectores = [embeddings.calcular(f.texto_para_buscar()) for f in fragmentos]
+def test_el_indice_que_se_construye_sirve_para_buscar(monkeypatch, tmp_path):
     ruta = tmp_path / "indice" / "indice.json"
+    monkeypatch.setattr(construir_indice, "INDICE", ruta)
+    monkeypatch.setattr(construir_indice, "calcular_embedding", embedding_falso)
+    monkeypatch.setattr(busqueda, "calcular_embedding", embedding_falso)
+    monkeypatch.setattr(busqueda, "INDICE", ruta)
+    busqueda.abrir_indice.cache_clear()
 
-    guardar_indice(ruta, Indice(fragmentos, vectores, "falso", 8))
-    indice = cargar_indice(ruta)
-
-    assert indice.fragmentos == fragmentos
-    assert indice.vectores == vectores
-    assert (indice.modelo, indice.dimensiones) == ("falso", 8)
-
-
-def test_un_indice_sin_embeddings_solo_sirve_para_buscar_por_palabras(tmp_path, fragmentos):
-    guardar_indice(tmp_path / "indice.json", Indice(fragmentos))
-    indice = cargar_indice(tmp_path / "indice.json")
-
-    assert indice.vectores is None
-    assert isinstance(crear_buscador(indice, "palabras"), BuscadorPalabras)
-    with pytest.raises(ValueError, match="no tiene embeddings"):
-        crear_buscador(indice, "embeddings")
+    construir_indice.main()
+    assert len(busqueda.abrir_indice()) == 103
+    assert "roaming" in busqueda.buscar("¿Cuánto cuesta el roaming?")[0]["texto"].lower()
+    busqueda.abrir_indice.cache_clear()
 
 
-def test_crear_buscador_con_embeddings_usa_el_modelo_del_indice(fragmentos, monkeypatch):
-    monkeypatch.setattr(modulo_embeddings.boto3, "client", lambda servicio: "cliente")
-    indice = Indice(fragmentos, [[1.0, 0.0]] * len(fragmentos), "amazon.titan-embed-text-v2:0", 2)
-
-    buscador = crear_buscador(indice, "embeddings")
-
-    assert isinstance(buscador, BuscadorSemantico)
-    titan = buscador._embeddings
-    assert (titan.modelo, titan.dimensiones) == ("amazon.titan-embed-text-v2:0", 2)
+def test_si_el_numero_de_incidencia_esta_cogido_se_prueba_con_otro(tabla, monkeypatch):
+    numeros = iter([11111, 11111, 22222])
+    monkeypatch.setattr(incidencias.secrets, "randbelow", lambda maximo: next(numeros))
+    primera = incidencias.guardar_incidencia("No va la fibra", "averia", "ana@example.com")
+    segunda = incidencias.guardar_incidencia("No va el móvil", "averia", "luis@example.com")
+    assert (primera, segunda) == ("INC-111111", "INC-122222")
+    assert tabla.get_item(Key={"numero": primera})["Item"]["contacto"] == "ana@example.com"
 
 
-def test_crear_buscador_rechaza_un_modo_desconocido(fragmentos):
-    with pytest.raises(ValueError, match="embeddings» o «palabras"):
-        crear_buscador(Indice(fragmentos), "magia")
-
-
-def test_cargar_un_indice_que_no_existe_dice_como_crearlo(tmp_path):
-    with pytest.raises(FileNotFoundError, match="construir_indice"):
-        cargar_indice(tmp_path / "no-existe.json")
+def test_la_incidencia_caduca_a_los_90_dias(tabla):
+    numero = incidencias.guardar_incidencia("No va la fibra", "averia", "ana@example.com")
+    caduca = tabla.get_item(Key={"numero": numero})["Item"]["caduca"]
+    assert round((int(caduca) - time.time()) / (24 * 3600)) == 90

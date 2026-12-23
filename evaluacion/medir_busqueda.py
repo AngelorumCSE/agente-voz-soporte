@@ -1,143 +1,96 @@
-"""Mide en cuántas de las 20 preguntas de prueba sale la página correcta entre los tres primeros fragmentos.
+"""Mide si la búsqueda encuentra la respuesta, con las 60 preguntas de preguntas_busqueda.yaml.
 
-    python -m evaluacion.medir_busqueda --modo palabras     # BM25 en local, sin nube
-    python -m evaluacion.medir_busqueda --modo embeddings   # índice local con Titan (necesita AWS)
-    python -m evaluacion.medir_busqueda --modo api          # contra la API desplegada (URL_API)
-    python -m evaluacion.medir_busqueda --modo chat         # la del chat de texto (necesita Cloudflare)
+    python -m evaluacion.medir_busqueda palabras   # contando palabras en común. No pide claves
+    python -m evaluacion.medir_busqueda titan      # la del agente de voz, con la API publicada
+    python -m evaluacion.medir_busqueda bge-m3     # la del chat, con la clave de Cloudflare
 
-Las preguntas están en evaluacion/preguntas_busqueda.yaml y el resultado se guarda en
-evaluacion/resultados/busqueda_<modo>.json. Para las cinco preguntas sin respuesta se apunta el
-parecido del mejor fragmento, que sirve para decidir si conviene un umbral (UMBRAL_PARECIDO).
+Acierta si el apartado que contesta la pregunta sale entre los tres primeros, que son los que lee el
+agente. El resultado se guarda en resultados/busqueda.json.
 """
 
-from __future__ import annotations
-
-import argparse
-import json
+import re
 import sys
-import urllib.request
-from datetime import datetime, timezone
-from typing import Any, Callable
+import unicodedata
 
+import requests
 import yaml
+from rank_bm25 import BM25Okapi
 
-from evaluacion.comun import CARPETA_EVALUACION, CARPETA_RESULTADOS, RAIZ, cargar_env, escribir_json, variable
-from soporte.busqueda import BuscadorPalabras
-from soporte.indice import cargar_indice, crear_buscador
+from evaluacion.comun import EVALUACION, RAIZ, RESULTADOS, escribir_json, leer_json, variable
 from soporte.troceado import trocear_carpeta
 
-DOCS = RAIZ / "docs_empresa"
-RUTA_INDICE = RAIZ / "backend" / "indice" / "indice.json"
-DESCRIPCIONES = {
-    "palabras": "Búsqueda por palabras (BM25), en local",
-    "embeddings": "Búsqueda con embeddings de Titan, en local",
-    "api": "Búsqueda con embeddings de Titan, en la API desplegada",
-    "chat": "Búsqueda con embeddings de BGE-M3, la del chat de texto",
-}
-
-# Una función de búsqueda recibe la pregunta y devuelve (archivo de la página sin .md, parecido)
-# de los tres primeros fragmentos. Así se miden igual las búsquedas locales y la API.
-Buscar = Callable[[str], list[tuple[str, float]]]
+# Las tres funciones que siguen preparan una búsqueda y devuelven la función que la hace. Recibe una
+# pregunta y devuelve los títulos de los tres primeros apartados, como «Roaming › Barcos y aviones»
 
 
-def buscador_local(modo: str) -> Buscar:
-    if modo == "palabras":
-        buscador = BuscadorPalabras(trocear_carpeta(DOCS))
-    else:
-        buscador = crear_buscador(cargar_indice(RUTA_INDICE), "embeddings")
+def con_palabras():
+    """BM25, la búsqueda por palabras de los buscadores clásicos. Sirve de comparación: si los
+    embeddings no la mejoran, sobran."""
 
-    def buscar(pregunta: str) -> list[tuple[str, float]]:
-        return [(r.fragmento.archivo.removesuffix(".md"), r.puntuacion) for r in buscador.buscar(pregunta, 3)]
+    def separar(texto: str) -> list[str]:
+        """Las palabras, en minúsculas y sin tildes: «¿Cuánto es?» -> ["cuanto", "es"]."""
+        sin_tildes = unicodedata.normalize("NFD", texto.lower()).encode("ascii", "ignore").decode()
+        return re.findall(r"\w+", sin_tildes)
 
-    return buscar
+    fragmentos = trocear_carpeta(RAIZ / "docs_empresa")
+    titulos = [f"{fragmento.pagina} › {fragmento.seccion}" for fragmento in fragmentos]
+    bm25 = BM25Okapi([separar(fragmento.texto_para_buscar()) for fragmento in fragmentos])
+    return lambda pregunta: bm25.get_top_n(separar(pregunta), titulos, n=3)
 
 
-def buscador_api(url_api: str, clave: str, abrir: Callable[..., Any] = urllib.request.urlopen) -> Buscar:
-    # La API devuelve el título de la página («Roaming»); el nombre del archivo se saca de la
-    # documentación local.
-    archivo_de = {f.pagina: f.archivo.removesuffix(".md") for f in trocear_carpeta(DOCS)}
-
-    def buscar(pregunta: str) -> list[tuple[str, float]]:
-        peticion = urllib.request.Request(
-            url_api.rstrip("/") + "/buscar",
-            data=json.dumps({"pregunta": pregunta}).encode("utf-8"),
-            headers={"Content-Type": "application/json", "X-Clave-Agente": clave},
-            method="POST",
+def con_titan():
+    def buscar(pregunta: str) -> list[str]:
+        respuesta = requests.post(
+            variable("URL_API") + "buscar",
+            json={"pregunta": pregunta},
+            headers={"X-Clave-Agente": variable("CABECERA_SECRETA")},
+            timeout=30,
         )
-        with abrir(peticion, timeout=30) as respuesta:
-            fragmentos = json.loads(respuesta.read())["fragmentos"]
-        return [(archivo_de.get(f["pagina"], f["pagina"]), f["parecido"]) for f in fragmentos]
+        respuesta.raise_for_status()
+        return [f"{f['pagina']} › {f['seccion']}" for f in respuesta.json()["fragmentos"]]
 
     return buscar
 
 
-def buscador_chat() -> Buscar:
-    # Se importa aquí porque LangChain solo hace falta para medir el chat
+def con_bge_m3():
+    variable("CLOUDFLARE_CLAVE")  # carga el archivo .env, que es de donde lee el chat sus claves
     sys.path.insert(0, str(RAIZ / "chat"))
     from asistente import cargar_documentacion
 
     documentacion = cargar_documentacion()
-
-    def buscar(pregunta: str) -> list[tuple[str, float]]:
-        encontrados = documentacion.similarity_search_with_score(pregunta, k=3)
-        return [
-            (apartado.metadata["archivo"].removesuffix(".md"), parecido) for apartado, parecido in encontrados
-        ]
-
-    return buscar
+    return lambda pregunta: [
+        apartado.metadata["titulo"] for apartado in documentacion.similarity_search(pregunta, k=3)
+    ]
 
 
-def medir(buscar: Buscar, preguntas: dict[str, Any]) -> dict[str, Any]:
-    # 1. Las preguntas con respuesta: ¿sale la página esperada entre las tres primeras, y en qué puesto?
-    detalle = []
-    for caso in preguntas["con_respuesta"]:
-        paginas = [pagina for pagina, _ in buscar(caso["pregunta"])]
-        puesto = paginas.index(caso["pagina"]) + 1 if caso["pagina"] in paginas else None
-        detalle.append(
-            {"pregunta": caso["pregunta"], "esperada": caso["pagina"], "obtenidas": paginas, "puesto": puesto}
-        )
-
-    # 2. Las preguntas sin respuesta: lo bien que puntúa el mejor fragmento, que no debería servir.
-    sin_respuesta = []
-    for pregunta in preguntas["sin_respuesta"]:
-        resultados = buscar(pregunta)
-        pagina, parecido = resultados[0] if resultados else (None, None)
-        sin_respuesta.append({"pregunta": pregunta, "mejor_pagina": pagina, "parecido": parecido})
-
+def medir(buscar, preguntas: list[dict]) -> dict:
+    entre_las_tres, la_primera, fallos = 0, 0, []
+    for caso in preguntas:
+        encontrados = buscar(caso["pregunta"])
+        la_primera += encontrados[0] in caso["respuesta"]
+        if any(titulo in caso["respuesta"] for titulo in encontrados):
+            entre_las_tres += 1
+        else:
+            fallos.append({"pregunta": caso["pregunta"], "encontrados": encontrados})
     return {
-        "aciertos": sum(1 for d in detalle if d["puesto"]),
-        "total": len(detalle),
-        "detalle": detalle,
-        "sin_respuesta": sin_respuesta,
+        "preguntas": len(preguntas),
+        "entre_las_tres_primeras": entre_las_tres,
+        "la_primera": la_primera,
+        "fallos": fallos,
     }
 
 
-def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Mide la búsqueda con las 20 preguntas de prueba")
-    parser.add_argument("--modo", choices=sorted(DESCRIPCIONES), default="palabras")
-    args = parser.parse_args(argv)
-    cargar_env(RAIZ / ".env")
+def main() -> None:
+    nombre = sys.argv[1]
+    preparar = {"palabras": con_palabras, "titan": con_titan, "bge-m3": con_bge_m3}[nombre]
+    preguntas = yaml.safe_load((EVALUACION / "preguntas_busqueda.yaml").read_text(encoding="utf-8"))
+    resultado = medir(preparar(), preguntas)
 
-    if args.modo == "api":
-        buscar = buscador_api(variable("URL_API"), variable("CABECERA_SECRETA"))
-    elif args.modo == "chat":
-        buscar = buscador_chat()
-    else:
-        buscar = buscador_local(args.modo)
-    preguntas = yaml.safe_load((CARPETA_EVALUACION / "preguntas_busqueda.yaml").read_text(encoding="utf-8"))
-    resultado = {
-        "modo": args.modo,
-        "descripcion": DESCRIPCIONES[args.modo],
-        "fecha": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        **medir(buscar, preguntas),
-    }
-    escribir_json(CARPETA_RESULTADOS / f"busqueda_{args.modo}.json", resultado)
-
-    for d in resultado["detalle"]:
-        print(f"  {'sí' if d['puesto'] else 'no'}  {d['esperada']:<26} {d['pregunta']}")
-    print(f"{DESCRIPCIONES[args.modo]}: {resultado['aciertos']} de {resultado['total']}")
-    return 0
+    ruta = RESULTADOS / "busqueda.json"
+    guardados = leer_json(ruta) if ruta.exists() else {}
+    escribir_json(ruta, {**guardados, nombre: resultado})
+    print(f"{nombre}: {resultado['entre_las_tres_primeras']} de {resultado['preguntas']}")
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    main()

@@ -1,9 +1,0 @@
--r requirements.txt
-pytest==9.2.0
-pytest-cov==7.1.0
-ruff==0.17.7
-cfn-lint==1.63.0
-# El chat de texto, y lo que hace falta para probarlo
--r chat/requirements.txt
-uvicorn>=0.30
-httpx2>=2
