@@ -7,9 +7,9 @@ requires-python = ">=3.9"
 authors = [{ name = "Ángel Carlos Soler Encinas" }]
 
 [tool.pytest.ini_options]
-pythonpath = ["backend", "."]
+pythonpath = ["backend", ".", "chat"]
 testpaths = ["tests"]
-addopts = "--cov=soporte --cov-report=term-missing --cov-fail-under=90"
+addopts = "--cov=soporte --cov=chat --cov-report=term-missing --cov-fail-under=90"
 
 [tool.coverage.run]
 branch = true
@@ -22,4 +22,4 @@ target-version = "py39"
 select = ["E", "F", "W", "I", "B", "UP", "SIM"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["soporte", "tests", "evaluacion", "agente", "construir_indice", "servidor_local"]
+known-first-party = ["soporte", "tests", "evaluacion", "agente", "construir_indice", "servidor_local", "app", "asistente", "indexar"]

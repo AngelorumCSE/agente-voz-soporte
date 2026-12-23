@@ -6,13 +6,15 @@
 ![Amazon Bedrock](https://img.shields.io/badge/Amazon_Bedrock-01A88D?logo=amazonwebservices&logoColor=white)
 ![DynamoDB](https://img.shields.io/badge/DynamoDB-4053D6?logo=amazondynamodb&logoColor=white)
 ![ElevenLabs](https://img.shields.io/badge/ElevenLabs-000000?logo=elevenlabs&logoColor=white)
+![LangChain](https://img.shields.io/badge/LangChain-1C3C3C?logo=langchain&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
 [![Licencia MIT](https://img.shields.io/badge/licencia-MIT-green)](LICENSE)
 
-Un asistente que atiende por voz a los clientes de Tervalia, una operadora de fibra y móvil inventada: contesta con la documentación de la empresa y, cuando la documentación no tiene la respuesta, abre una incidencia. El repositorio incluye las pruebas automáticas y una evaluación de las respuestas con un juez LLM, para medir si el agente se inventa cosas.
+Un asistente que atiende por voz a los clientes de Tervalia, una operadora de fibra y móvil inventada: contesta con la documentación de la empresa y, cuando la documentación no tiene la respuesta, abre una incidencia. También hay una [versión en chat](#el-chat-de-texto), hecha con LangChain y FastAPI. El repositorio incluye las pruebas automáticas y una evaluación de las respuestas con un juez LLM, para medir si el agente se inventa cosas.
 
 > **Tervalia no existe.** La empresa, su documentación y los datos de contacto de las pruebas son inventados. El nombre se buscó el 12 de diciembre de 2026 y no apareció ninguna empresa real que se llame así. La voz del agente está generada con [ElevenLabs](https://elevenlabs.io), en su plan gratuito y para uso no comercial.
 
-> *English summary.* A voice support agent for a fictional Spanish telecom. The agent runs on ElevenLabs (speech-to-text, LLM and text-to-speech) and calls two webhook tools on an AWS Lambda function URL: one searches the company docs with Amazon Titan Text Embeddings V2 on Bedrock, the other files a ticket in DynamoDB. Every request must carry a secret header, checked before any work is done. The repo keeps the agent and tool configuration as code (ElevenLabs CLI) with versioned prompts, runs PyTest on every push, deploys with AWS SAM through GitHub Actions and OIDC (no AWS keys stored), and is evaluated with ElevenLabs simulation, tool-call and next-reply tests plus an LLM judge on Bedrock. With prompt v1 the agent passed 13 of 15 simulations. The two failures (roaming prices from the wrong zone, and a ticket filed without reading the summary back to the customer) led to prompt v2, which will be tested when the free quota renews. The judge missed both failures, so its scores are not trusted yet. Everything runs on free plans.
+> *English summary.* A voice support agent for a fictional Spanish telecom. The agent runs on ElevenLabs (speech-to-text, LLM and text-to-speech) and calls two webhook tools on an AWS Lambda function URL: one searches the company docs with Amazon Titan Text Embeddings V2 on Bedrock, the other files a ticket in DynamoDB. Every request must carry a secret header, checked before any work is done. The repo keeps the agent and tool configuration as code (ElevenLabs CLI) with versioned prompts, runs PyTest on every push, deploys with AWS SAM through GitHub Actions and OIDC (no AWS keys stored), and is evaluated with ElevenLabs simulation, tool-call and next-reply tests plus an LLM judge on Bedrock. With prompt v1 the agent passed 13 of 15 simulations. The two failures (roaming prices from the wrong zone, and a ticket filed without reading the summary back to the customer) led to prompt v2, which will be tested when the free quota renews. The judge missed both failures, so its scores are not trusted yet. There is also a text chat over the same docs, built with LangChain and FastAPI on Cloudflare Workers AI. Everything runs on free plans.
 
 ## Esquema
 
@@ -41,6 +43,7 @@ La persona habla con el agente, y el agente decide cuándo llamar a la API: para
 | Incidencias | DynamoDB bajo demanda, con caducidad automática a los 90 días | `backend/soporte/incidencias.py` |
 | Infraestructura | Plantilla de AWS SAM y un rol para GitHub con OIDC | `infra/` |
 | Agente | Configuración, herramientas y prompts versionados para la CLI de ElevenLabs | `agente/` |
+| Chat de texto | Agente de LangChain con dos herramientas, API en FastAPI y página web | `chat/` |
 | Evaluación | 18 escenarios que dan 29 pruebas de ElevenLabs y un juez en Bedrock | `evaluacion/` |
 | Pruebas y CI | PyTest con un mínimo del 90 % de cobertura, ruff y cfn-lint en cada cambio | `tests/` y `.github/workflows/` |
 
@@ -49,6 +52,36 @@ La persona habla con el agente, y el agente decide cuándo llamar a la API: para
 ![Conversación de prueba en el historial de ElevenLabs: el cliente pregunta cuánto cuesta la fibra de seiscientos megas, el agente avisa de que va a consultarlo, llama a buscar_documentacion y contesta que cuesta veintinueve euros al mes](demo/conversacion.png)
 
 Una conversación de prueba, escrita y no hablada, tal como queda en el historial de ElevenLabs: el agente avisa de que va a consultarlo, llama a `buscar_documentacion` y contesta con el precio que trae la documentación.
+
+## El chat de texto
+
+El agente de voz gasta los minutos de mi cuenta de ElevenLabs, así que no puede estar abierto a todo el mundo. El chat sí. Usa la misma documentación y casi el mismo prompt, adaptado para escribir en lugar de hablar.
+
+<img src="demo/chat.png" width="620" alt="El chat explica cómo tener internet en Nueva York y cuánto cuesta, y después qué hacer si la luz LOS del router está roja">
+
+```mermaid
+flowchart LR
+  P["Página web"] -- "la conversación" --> F["API en FastAPI"] --> A["Agente de LangChain"]
+  A <-- "¿contesto o uso una herramienta?" --> M["Gemma 4 en<br/>Cloudflare Workers AI"]
+  A --> B["buscar_documentacion"]
+  A --> I["abrir_incidencia"]
+```
+
+El modelo recibe la pregunta y decide si contesta o si antes usa una herramienta. LangChain ejecuta la que pida, le devuelve el resultado y repite hasta que hay una respuesta para el cliente.
+
+**La búsqueda.** Compara la pregunta con los 103 apartados de la documentación y se queda con los tres que más se parecen. Al modelo le llega la página entera de cada uno, porque el precio del roaming está en un apartado y cómo activarlo está en otro. Cuando solo le llegaban los apartados sueltos, este mismo modelo no encontraba lo que cuesta internet en Nueva York.
+
+**Las incidencias.** Uno de los modelos que se probaron abrió una con un correo inventado. Desde entonces lo comprueba el código: el contacto tiene que haberlo escrito el cliente, y no en su último mensaje, para que antes haya podido leer el resumen. Las incidencias del chat son de prueba y no se guardan.
+
+**El modelo.** Es Gemma 4 de 26.000 millones de parámetros. Se eligió comparándolo con otros modelos del plan gratuito de Cloudflare en las mismas conversaciones. En la última ronda fueron seis, con 13 respuestas por modelo:
+
+| Modelo | Neuronas por respuesta | Tiempo medio | Qué pasó |
+|---|---|---|---|
+| Gemma 4 26B | 22 | 2,3 s | Contestó bien a las seis. En una respuesta se le escaparon unas marcas internas, que ahora quita el código |
+| GLM 4.7 Flash | 19 | 3,1 s | Dio por hecho que el cliente tenía permanencia, y una respuesta tardó 16 s |
+| gpt-oss-20b | 84 | 3,0 s | Buscó cinco veces lo de Nueva York y dijo que no tenía la información |
+
+Mistral Small 3.1 se quedó fuera en la primera ronda por decir que los datos en Nueva York no cuestan nada. La neurona es la unidad en la que Cloudflare mide el gasto y cada día regala 10.000, que con Gemma dan para unas 450 respuestas. Son pocas conversaciones: valen para descartar un modelo, no para saber cada cuánto se equivoca.
 
 ## Resultados
 
@@ -64,6 +97,7 @@ Una conversación de prueba, escrita y no hablada, tal como queda en el historia
 
 - Búsqueda por palabras (BM25), en local: la página correcta sale entre los tres primeros fragmentos en 14 de 20 preguntas.
 - Búsqueda con embeddings de Titan, en la API desplegada: la página correcta sale entre los tres primeros fragmentos en 17 de 20 preguntas.
+- Búsqueda con embeddings de BGE-M3, la del chat de texto: la página correcta sale entre los tres primeros fragmentos en 18 de 20 preguntas.
 - Pruebas sin evaluar con el prompt v1: 4 por un error en cómo estaban escritas y 3 por falta de cuota en ElevenLabs.
 <!-- resultados:fin -->
 
@@ -98,7 +132,14 @@ curl -s localhost:8000/buscar -H "X-Clave-Agente: $CABECERA_SECRETA" \
   -d '{"pregunta": "¿Cuánto cuesta la fibra de 600 megas?"}'
 ```
 
-El despliegue en AWS, la configuración del agente en ElevenLabs y la evaluación están paso a paso en [DESPLIEGUE.md](DESPLIEGUE.md).
+El chat necesita una cuenta gratuita de Cloudflare. Con su identificador y una clave en `.env`:
+
+```bash
+set -a && source .env && set +a
+cd chat && python -m uvicorn app:app      # el chat en http://localhost:8000
+```
+
+El despliegue en AWS, la configuración del agente en ElevenLabs, la evaluación y la publicación del chat están paso a paso en [DESPLIEGUE.md](DESPLIEGUE.md).
 
 ## Decisiones
 
@@ -130,7 +171,7 @@ El despliegue en AWS, la configuración del agente en ElevenLabs y la evaluació
 
 ## Coste
 
-Nada. GitHub es gratis para repositorios públicos, también GitHub Actions. ElevenLabs se usa con su plan gratuito, sin método de pago: si se acaba la cuota, el agente deja de contestar hasta el mes siguiente, pero no cobra. AWS se usa con el plan gratuito, que no cobra mientras no se pase al plan de pago: Lambda, DynamoDB, Bedrock, CloudWatch y S3 gastan céntimos de los créditos que da AWS al registrarse.
+Nada. GitHub es gratis para repositorios públicos, también GitHub Actions. ElevenLabs se usa con su plan gratuito, sin método de pago: si se acaba la cuota, el agente deja de contestar hasta el mes siguiente, pero no cobra. AWS se usa con el plan gratuito, que no cobra mientras no se pase al plan de pago: Lambda, DynamoDB, Bedrock, CloudWatch y S3 gastan céntimos de los créditos que da AWS al registrarse. El chat usa los planes gratuitos de Vercel y de Cloudflare, sin método de pago: cuando se acaban las neuronas del día, el chat lo avisa y vuelve a contestar al día siguiente.
 
 ## Licencia
 

@@ -1,0 +1,2 @@
+# El índice lo genera chat/indexar.py: GitHub no enseña sus cambios línea a línea
+chat/indice.json -diff linguist-generated

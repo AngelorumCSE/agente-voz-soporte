@@ -3,6 +3,7 @@
     python -m evaluacion.medir_busqueda --modo palabras     # BM25 en local, sin nube
     python -m evaluacion.medir_busqueda --modo embeddings   # índice local con Titan (necesita AWS)
     python -m evaluacion.medir_busqueda --modo api          # contra la API desplegada (URL_API)
+    python -m evaluacion.medir_busqueda --modo chat         # la del chat de texto (necesita Cloudflare)
 
 Las preguntas están en evaluacion/preguntas_busqueda.yaml y el resultado se guarda en
 evaluacion/resultados/busqueda_<modo>.json. Para las cinco preguntas sin respuesta se apunta el
@@ -13,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 import urllib.request
 from datetime import datetime, timezone
 from typing import Any, Callable
@@ -30,6 +32,7 @@ DESCRIPCIONES = {
     "palabras": "Búsqueda por palabras (BM25), en local",
     "embeddings": "Búsqueda con embeddings de Titan, en local",
     "api": "Búsqueda con embeddings de Titan, en la API desplegada",
+    "chat": "Búsqueda con embeddings de BGE-M3, la del chat de texto",
 }
 
 # Una función de búsqueda recibe la pregunta y devuelve (archivo de la página sin .md, parecido)
@@ -68,6 +71,22 @@ def buscador_api(url_api: str, clave: str, abrir: Callable[..., Any] = urllib.re
     return buscar
 
 
+def buscador_chat() -> Buscar:
+    # Se importa aquí porque LangChain solo hace falta para medir el chat
+    sys.path.insert(0, str(RAIZ / "chat"))
+    from asistente import cargar_documentacion
+
+    documentacion = cargar_documentacion()
+
+    def buscar(pregunta: str) -> list[tuple[str, float]]:
+        encontrados = documentacion.similarity_search_with_score(pregunta, k=3)
+        return [
+            (apartado.metadata["archivo"].removesuffix(".md"), parecido) for apartado, parecido in encontrados
+        ]
+
+    return buscar
+
+
 def medir(buscar: Buscar, preguntas: dict[str, Any]) -> dict[str, Any]:
     # 1. Las preguntas con respuesta: ¿sale la página esperada entre las tres primeras, y en qué puesto?
     detalle = []
@@ -101,6 +120,8 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.modo == "api":
         buscar = buscador_api(variable("URL_API"), variable("CABECERA_SECRETA"))
+    elif args.modo == "chat":
+        buscar = buscador_chat()
     else:
         buscar = buscador_local(args.modo)
     preguntas = yaml.safe_load((CARPETA_EVALUACION / "preguntas_busqueda.yaml").read_text(encoding="utf-8"))

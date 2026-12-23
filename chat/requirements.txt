@@ -1,0 +1,5 @@
+# Lo que instala Vercel para publicar el chat.
+fastapi>=0.165
+langchain>=1.7
+langchain-openai>=1.8
+numpy>=2.0

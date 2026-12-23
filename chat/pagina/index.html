@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Un asistente que contesta con la documentación de una operadora inventada y abre una incidencia cuando no encuentra la respuesta." />
+    <title>Asistente de Tervalia</title>
+    <style>
+      :root {
+        --fondo: #f3f5f8;
+        --texto: #0f172a;
+        --suave: #5b6474;
+        --borde: #e2e7ee;
+        --azul: #2563eb;
+        --azul-claro: #eff4ff;
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        line-height: 1.5;
+        color: var(--texto);
+        background: var(--fondo);
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; }
+      button, input { font: inherit; }
+      a { color: var(--azul); }
+      :focus-visible { outline: 2px solid var(--azul); outline-offset: 2px; }
+
+      /* La página ocupa la pantalla entera y solo se desplaza la conversación */
+      main { max-width: 760px; height: 100dvh; margin: 0 auto; padding: 18px 16px; display: flex; flex-direction: column; gap: 12px; }
+      h1 { margin: 0; font-size: 23px; line-height: 1.25; }
+      p { margin: 0; }
+      .nota { color: var(--suave); font-size: 14px; }
+
+      #conversacion { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 16px; background: white; border: 1px solid var(--borde); border-radius: 14px; }
+      .mensaje { max-width: 85%; padding: 10px 14px; border-radius: 14px; white-space: pre-line; overflow-wrap: anywhere; }
+      .asistente { align-self: flex-start; background: #f1f4f8; border-bottom-left-radius: 4px; }
+      .cliente { align-self: flex-end; background: var(--azul); color: white; border-bottom-right-radius: 4px; }
+      .error { align-self: flex-start; background: #fee4e2; color: #b42318; }
+      .escribiendo { color: var(--suave); }
+      .fuentes { align-self: flex-start; max-width: 85%; margin-top: -4px; color: var(--suave); font-size: 13px; }
+      .fuentes summary { cursor: pointer; }
+      .fuentes ul { margin: 4px 0 0; padding-left: 20px; }
+
+      #ejemplos { display: flex; flex-wrap: wrap; gap: 8px; }
+      #ejemplos button { padding: 6px 12px; border: 1px solid #cdd9f5; border-radius: 999px; background: var(--azul-claro); color: #1d4ed8; font-size: 14px; cursor: pointer; }
+      form { display: flex; gap: 8px; }
+      input { flex: 1; min-width: 0; padding: 11px 14px; border: 1px solid #cfd6e0; border-radius: 12px; background: white; }
+      form button { padding: 0 20px; border: 0; border-radius: 12px; background: var(--azul); color: white; font-weight: 600; cursor: pointer; }
+      button:disabled { opacity: 0.5; cursor: default; }
+
+      /* En el móvil, los ejemplos se quitan tras la primera pregunta para dejar sitio */
+      @media (max-width: 620px) { .empezado #ejemplos { display: none; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Asistente de Tervalia</h1>
+        <p class="nota">
+          Contesta con la documentación de una operadora de fibra y móvil <strong>inventada</strong>. Si no encuentra
+          la respuesta, abre una incidencia de prueba, que no se guarda. No escribas datos personales de verdad.
+        </p>
+      </header>
+
+      <div id="conversacion" role="log" aria-live="polite"></div>
+      <div id="ejemplos"></div>
+      <form>
+        <input name="pregunta" maxlength="500" placeholder="Escribe tu pregunta" aria-label="Tu pregunta" autocomplete="off" required />
+        <button>Enviar</button>
+      </form>
+      <p class="nota">
+        Hecho con LangChain y FastAPI. <a href="https://github.com/AngelorumCSE/agente-voz-soporte">Código en GitHub</a>
+      </p>
+    </main>
+
+    <script>
+      const EJEMPLOS = [
+        '¿Cuánto cuesta la fibra de 600 megas?',
+        'Me voy una semana a Nueva York, ¿cómo tengo internet?',
+        'Tengo una luz roja en el router donde pone LOS',
+        '¿Tenéis televisión con fútbol?'
+      ]
+      const conversacion = document.querySelector('#conversacion')
+      const ejemplos = document.querySelector('#ejemplos')
+      const formulario = document.querySelector('form')
+      const mensajes = [] // lo que se manda al servidor: { role, content }
+
+      // Añade un mensaje a la pantalla. Con textContent, lo que escriba el modelo o el cliente se
+      // enseña como texto y nunca se ejecuta como HTML
+      function pintar(texto, clase) {
+        const caja = document.createElement('div')
+        caja.className = `mensaje ${clase}`
+        caja.textContent = texto
+        conversacion.append(caja)
+        conversacion.scrollTop = conversacion.scrollHeight
+        return caja
+      }
+
+      // La lista desplegable con los apartados que ha leído para contestar
+      function pintarFuentes(fuentes) {
+        const lista = document.createElement('details')
+        lista.className = 'fuentes'
+        lista.innerHTML = '<summary>Qué ha leído para contestar</summary><ul></ul>'
+        for (const fuente of fuentes) {
+          const punto = document.createElement('li')
+          punto.textContent = fuente
+          lista.lastElementChild.append(punto)
+        }
+        conversacion.append(lista)
+        conversacion.scrollTop = conversacion.scrollHeight
+      }
+
+      function bloquear(si) {
+        for (const elemento of document.querySelectorAll('form *, #ejemplos button')) elemento.disabled = si
+      }
+
+      async function preguntar(texto) {
+        document.body.classList.add('empezado')
+        pintar(texto, 'cliente')
+        mensajes.push({ role: 'user', content: texto })
+        bloquear(true)
+        const espera = pintar('Consultando la documentación…', 'asistente escribiendo')
+        try {
+          const respuesta = await fetch('/chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ mensajes: mensajes.slice(-20) }) // los 20 últimos bastan para seguir el hilo
+          })
+          const datos = await respuesta.json().catch(() => ({}))
+          if (!respuesta.ok) throw new Error(typeof datos.detail === 'string' ? datos.detail : 'Algo ha fallado. Prueba otra vez.')
+          espera.remove()
+          pintar(datos.texto, 'asistente')
+          if (datos.fuentes.length > 0) pintarFuentes(datos.fuentes)
+          mensajes.push({ role: 'assistant', content: datos.texto })
+        } catch (error) {
+          espera.remove()
+          mensajes.pop() // la pregunta no ha tenido respuesta: se quita para poder repetirla
+          pintar(error instanceof TypeError ? 'No hay conexión con el servidor.' : error.message, 'error')
+        }
+        bloquear(false)
+        formulario.pregunta.focus()
+      }
+
+      for (const ejemplo of EJEMPLOS) {
+        const boton = document.createElement('button')
+        boton.type = 'button'
+        boton.textContent = ejemplo
+        boton.addEventListener('click', () => preguntar(ejemplo))
+        ejemplos.append(boton)
+      }
+
+      formulario.addEventListener('submit', (evento) => {
+        evento.preventDefault() // sin esto, el navegador recargaría la página
+        const texto = formulario.pregunta.value.trim()
+        if (!texto) return
+        formulario.reset()
+        preguntar(texto)
+      })
+
+      pintar('Hola, soy el asistente de Tervalia. ¿En qué te puedo ayudar?', 'asistente')
+      fetch('/salud').catch(() => {}) // despierta al servidor mientras el cliente escribe
+    </script>
+  </body>
+</html>

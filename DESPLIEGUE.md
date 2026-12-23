@@ -1,6 +1,6 @@
 # Despliegue paso a paso
 
-Cómo poner en marcha la API en AWS, el agente en ElevenLabs, el despliegue desde GitHub Actions y la evaluación. Todo con planes gratuitos. Los planes cambian, así que antes de cada paso conviene mirar la página oficial: lo de aquí se comprobó el 12 de diciembre de 2026.
+Cómo poner en marcha la API en AWS, el agente en ElevenLabs, el despliegue desde GitHub Actions, la evaluación y el chat de texto. Todo con planes gratuitos. Los planes cambian, así que antes de cada paso conviene mirar la página oficial: lo de aquí se comprobó el 12 de diciembre de 2026.
 
 ## Antes de empezar
 
@@ -148,6 +148,14 @@ Desde ese momento, cada cambio en `main` que toque `backend/`, `docs_empresa/` o
 ## 5. Grabación
 
 Graba la pantalla con sonido mientras haces una llamada de 60 a 90 segundos desde el panel, en la que el agente resuelve una duda y abre una incidencia. Guárdala como `demo/llamada.mp4` y enlázala en el README, en «Una conversación».
+
+## 6. El chat de texto
+
+1. En Cloudflare, crea una cuenta gratuita y no añadas ningún método de pago. En **Workers AI > Use REST API** está el identificador de la cuenta, y el botón para crear una clave que solo sirve para Workers AI. Ponlos en `.env` como `CLOUDFLARE_CUENTA` y `CLOUDFLARE_CLAVE`.
+2. Si has cambiado la documentación, repite `python chat/indexar.py` y sube `chat/indice.json`.
+3. En Vercel, importa el repositorio y elige `chat` como **Root Directory**. Añade las dos variables de antes en **Environment Variables**. A partir de ahí, cada cambio en `chat/` que llegue a `main` se publica solo.
+
+Para medir la búsqueda del chat: `python -m evaluacion.medir_busqueda --modo chat`.
 
 ## Si algo no sale
 

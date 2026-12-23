@@ -106,9 +106,9 @@ def tabla(carpeta: Path) -> str:
 
 
 def lineas_busqueda(carpeta: Path) -> list[str]:
-    """Una línea por cada medida de la búsqueda que exista (palabras, embeddings, api)."""
+    """Una línea por cada medida de la búsqueda que exista (palabras, embeddings, api, chat)."""
     lineas = []
-    for modo in ("palabras", "embeddings", "api"):
+    for modo in ("palabras", "embeddings", "api", "chat"):
         datos = _leer(carpeta / f"busqueda_{modo}.json")
         if datos:
             lineas.append(
