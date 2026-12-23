@@ -10,11 +10,13 @@
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
 [![Licencia MIT](https://img.shields.io/badge/licencia-MIT-green)](LICENSE)
 
-Un asistente que atiende por voz a los clientes de Tervalia, una operadora de fibra y móvil inventada: contesta con la documentación de la empresa y, cuando la documentación no tiene la respuesta, abre una incidencia. También hay una [versión en chat](#el-chat-de-texto), hecha con LangChain y FastAPI. El repositorio incluye las pruebas automáticas y una evaluación de las respuestas con un juez LLM, para medir si el agente se inventa cosas.
+Un asistente que atiende por voz a los clientes de Tervalia, una operadora de fibra y móvil inventada: contesta con la documentación de la empresa y, cuando la documentación no tiene la respuesta, abre una incidencia. También hay una versión en chat, hecha con LangChain y FastAPI, que se puede probar sin instalar nada. El repositorio incluye las pruebas automáticas y una evaluación de las respuestas con un juez LLM, para medir si el agente se inventa cosas.
+
+**[Probar el chat](https://asistente-tervalia.vercel.app)** · [Cómo funciona el chat](#el-chat-de-texto) · [Una conversación por voz](#una-conversación)
 
 > **Tervalia no existe.** La empresa, su documentación y los datos de contacto de las pruebas son inventados. El nombre se buscó el 12 de diciembre de 2026 y no apareció ninguna empresa real que se llame así. La voz del agente está generada con [ElevenLabs](https://elevenlabs.io), en su plan gratuito y para uso no comercial.
 
-> *English summary.* A voice support agent for a fictional Spanish telecom. The agent runs on ElevenLabs (speech-to-text, LLM and text-to-speech) and calls two webhook tools on an AWS Lambda function URL: one searches the company docs with Amazon Titan Text Embeddings V2 on Bedrock, the other files a ticket in DynamoDB. Every request must carry a secret header, checked before any work is done. The repo keeps the agent and tool configuration as code (ElevenLabs CLI) with versioned prompts, runs PyTest on every push, deploys with AWS SAM through GitHub Actions and OIDC (no AWS keys stored), and is evaluated with ElevenLabs simulation, tool-call and next-reply tests plus an LLM judge on Bedrock. With prompt v1 the agent passed 13 of 15 simulations. The two failures (roaming prices from the wrong zone, and a ticket filed without reading the summary back to the customer) led to prompt v2, which will be tested when the free quota renews. The judge missed both failures, so its scores are not trusted yet. There is also a text chat over the same docs, built with LangChain and FastAPI on Cloudflare Workers AI. Everything runs on free plans.
+> *English summary.* A voice support agent for a fictional Spanish telecom. The agent runs on ElevenLabs (speech-to-text, LLM and text-to-speech) and calls two webhook tools on an AWS Lambda function URL: one searches the company docs with Amazon Titan Text Embeddings V2 on Bedrock, the other files a ticket in DynamoDB. Every request must carry a secret header, checked before any work is done. The repo keeps the agent and tool configuration as code (ElevenLabs CLI) with versioned prompts, runs PyTest on every push, deploys with AWS SAM through GitHub Actions and OIDC (no AWS keys stored), and is evaluated with ElevenLabs simulation, tool-call and next-reply tests plus an LLM judge on Bedrock. With prompt v1 the agent passed 13 of 15 simulations. The two failures (roaming prices from the wrong zone, and a ticket filed without reading the summary back to the customer) led to prompt v2, which will be tested when the free quota renews. The judge missed both failures, so its scores are not trusted yet. There is also a [text chat](https://asistente-tervalia.vercel.app) over the same docs, built with LangChain and FastAPI on Cloudflare Workers AI. Everything runs on free plans.
 
 ## Esquema
 
@@ -55,9 +57,9 @@ Una conversación de prueba, escrita y no hablada, tal como queda en el historia
 
 ## El chat de texto
 
-El agente de voz gasta los minutos de mi cuenta de ElevenLabs, así que no puede estar abierto a todo el mundo. El chat sí. Usa la misma documentación y casi el mismo prompt, adaptado para escribir en lugar de hablar.
+El agente de voz gasta los minutos de mi cuenta de ElevenLabs, así que no puede estar abierto a todo el mundo. [El chat](https://asistente-tervalia.vercel.app) sí. Usa la misma documentación y casi el mismo prompt, adaptado para escribir en lugar de hablar.
 
-<img src="demo/chat.png" width="620" alt="El chat explica cómo tener internet en Nueva York y cuánto cuesta, y después qué hacer si la luz LOS del router está roja">
+<a href="https://asistente-tervalia.vercel.app"><img src="demo/chat.png" width="620" alt="El chat explica cómo tener internet en Nueva York y cuánto cuesta, y debajo enseña los tres apartados de la documentación que ha leído"></a>
 
 ```mermaid
 flowchart LR
