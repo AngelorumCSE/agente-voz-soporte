@@ -3,6 +3,7 @@
 [![Pruebas](https://github.com/AngelorumCSE/agente-voz-soporte/actions/workflows/tests.yml/badge.svg)](https://github.com/AngelorumCSE/agente-voz-soporte/actions/workflows/tests.yml)
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
 ![LangChain](https://img.shields.io/badge/LangChain-1C3C3C?logo=langchain&logoColor=white)
+![LangGraph](https://img.shields.io/badge/LangGraph-1C3C3C?logo=langgraph&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
 ![AWS Lambda](https://img.shields.io/badge/AWS_Lambda-FF9900?logo=awslambda&logoColor=white)
 ![Amazon Bedrock](https://img.shields.io/badge/Amazon_Bedrock-01A88D?logo=amazonwebservices&logoColor=white)
@@ -34,7 +35,7 @@ Buscar primero y contestar después se llama RAG. Que el modelo use herramientas
 
 | | Chat | Voz |
 |---|---|---|
-| Quién lleva la conversación | LangChain | ElevenLabs, que además pasa la voz a texto y el texto a voz |
+| Quién lleva la conversación | LangGraph, con piezas de LangChain | ElevenLabs, que además pasa la voz a texto y el texto a voz |
 | Modelo | Gemma 4, en Cloudflare Workers AI | Gemini 3.5 Flash-Lite |
 | Dónde están las herramientas | en el propio programa | en una API en AWS Lambda |
 | Con qué busca | embeddings de BGE-M3 | embeddings de Titan, en Amazon Bedrock |
@@ -66,7 +67,7 @@ De ahí salió la [segunda versión de las instrucciones](agente/prompts/v2.md).
 
 ## Decisiones
 
-**El código no se fía del modelo.** Uno de los modelos que probé abrió una incidencia con un correo inventado. Ahora el programa comprueba que el contacto lo haya escrito el cliente, y si no, no la abre.
+**El código no se fía del modelo.** Uno de los modelos que probé abrió una incidencia con un correo inventado. Ahora hay un paso entre medias que comprueba que el contacto lo haya escrito el cliente. Si no, la conversación vuelve al modelo para que lo pida ([el recorrido, dibujado](docs/detalles.md#el-recorrido-del-chat)).
 
 **Se busca por apartados, pero el chat lee la página entera.** Las 19 páginas están partidas en 103 apartados, y cada uno trata de una sola cosa. El precio del roaming está en uno y cómo activarlo, en otro. Hasta que no le pasé la página completa, el chat no sabía decir cuánto cuesta internet en Nueva York.
 
@@ -108,7 +109,7 @@ En [docs/detalles.md](docs/detalles.md) está cómo se eligió el modelo, qué f
 
 ## In English
 
-A support assistant for a made-up Spanish telecom company. It answers from the company docs and files a ticket when the answer is not there. There are two versions: a [text chat](https://asistente-tervalia.vercel.app) (LangChain, FastAPI, Gemma 4 on Cloudflare) and a voice agent (ElevenLabs, with an API on AWS Lambda, Bedrock embeddings and DynamoDB). On 60 test questions, embedding search finds the right section 52 times and keyword search 30.
+A support assistant for a made-up Spanish telecom company. It answers from the company docs and files a ticket when the answer is not there. There are two versions: a [text chat](https://asistente-tervalia.vercel.app) (LangChain, LangGraph, FastAPI, Gemma 4 on Cloudflare) and a voice agent (ElevenLabs, with an API on AWS Lambda, Bedrock embeddings and DynamoDB). On 60 test questions, embedding search finds the right section 52 times and keyword search 30.
 
 ---
 

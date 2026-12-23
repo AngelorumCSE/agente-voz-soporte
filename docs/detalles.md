@@ -1,6 +1,25 @@
 # Más detalle
 
-Lo que no cabe en el [README](../README.md): qué falla en la búsqueda, cómo elegí el modelo del chat, cómo se prueba el agente de voz y qué límites tiene el proyecto.
+Lo que no cabe en el [README](../README.md): qué pasos sigue el chat, qué falla en la búsqueda, cómo elegí el modelo, cómo se prueba el agente de voz y qué límites tiene el proyecto.
+
+## El recorrido del chat
+
+Está hecho con LangGraph y tiene tres pasos: el modelo, la revisión y las herramientas.
+
+```mermaid
+flowchart LR
+    cliente([El cliente escribe]) --> modelo[Modelo]
+    modelo -->|contesta| respuesta([Respuesta])
+    modelo -->|busca en la documentación| herramientas[Herramientas]
+    modelo -->|quiere abrir una incidencia| revisar{Revisar}
+    revisar -->|el contacto es del cliente| herramientas
+    revisar -->|no lo es| modelo
+    herramientas --> modelo
+```
+
+Al principio usaba `create_agent`, un agente que LangChain trae ya montado, y la comprobación del contacto iba dentro de la herramienta que abre la incidencia. Funcionaba, pero había que leer esa función para saber que existía. Ahora es un paso más, y el dibujo deja claro que ninguna incidencia se abre sin pasar por ahí.
+
+Si el modelo se queda dando vueltas, LangGraph lo corta a los 12 pasos y el chat pide que se pruebe otra vez.
 
 ## La búsqueda
 

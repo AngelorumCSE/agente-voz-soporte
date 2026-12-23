@@ -1,5 +1,5 @@
 """El chat de texto, con un modelo falso que contesta lo que se decide en cada prueba. También los
-embeddings son de mentira. Lo demás es lo que se publica: las herramientas, LangChain y la API."""
+embeddings son de mentira. El recorrido, las herramientas y la API son los que se publican."""
 
 import json
 
@@ -116,6 +116,58 @@ def test_la_incidencia_necesita_contacto_y_resumen_confirmado(
     incidencia = respuesta.json()["incidencia"]
     assert (incidencia is not None and incidencia.startswith("INC-")) == se_abre
     assert ("No se ha abierto" in modelo.recibido[1][-1].text) != se_abre
+
+
+@pytest.mark.parametrize(
+    ("pedida", "pasos"),
+    [
+        (
+            usar_herramienta("buscar_documentacion", pregunta="¿Cuánto cuesta la fibra?"),
+            ["modelo", "herramientas", "modelo"],
+        ),
+        (
+            usar_herramienta(
+                "abrir_incidencia", resumen="x", categoria="averia", contacto="ana@example.com"
+            ),
+            ["modelo", "revisar", "herramientas", "modelo"],
+        ),
+        (
+            usar_herramienta(
+                "abrir_incidencia", resumen="x", categoria="averia", contacto="otra@example.com"
+            ),
+            ["modelo", "revisar", "modelo"],
+        ),
+    ],
+    ids=["busca", "incidencia con contacto", "incidencia con contacto inventado"],
+)
+def test_el_recorrido(documentacion, monkeypatch, pedida, pasos):
+    monkeypatch.setattr(asistente, "cargar_documentacion", lambda: documentacion)
+    modelo = ModeloFalso(messages=iter([pedida, AIMessage("Contestado.")]))
+    conversacion = [
+        HumanMessage("Soy ana@example.com"),
+        AIMessage("¿Correcto?"),
+        HumanMessage("Sí"),
+    ]
+    recorrido = asistente.crear_asistente(modelo).stream({"messages": conversacion})
+    assert [paso for salida in recorrido for paso in salida] == pasos
+
+
+def test_si_no_pasa_la_revision_tampoco_se_hace_lo_demas(conversar):
+    # El modelo puede pedir dos herramientas a la vez, y las dos tienen que recibir una respuesta
+    dos = AIMessage(
+        "",
+        tool_calls=[
+            {"name": "buscar_documentacion", "args": {"pregunta": "¿Precio?"}, "id": "1"},
+            {
+                "name": "abrir_incidencia",
+                "args": {"resumen": "x", "categoria": "otro", "contacto": "nadie@example.com"},
+                "id": "2",
+            },
+        ],
+    )
+    respuesta, modelo = conversar([dos, AIMessage("¿Me das un correo?")], "Hola")
+    assert respuesta.json() == {"texto": "¿Me das un correo?", "fuentes": [], "incidencia": None}
+    assert [mensaje.tool_call_id for mensaje in modelo.recibido[1][-2:]] == ["1", "2"]
 
 
 def test_los_mensajes_sin_texto_se_mandan_vacios_y_no_como_none(monkeypatch):

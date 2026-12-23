@@ -1,8 +1,11 @@
-"""El asistente del chat, hecho con LangChain.
+"""El asistente del chat, hecho con LangChain y LangGraph.
 
 Un agente es un modelo que puede llamar a funciones de Python, que son sus herramientas. Este tiene
-dos: buscar en la documentación y abrir una incidencia. LangChain le pasa la pregunta al modelo,
-ejecuta la herramienta que pida, le devuelve el resultado y repite hasta que contesta al cliente.
+dos: buscar en la documentación y abrir una incidencia.
+
+LangChain pone las piezas: la conexión con el modelo, las herramientas y la búsqueda. LangGraph
+lleva el recorrido. Le pasa la conversación al modelo, ejecuta la herramienta que pida, le devuelve
+el resultado y repite hasta que contesta al cliente. El recorrido está al final del archivo.
 
 El modelo corre en Cloudflare Workers AI, que da una cantidad gratis cada día. Cuando se acaba,
 Cloudflare responde con un error hasta el día siguiente. No cobra.
@@ -14,10 +17,13 @@ from functools import cache
 from pathlib import Path
 from typing import Literal
 
-from langchain.agents import create_agent
-from langchain.tools import ToolRuntime, tool
+from langchain_core.messages import SystemMessage, ToolMessage
+from langchain_core.tools import tool
 from langchain_core.vectorstores import InMemoryVectorStore
 from langchain_openai import ChatOpenAI, OpenAIEmbeddings
+from langgraph.graph import END, START, MessagesState, StateGraph
+from langgraph.prebuilt import ToolNode
+from langgraph.types import Command
 
 CARPETA = Path(__file__).parent
 INDICE = CARPETA / "indice.json"
@@ -113,23 +119,60 @@ def abrir_incidencia(
     resumen: str,
     categoria: Literal["averia", "factura", "contrato", "consulta", "reclamacion", "otro"],
     contacto: str,
-    runtime: ToolRuntime,  # lo pone LangChain, no el modelo. Trae la conversación
-) -> tuple[str, str | None]:
+) -> tuple[str, str]:
     """Abre una incidencia para que la revise el equipo de soporte. Úsala solo si la documentación
     no resuelve el problema y el cliente ya ha dado un correo o un teléfono y ha dicho que el
     resumen es correcto."""
-    # Esto no se le deja al modelo, porque alguno se inventaba el contacto. Lo tiene que haber
-    # escrito el cliente, y no en su último mensaje, que es el «sí» al resumen
-    del_cliente = [m.text for m in runtime.state["messages"] if m.type == "human"]
-    if len(contacto) < 6 or sin_espacios(contacto) not in sin_espacios(" ".join(del_cliente[:-1])):
-        return (
-            "No se ha abierto. Primero pide un correo o un teléfono al cliente. Cuando lo dé, "
-            "escríbele el resumen, pregunta si es correcto y espera a que conteste.",
-            None,
-        )
     # En esta demo no se guarda nada. Las del agente de voz sí se guardan, en DynamoDB
     numero = f"INC-{secrets.randbelow(900_000) + 100_000}"
     return f"Incidencia abierta con el número {numero}.", numero
+
+
+# --- El recorrido ---
+#
+# Son tres pasos. Cada uno recibe la conversación y le añade mensajes:
+#
+#   modelo        contesta al cliente o pide una herramienta
+#   revisar       comprueba el contacto antes de abrir una incidencia
+#   herramientas  ejecuta lo que ha pedido el modelo, que vuelve a tener la palabra
+
+
+def siguiente_paso(estado: MessagesState) -> Literal["revisar", "herramientas", "__end__"]:
+    """Adónde se va después del modelo."""
+    pedidas = [llamada["name"] for llamada in estado["messages"][-1].tool_calls]
+    if "abrir_incidencia" in pedidas:
+        return "revisar"
+    if pedidas:
+        return "herramientas"
+    return END  # no pide nada, así que ha contestado al cliente
+
+
+def revisar(estado: MessagesState) -> Command[Literal["modelo", "herramientas"]]:
+    """Deja abrir la incidencia solo si el contacto lo ha escrito el cliente. Esto no se le deja al
+    modelo, porque alguno se lo inventaba."""
+    *conversacion, peticion = estado["messages"]
+    del_cliente = [mensaje.text for mensaje in conversacion if mensaje.type == "human"]
+    # El último mensaje no cuenta, porque es el «sí» al resumen. Si el contacto está ahí, el cliente
+    # lo acaba de dar y todavía no ha visto qué se va a apuntar
+    escrito = sin_espacios(" ".join(del_cliente[:-1]))
+    contactos = [
+        sin_espacios(llamada["args"].get("contacto", ""))
+        for llamada in peticion.tool_calls
+        if llamada["name"] == "abrir_incidencia"
+    ]
+    if all(len(contacto) >= 6 and contacto in escrito for contacto in contactos):
+        return Command(goto="herramientas")
+
+    aviso = (
+        "No se ha abierto. Primero pide un correo o un teléfono al cliente. Cuando lo dé, "
+        "escríbele el resumen, pregunta si es correcto y espera a que conteste."
+    )
+    # Cada herramienta que pide el modelo tiene que recibir una respuesta
+    avisos = [
+        ToolMessage(aviso, name=llamada["name"], tool_call_id=llamada["id"])
+        for llamada in peticion.tool_calls
+    ]
+    return Command(goto="modelo", update={"messages": avisos})
 
 
 def sin_espacios(texto: str) -> str:
@@ -137,11 +180,21 @@ def sin_espacios(texto: str) -> str:
     return "".join(texto.split()).lower()
 
 
-# --- El agente ---
-
-
 def crear_asistente(modelo):
-    """Une el modelo, las herramientas y las instrucciones de prompt.md."""
-    instrucciones = (CARPETA / "prompt.md").read_text(encoding="utf-8")
+    """Une los pasos y dice cuál va detrás de cuál."""
+    instrucciones = SystemMessage((CARPETA / "prompt.md").read_text(encoding="utf-8"))
     herramientas = [buscar_documentacion, abrir_incidencia]
-    return create_agent(modelo, herramientas, system_prompt=instrucciones)
+    modelo = modelo.bind_tools(herramientas)
+
+    def preguntar_al_modelo(estado: MessagesState) -> dict:
+        return {"messages": [modelo.invoke([instrucciones, *estado["messages"]])]}
+
+    recorrido = StateGraph(MessagesState)
+    recorrido.add_node("modelo", preguntar_al_modelo)
+    recorrido.add_node("revisar", revisar)  # él mismo decide si se sigue o se vuelve al modelo
+    recorrido.add_node("herramientas", ToolNode(herramientas))
+
+    recorrido.add_edge(START, "modelo")
+    recorrido.add_conditional_edges("modelo", siguiente_paso)
+    recorrido.add_edge("herramientas", "modelo")
+    return recorrido.compile()

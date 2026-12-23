@@ -68,7 +68,7 @@ def chat(
     except (OpenAIError, GraphRecursionError) as error:
         raise HTTPException(503, "El asistente no responde. Prueba otra vez.") from error
 
-    # LangChain devuelve la conversación entera. Lo nuevo es lo que va detrás de lo que se envió
+    # LangGraph devuelve la conversación entera. Lo nuevo es lo que va detrás de lo que se envió
     nuevos = resultado["messages"][len(enviados) :]
     fuentes: list[str] = []
     incidencia = None
