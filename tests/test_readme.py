@@ -25,6 +25,8 @@ def test_las_llamadas_superadas():
 
 
 @pytest.mark.parametrize("texto", TEXTOS, ids=lambda ruta: ruta.name)
-def test_los_enlaces_a_archivos_existen(texto):
-    for enlace in re.findall(r"\]\((?!http|#)([^)#]+)", texto.read_text(encoding="utf-8")):
-        assert (texto.parent / enlace).exists(), enlace
+def test_los_enlaces_y_las_imagenes_existen(texto):
+    # [texto](archivo), src="archivo" y srcset="archivo"
+    patron = r"""(?:\]\(|src(?:set)?=")(?!http|#)([^)"#]+)"""
+    for ruta in re.findall(patron, texto.read_text(encoding="utf-8")):
+        assert (texto.parent / ruta).exists(), ruta

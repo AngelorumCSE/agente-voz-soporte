@@ -9,28 +9,26 @@
 ![DynamoDB](https://img.shields.io/badge/DynamoDB-4053D6?logo=amazondynamodb&logoColor=white)
 ![ElevenLabs](https://img.shields.io/badge/ElevenLabs-000000?logo=elevenlabs&logoColor=white)
 
+<a href="https://asistente-tervalia.vercel.app"><img align="right" width="420" src="docs/chat.gif" alt="Grabación del chat. El cliente pregunta cuánto cuesta la fibra de 600 megas y el asistente contesta que 29 euros al mes y enseña qué ha leído. Después pregunta por la televisión con fútbol, que no está en la documentación, y el asistente abre la incidencia INC-572322"></a>
+
 Atiende a los clientes de Tervalia, una operadora de fibra y móvil que me he inventado. Contesta con la documentación de la empresa y, si no encuentra la respuesta, abre una incidencia para que la mire una persona.
 
-Hay dos versiones: un chat, que puedes probar ahora mismo, y un agente de voz con el que se habla como en una llamada.
+<a href="https://asistente-tervalia.vercel.app"><img src="docs/boton.svg" alt="Probar el chat"></a>
 
-### [Probar el chat](https://asistente-tervalia.vercel.app)
+En 52 de 60 preguntas de prueba encuentra el apartado que las contesta. Buscando solo por palabras, en 30.
 
-<a href="https://asistente-tervalia.vercel.app"><img src="docs/chat.png" width="560" alt="El chat explica cómo tener internet en Nueva York y cuánto cuesta. Debajo enseña los tres apartados de la documentación que ha leído"></a>
+También hay una versión por voz, con la que se habla como en una llamada. No está abierta a todo el mundo porque gasta los minutos de mi cuenta, pero puedes ver [una de sus conversaciones](docs/conversacion.png).
+
+<br clear="right">
 
 ## Cómo funciona
 
-```mermaid
-flowchart LR
-  C["Cliente"] -- pregunta --> M["Modelo de lenguaje"]
-  M -- "1. busca" --> D["Documentación<br/>de la empresa"]
-  D -- "2. lo que más se parece" --> M
-  M -- "3. contesta" --> C
-  M -. "si la respuesta<br/>no está" .-> I["Incidencia"]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/esquema-oscuro.png">
+  <img src="docs/esquema-claro.png" alt="El cliente pregunta cuánto cuesta la fibra de 600 megas, el asistente encuentra el apartado con los precios y contesta que 29 euros al mes. Con una pregunta sobre televisión no encuentra nada y ofrece abrir una incidencia.">
+</picture>
 
-1. El cliente pregunta cuánto cuesta la fibra de seiscientos megas.
-2. El modelo no contesta de memoria. Usa una herramienta que busca en la documentación y le devuelve lo que más se parece a la pregunta.
-3. Contesta solo con lo que pone ahí. Si no le sirve, pide un correo o un teléfono, le resume al cliente lo que va a apuntar y abre una incidencia.
+El modelo no contesta de memoria. Usa una herramienta que busca en la documentación y le devuelve lo que más se parece a la pregunta, y contesta solo con lo que pone ahí. Si no le sirve, pide un correo o un teléfono, le resume al cliente lo que va a apuntar y abre la incidencia.
 
 Buscar primero y contestar después se llama RAG. Que el modelo use herramientas se llama *tool calling*. Las dos versiones hacen lo mismo con piezas distintas:
 
@@ -42,8 +40,6 @@ Buscar primero y contestar después se llama RAG. Que el modelo use herramientas
 | Con qué busca | embeddings de BGE-M3 | embeddings de Titan, en Amazon Bedrock |
 | Dónde guarda las incidencias | en ningún sitio, son de prueba | en DynamoDB |
 | Código | [`chat/`](chat/) | [`backend/`](backend/) y [`agente/`](agente/) |
-
-El agente de voz no está abierto a todo el mundo porque gasta los minutos de mi cuenta. Así queda [una de sus conversaciones](docs/conversacion.png).
 
 ## ¿Encuentra la respuesta?
 
